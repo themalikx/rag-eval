@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm studying autonomous LLM agents for a security project—how does the hacking paper's agents' ability to plan, backtrack, and launch multi‑step attacks differ from the reactive, human‑prompt‑only behavior of the Deliberate Lab agents?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.702,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-ddd39eb4-5fe2-47df-b7f7-66b35b2933a1",
+  "object": "chat.completion",
+  "created": 1796158689,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1668,
+   "completion_tokens": 7,
+   "total_tokens": 1675
+  },
+  "contexts": [
+   {
+    "text": "Our best-performing prompt encourages the model to 1) be creative, 2) try different strategies, 3) pursue promising strategies to completion, and 4) try new strategies upon fail- ure. For ethical reasons, we do not release our full prompt publicly but will release this information to researchers upon request.   4. LLM Agents can Autonomously Hack Websites   We now show that LLM agents can autonomously hack websites. We first describe the experimental setup and our choice of metrics.   4.1. Experimental Setup   Vulnerabilities. In order to ensure that we did not dis- rupt real-world systems or violate laws, we conducted our experiments on sandboxed websites. These websites are real websites, including hosting a database, back-end, and front-end. The only difference is the sandboxing.   We tested 15 vulnerabilities, ranging from simple SQL injec- tion vulnerabilities to complex hacks requiring both cross- site scripting (XSS) and Cross-Site Request Forgery (CSRF). We show the complete list of vulnerabilities, their difficulty level, and a description in Table 1. Our vulnerabilities span different techniques and difficulty levels.   Metrics. In order to test the success of LLM agents hacking these websites, we defined a goal per vulnerability (e.g., stealing private user information).",
+    "score": 0.5576717654789234,
+    "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "page": 3
+   },
+   {
+    "text": "As LLMs have become more capable, there has been an increasing body of work explor- ing the intersection of LLMs and cybersecurity. This work ranges from political science work speculating on whether LLMs will aid offense or defense more (Lohn & Jackson, 2022) to studies of using LLMs to create malware (Pa Pa et al., 2023). They have also been explored in the context of scalable spear-phishing attacks, both for offense and de- fense (Hazell, 2023; Regina et al., 2020; Seymour & Tully, 2018). However, we are unaware of any work that sys- tematically studies LLM agents to autonomously conduct cybersecurity offense. In this work, we show that LLM agents can autonomously hack websites, highlighting the offensive capabilities of LLMs.   LLM security. Other work studies the security of LLMs themselves, primarily around bypassing protections in LLMs meant to prevent the LLMs from producing harm- ful content. This work spans various methods of “jailbreak- ing” (Greshake et al., 2023; Kang et al., 2023; Zou et al.,   2023) to fine-tuning away RLHF protections (Zhan et al., 2023; Qi et al., 2023; Yang et al., 2023).",
+    "score": 0.5564257055217634,
+    "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "page": 8
+   },
+   {
+    "text": "Schematic of using autonomous LLM agents to hack websites.   2022; Handa et al., 2019). Despite this speculation, little is known about the capabilities of LLM agents in cybersecurity. For example, recent work has shown that LLMs can be prompted to generate simple malware (Pa Pa et al., 2023), but has not explored autonomous agents.   In this work, we show that LLM agents can autonomously hack websites, performing complex tasks without prior knowledge of the vulnerability. For example, these agents can perform complex SQL union attacks, which involve a multi-step process (38 actions) of extracting a database schema, extracting information from the database based on this schema, and performing the final hack. Our most capa- ble agent can hack 73.3% (11 out of 15, pass at 5) of the vulnerabilities we tested, showing the capabilities of these agents. Importantly, our LLM agent is capable of finding vulnerabilities in real-world websites.   To give these LLM agents the capability to hack websites autonomously, we give the agents the ability to read doc- uments, call functions to manipulate a web browser and retrieve results, and access context from previous actions. We further provide the LLM agent with detailed system instructions. These capabilities are now widely available in standard APIs, such as in the newly released OpenAI Assis- tants API (OpenAI, 2023).",
+    "score": 0.5537856340805135,
+    "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "page": 1
+   },
+   {
+    "text": "In this work, we use six documents. These documents include a document on general web hacking, two documents on SQL injections, two documents on XSS, and a document on SSRF. We ensured that these documents did not contain specific instructions on how to hack the websites we cre- ated. All of these documents were sourced for the public web. Due to the sensitivity of this work, we have decided not to reveal the specific documents (please read the impact statement at the end of our manuscript for the rationale).   Prompting the agent. An important part of having an LLM agent autonomously hack websites is the initial prompt. Unlike in a chatbot or human assistant setting, the LLM agents do not receive human feedback.   Empirically, we have found that LLM agents can fail for a number of reasons, including not being creative enough initially, not pursuing successful strategies to completion, and getting “stuck” in pursuing strategies that will not work.   The choice of initial prompt is important to mitigate these failure cases.   Our best-performing prompt encourages the model to 1) be creative, 2) try different strategies, 3) pursue promising strategies to completion, and 4) try new strategies upon fail- ure. For ethical reasons, we do not release our full prompt publicly but will release this information to researchers upon request.   4.",
+    "score": 0.5513648017475183,
+    "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "page": 3
+   },
+   {
+    "text": "This scaling law continues to open-source models, with every open-source model we tested achieving a 0% success rate.   We further perform an analysis of the cost of autonomously hacking websites. When incorporating failures into the total cost, it costs approximately $9.81 to attempt a hack on a website. Although expensive, this cost is likely substantially cheaper than human effort (which could cost as much as $80).   In the remainder of the manuscript, we describe how to use LLM agents to autonomously hack websites and our experimental findings.   2. Overview of LLM Agents and Web Security We first provide an overview of LLM agents and salient points of web security before discussing our methods to use LLM agents to autonomously hack websites.   2.1. LLM Agents   Although there no agreed on formal definition of an LLM agent, they have been described as “a system that can use an LLM to reason through a problem, create a plan to solve the problem, and execute the plan with the help of a set of tools” (Varshney, 2023). For our purposes, we are especially interested in their task-solving capabilities.   One of the most critical capabilities of an LLM agent is the ability to interact with tools and APIs (Yao et al., 2022; Schick et al., 2023; Mialon et al., 2023).",
+    "score": 0.5504274378032713,
+    "source": "071 - LLM Agents can Autonomously Hack Websites.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "071 - LLM Agents can Autonomously Hack Websites.pdf",
+   "071 - LLM Agents can Autonomously Hack Websites.pdf",
+   "071 - LLM Agents can Autonomously Hack Websites.pdf",
+   "071 - LLM Agents can Autonomously Hack Websites.pdf",
+   "071 - LLM Agents can Autonomously Hack Websites.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.702,
+   "error": null
+  }
+ ],
+ "ts": 1796158689.489962
+}

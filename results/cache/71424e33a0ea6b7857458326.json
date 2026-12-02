@@ -1,0 +1,92 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:multi_turn_followup",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the Reflexion paper about?"
+   },
+   {
+    "role": "assistant",
+    "content": "Reflexion is a framework where language agents learn from verbal self-reflection stored in memory."
+   },
+   {
+    "role": "user",
+    "content": "What benchmarks did they evaluate it on?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.007,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-df6728c4-733e-4765-9da5-b7cfccdb3c0e",
+  "object": "chat.completion",
+  "created": 1796159199,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Reflexion was evaluated on benchmarks like τ-Bench, τ2-Bench, GAIA, SWE-Bench, WebArena, WebShop, HotpotQA, Natural Questions, SimpleQA, BrowseComp, SealQA, LoCoMo, and LongMemEval."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1530,
+   "completion_tokens": 55,
+   "total_tokens": 1585
+  },
+  "contexts": [
+   {
+    "text": "Benchmark Model Score ↑   Terminal-Bench 2.1   Gemini 3.6 Flash 91.9 Kimi K3 88.3 DeepSeek V4 Flash 0731 82.7 Claude Opus 5 77.3 Apodex 1.1 70.8   SWE-bench Verified   Claude Opus 5 92.2 Kimi K3 80.8 DeepSeek V4 Pro 80.6 Apodex 1.1 77.7   Apodex 1.1 reaches 70.8 on Terminal-Bench 2.1 and 77.7 on SWE-bench Verified.   4.4 Internal Evaluation   Public benchmarks provide breadth, but they do not fully capture structured search deliverables or open-ended research execution. We therefore report FrontierSearchBench results for structured evidence acquisition and outline FrontierResearchBench as a complementary evaluation of end-to-end scientific delivery.   1https://github.com/eth-sri/matharena   24         https://github.com/eth-sri/matharena4.4.1 FrontierSearchBench   FrontierSearchBench is an internal benchmark of 41 verifiable deep-search tasks (Apodex Team, 2026). Each task specifies a structured deliverable, such as an enumerated set, an ordered list, or a numeric summary, whose components must be gathered and reconciled across many sources.",
+    "score": 0.5259248754341794,
+    "source": "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+    "page": 24
+   },
+   {
+    "text": "Tool-rich interactive benchmarks such as τ-Bench [205] and τ2-Bench [6] similarly evaluate end-to-end task completion in domains such as retail, airline, and telecom. These benchmarks are not tied to a single component, but they are often the most convincing testbed for showing that a proposed memory, tool-use, or planning mechanism improves overall agent performance.   39Evaluation Scope Representative Benchmarks Typical Signals   Holistic agent performance GAIA [99]; SWE-Bench [57]; WebArena [238]; WebShop [203]; τ-Bench [205]; τ2-Bench [6]   End-to-end task success, pass rate, answer correctness, and trajectory completion in interactive environments.   Downstream task performance   HotpotQA [201]; Natural Questions [62]; SimpleQA [164]; BrowseComp [165]; SealQA [111]   Final-output quality, including QA accuracy, multi-hop reasoning, factual correctness, and evidence synthesis.   Memory-specific ability LoCoMo [97]; LongMemEval [169] Long-term consistency, temporal reasoning, retention, and memory-grounded question answering.",
+    "score": 0.5245278731529913,
+    "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+    "page": 39
+   },
+   {
+    "text": "environments, highlighting differences in performance between commercial and open-source models.   To address real-world programming needs beyond code generation, specialized benchmarks have been created to evaluate tasks such as debugging, refactoring, and code navigation. CANITE- DIT (Cassano et al., 2024), DebugBench (Tian et al., 2024), and FixEval (Haque, 2023) evalu- ate the ability of a model to edit and improve existing code. Additionally, benchmarks such as SWE-Bench (Jimenez et al.) focus on resolving issues in GitHub repositories, simulating practical software development scenarios. Finally, benchmarks such as RepoBench (Liu et al., a) and RepoE- val (Zhang et al., 2023) delve into the evaluation of models in large-scale, multifile codebases.",
+    "score": 0.5227861986220459,
+    "source": "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+    "page": 23
+   },
+   {
+    "text": "In the process of conducting evaluations, we fixed breaking API changes (e.g., an update to the OpenAI API broke multi- ple agent scaffolds when they removed the stop keyword argument from o3 and o4-mini.)   Table 2: Requirements for agent evaluation infrastructure and how the HAL harness addresses them.   conduct 21,730 rollouts across these dimensions, prioritizing configurations that reveal meaningful comparisons: how different models perform on the same benchmark, how the same model performs across different benchmarks, and how agent scaffolds affect both accuracy and cost. This section de- scribes our selection criteria for each dimension and the rationale behind our experimental choices. We also discuss our setup for conducting the LLM-based analysis of agent trajectories.   Benchmarks. We identified four major domains where agents are being developed and deployed: web navigation, software engineering, scientific research, and customer service. For each domain, we selected benchmarks that evaluate agent capabilities and represent tasks that had high construct validity (Zhu et al., 2025a). The 9 benchmarks we selected are listed in Table 3. † They test whether agents can navigate complex interfaces, write correct code, conduct scientific analysis, and handle multi-turn interactions. Note that the list of domains is not exhaustive; there are many other domains that we do not focus on for this version of HAL, such as cybersecurity and retail.",
+    "score": 0.5169578606348606,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 4
+   },
+   {
+    "text": "Agent benchmarks evaluate systems that plan, use tools, and act in interactive environments (Liu et al., 2024; Mialon et al., 2024; Huang et al., 2026; Kim et al., 2026). Their tasks span APIs (Qin et al., 2024; Yao et al., 2025), websites (Yao et al., 2022; Deng et al., 2023; Zhou et al., 2024a; Koh et al., 2024), applications (Trivedi et al., 2024), and operating systems (Xie et al., 2024b). Evaluation usually combines executable task outcomes with rubric- based LLM judges for open-ended outputs and interactions (Liu et al., 2023; Zheng et al., 2023). Because these scores depend on the judge and prompt and can exhibit systematic biases, they require calibration against human annotations (Wang et al., 2024a; Angelopoulos et al., 2023). A separate line of work uses agents as simulated participants rather than as the systems under test.",
+    "score": 0.5153066400538391,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+   "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+   "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+   "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.007,
+   "error": null
+  }
+ ],
+ "ts": 1796159199.852822
+}

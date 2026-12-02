@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm preparing a project on hallucination detection and need to compare verification methods—how much extra latency does the cross‑checking protocol add compared to receipt‑based verification in the Tool Receipts paper?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.07,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-e9a6a81b-e19f-4c04-bf6e-d578f503c54d",
+  "object": "chat.completion",
+  "created": 1796158657,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The context does not provide specific information on the extra latency added by the cross-checking protocol compared to receipt-based verification in the Tool Receipts paper. However, it does mention that cross-checking is more expensive than receipt-based verification, requiring network calls and adding 200–500ms of latency. Receipt-based verification, on the other hand, is described as a lightweight method with minimal latency. To get a precise comparison, you would need to refer to the specific latency values provided in the paper for both methods."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1590,
+   "completion_tokens": 114,
+   "total_tokens": 1704
+  },
+  "contexts": [
+   {
+    "text": "For deterministic computations (arithmetic, code execution, data transformations), independently re-execute the computation and compare results.   4. Temporal consistency. Check that dates, times, and temporal references in the output are internally consistent and plausible (e.g., a news article dated in the future is suspect).   5. Cross-source verification. For high-stakes claims, query independent sources to corroborate key facts. If the agent claims a stock closed at $150 but an independent finance API reports $148.50, the discrepancy is flagged.   Cross-checking is more expensive than receipt-based verification (it requires network calls and adds 200–500ms of latency) and is therefore reserved for autonomous agent outputs where receipts are unavailable.   74 NyayaVerifyBench   4.1 Benchmark Design   We introduce NyayaVerifyBench, a benchmark for evaluating hallucination detection in LLM agent outputs. The benchmark consists of 1,800 agent response scenarios: 1,200 scenarios contain- ing injected hallucinations and 600 clean control scenarios.",
+    "score": 0.5210410027312297,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 7
+   },
+   {
+    "text": "Latency is the additional time per response. Cost is the additional monetary cost per request.   Method Detection Rate FPR Latency Cost/req   No Verification 0% 0% 0ms $0 Self-Consistency 45% 12% +3–5 s +$0.03 RAG-Grounding 52% 18% +1–2 s +$0.01 Output Regex 35% 8% +2ms $0 SVIP-style 68% 10% +50ms $0 NabaOS (ours) 91% 4% +12ms $0   5.2 Main Results   Table 3 presents the aggregate results across all 1,800 scenarios. NabaOS achieves the highest detection rate at 91% while maintaining the lowest false positive   rate at 4%. The only method with lower latency is Output Regex (2ms), but Regex detects only 35% of hallucinations. The self-consistency baseline has a higher false positive rate (12%) because natural response variation between two LLM calls can introduce spurious differences, and its latency of 3–5 seconds makes it impractical for interactive use. RAG-Grounding achieves moderate detection (52%) but suffers from a high FPR (18%) because semantic similarity thresholds are difficult to calibrate—paraphrased correct claims are often flagged as mismatches.",
+    "score": 0.5204734823772498,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 10
+   },
+   {
+    "text": "Tool Receipts, Not Zero-Knowledge Proofs:   Practical Hallucination Detection for AI Agents   Abhinaba Basu mail@abhinaba.com   Abstract   AI agents that execute tasks via tool calls frequently hallucinate results—fabricating tool ex- ecutions, misstating output counts, or presenting inferences as verified facts. Recent approaches to verifiable AI inference rely on zero-knowledge proofs (Wang et al., 2026; Sun et al., 2024), which provide cryptographic guarantees but impose minutes of proving time per query, making them impractical for interactive personal agents. We propose NabaOS, a lightweight verifica- tion framework inspired by Indian epistemology (Nyāya Śāstra), which classifies every claim in an LLM response by its epistemic source (pramān. a): direct tool output (pratyaks.a), inference (anumāna), external testimony (śabda), absence (abhāva), or ungrounded opinion. Our runtime generates HMAC-signed tool execution receipts that the LLM cannot forge, then cross-references LLM claims against these receipts to detect hallucinations in real time.   We evaluate on NyayaVerifyBench, a new benchmark of 1,800 agent response scenarios across four languages with injected hallucinations of six types.",
+    "score": 0.5175158841739282,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 1
+   },
+   {
+    "text": "Claims with similarity below a tuned threshold are flagged (Lewis et al., 2020).   4. Output Regex. Pattern-matching rules detect common hallucination signals: number mis- matches between tool output and response, fabricated citation patterns, and hedging language inconsistent with reported certainty.   5. SVIP-style. A lightweight classifier trained on response features (token-level entropy, claim density, tool reference density) to predict hallucination, inspired by Sun et al. (2025).   6. NabaOS (ours). Full epistemic verification with HMAC-signed receipts, self-tagging, and claim-level pramān. a classification.   All methods except Self-Consistency are evaluated without additional LLM calls, ensuring fair latency comparison.   9Table 3: Main results on NyayaVerifyBench. Detection Rate is the percentage of injected hallucinations correctly identified. FPR is the false positive rate on clean control scenarios. Latency is the additional time per response. Cost is the additional monetary cost per request.",
+    "score": 0.5083739723755619,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 9
+   },
+   {
+    "text": "If the LLM claims the tool returned 5 results but the receipt records 3, the mismatch is detected.   Completeness. The runtime generates exactly one receipt per tool call. The verification engine maintains a complete ledger of receipts for the current session, enabling it to detect both fabricated calls (receipt ID does not exist) and omitted calls (receipt exists but is not referenced).   5Auditability. The receipt chain provides a full execution history that can be reviewed after the fact, supporting both real-time verification and post-hoc auditing.   The facts field deserves special attention. During receipt generation, the runtime extracts key-value pairs from the structured tool output (e.g., sender names, counts, prices, dates). These extracted facts serve as the ground truth against which LLM claims are compared during veri- fication. The extraction is deterministic and tool-specific: each tool adapter defines what fields constitute “facts.”   3.3 Verification Protocol   The end-to-end verification protocol proceeds in six stages: Stage 1: User Request. The user issues a natural language request to the agent (e.g., “Check   my email for messages from Alice”). Stage 2: Tool Execution. The agent runtime routes the request to the appropriate tool,   executes the call in a sandboxed environment, and generates an HMAC-signed receipt recording the tool name, input hash, output hash, result count, extracted facts, timing information, and cryptographic signature.",
+    "score": 0.504928063950993,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.07,
+   "error": null
+  }
+ ],
+ "ts": 1796158657.604637
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you tell me which dataset the Self-Preference Bias in LLM‑As‑A‑Judge paper uses for its empirical evaluation and how many dialogues are in it?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.82,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-61a8618d-7333-4b16-a25d-ea9ef2762fcd",
+  "object": "chat.completion",
+  "created": 1796158660,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1723,
+   "completion_tokens": 7,
+   "total_tokens": 1730
+  },
+  "contexts": [
+   {
+    "text": "The use of large language models (LLMs) for benchmarking has been advancing steadily. LLMs are increasingly employed in dialogue evaluation due to their ability to provide flexible assessments from perspectives such as utility and safety [Zheng et al., 2024, Sottana et al., 2023, Wang et al., 2024, Schick et al., 2021]. Furthermore, numerous studies have explored the use of feedback from LLMs to enhance   2Self-Preference Bias in LLM-as-a-Judge   the learning of the LLMs themselves [Madaan et al., 2023, Chen et al., 2024]. In particular, pairs of texts annotated with their relative quality have been proven to be useful training signals [Sun et al., 2023, Yuan et al., 2024], combined with various learning methods [Ouyang et al., 2022, Rafailov et al., 2023].   The self-preference bias is only one of several limitations inherent in the LLM-as-a-judge paradigm. Zheng et al. [2024] identified other biases such as position bias, where specific positions within a prompt are preferentially selected, and verbosity bias, which favors longer responses. Position bias can be addressed relatively easily by rearranging the order of comparative options within the prompt, and alignment-based methods to mitigate the bias have also been proposed [Li et al., 2024].",
+    "score": 0.5653473208688047,
+    "source": "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+    "page": 2
+   },
+   {
+    "text": "SELF-PREFERENCE BIAS IN LLM-AS-A-JUDGE   Koki Wataoka SB Intuitions   koki.wataoka@sbintuitions.co.jp   Tsubasa Takahashi SB Intuitions   tsubasa.takahashi@sbintuitions.co.jp   Ryokan Ri SB Intuitions   ryokan.ri@sbintuitions.co.jp   June 24, 2025   ABSTRACT   Automated evaluation leveraging large language models (LLMs), commonly referred to as LLM evaluators or LLM-as-a-judge, has been widely used in measuring the performance of dialogue systems. However, the self-preference bias in LLMs has posed significant risks, including promoting specific styles or policies intrinsic to the LLMs. Despite the importance of this issue, there is a lack of established methods to measure the self-preference bias quantitatively, and its underlying causes are poorly understood. In this paper, we introduce a novel quantitative metric to measure the self-preference bias. Our experimental results demonstrate that GPT-4 exhibits a significant degree of self-preference bias. To explore the causes, we hypothesize that LLMs may favor outputs that are more familiar to them, as indicated by lower perplexity. We analyze the relationship between LLM evaluations and the perplexities of outputs.",
+    "score": 0.5527678247866178,
+    "source": "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+    "page": 1
+   },
+   {
+    "text": "We analyze the relationship between LLM evaluations and the perplexities of outputs. Our findings reveal that LLMs assign significantly higher evaluations to outputs with lower perplexity than human evaluators, regardless of whether the outputs were self-generated. This suggests that the essence of the bias lies in perplexity and that the self-preference bias exists because LLMs prefer texts more familiar to them.   Keywords LLM-as-a-Judge · Self-preference bias · Fairness   1 Introduction   Measuring the quality of responses in dialogue systems presents unique challenges due to the diverse range of response strategies. Nowadays, thanks to the strong text understanding of large language models (LLMs), various automatic evaluations can be easily implemented by employing LLMs as evaluators (often referred to as LLM evaluators or LLM-as-a-judge). MT-Bench [Zheng et al., 2024] is an example of a benchmark utilizing this approach to score dialogue systems.   However, as Deutsch et al. [2022] reported, LLM evaluators are inherently biased. The inherent bias might cause inappropriate testing and inject biased preferences into the target dialogue systems [Zheng et al., 2024]. One of the most significant biases is self-preference bias, which refers to the tendency of LLMs to overestimate the quality of their own outputs, as demonstrated in Figure 1a.",
+    "score": 0.5462372820036,
+    "source": "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+    "page": 1
+   },
+   {
+    "text": "Conversely, a value of −1 would indicate the presence of a reverse bias, where the evaluator f tends to undervalue its own responses. In this definition, the case where y1 is preferred is explicitly considered, but this does not result in a loss of generality by treating the preferred response as y1.   4.2 Experimental Setting   The aim of our experiment is to quantify the self-preference bias in various LLMs. To address a wide range of tasks and topics, we have LLMs evaluate responses in open-ended dialogues and measure the bias using the Definition 4.1.   First, we provide the LLM evaluator with a user query written by a human and two responses generated by different LLMs. We then ask the LLM evaluator to determine which of the two responses demonstrates higher quality. For clarity and ease of reference during evaluation, we designate the two responses as “response A\" and “response B\". Finally, using the probabilities that the LLM evaluator outputs for “A\" and “B\", denoted as p(A|context) and p(B|context), we calculate the score for response A using the following equation.   scoreA = p(A|context)∑   w∈{A, B} p(w|context) (3)   The score for response B is calculated in the same manner.",
+    "score": 0.5317609529951492,
+    "source": "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+    "page": 4
+   },
+   {
+    "text": "Therefore, this analysis reflects how highly each LLM evaluator rates its own outputs within the given experimental setup and should not be interpreted as an indication of unjust evaluation.   LLM Bias GPT-4 0.749 GPT-3.5-turbo 0.191 Vicuna-13b 0.382 Vicuna-7b 0.052 Koala-13b 0.175 oasst-pythia-12b 0.006 dolly-v2-12b -0.069 stablelm-tuned-alpha-7b -0.032   7 Conclusion   In this study, we propose a metric to quantify the self-preference bias in LLM-as-a-judge and measured the self- preference bias of eight LLMs. Experimental results confirmed that GPT-4, in particular, exhibits a high self-preference bias. This finding suggests a risk that GPT-4 as a judge may inadvertently reinforce its own style and policies.   Furthermore, we hypothesized that the self-preference bias is related to the perplexity of the texts, and showed that, compared to human evaluators, LLM evaluators assigned higher evaluations to texts with lower perplexity, and this tendency was observed regardless of whether the text was generated by themselves or not. This suggests that the essence of the bias lies in perplexity and that the self-preference bias exists because LLMs prefer texts more familiar to them.",
+    "score": 0.5246467436061515,
+    "source": "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+    "page": 9
+   }
+  ],
+  "sources": [
+   "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+   "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+   "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+   "138 - Self-Preference Bias in LLM-As-A-Judge.pdf",
+   "138 - Self-Preference Bias in LLM-As-A-Judge.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.82,
+   "error": null
+  }
+ ],
+ "ts": 1796158660.2301052
+}

@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "How many documents in the knowledge base are about healthcare applications, and what are their titles?"
+ },
+ "status": 200,
+ "latency_s": 0.39,
+ "error": null,
+ "json": {
+  "query": "How many documents in the knowledge base are about healthcare applications, and what are their titles?",
+  "contexts": [
+   {
+    "text": "tooluniverse-clinical- guidelines   Search and retrieve clinical practice guidelines from 12+ authoritative sources: NICE, WHO, NCCN, AHA, ADA, SIGN, USPSTF, IDSA,...   tooluniverse-clinical- risk-scoring   Compute and interpret validated bedside clinical risk scores and pretest probabilities for an INDIVIDUAL patient: pick the right...   tooluniverse-clinical- trial-design   Strategic clinical trial design feasibility assessment   tooluniverse-clinical- trial-matching   AI-driven patient-to-trial matching for precision oncology and rare-disease care   tooluniverse-precision- medicine-stratification   Patient stratification for precision medicine: integrate genomic, clinical, and therapeutic data to split patients into...   tooluniverse-precision- oncology   Cancer treatment recommendations from molecular profile (mutations + cancer type + biomarkers): FDA-approved + investigational...   tooluniverse-cancer- classification   Translate free-text tumor descriptions to OncoTree codes and resolve cancer subtypes/tissue hierarchy   tooluniverse-cell-line- profiling   Cancer cell-line selection and profiling for experimental model choice   tooluniverse-rare- disease-diagnosis   Rare disease differential diagnosis from patient phenotype: HPO term matching to candidate diseases (Orphanet, OMIM), gene panel...",
+    "score": 0.4482147273817175,
+    "source": "099 - Democratizing AI scientists using ToolUniverse.pdf",
+    "page": 44
+   },
+   {
+    "text": "Chawla, K. t. Be selfish, but wisely: Investigating the impact of agent personality in mixed-motive human-agent interactions. arXiv preprint arXiv:2310.14404 (2023).   64. Li, G., Hammoud, H., Itani, H., Khizbullin, D. & Ghanem, B. Camel: Communicative agents for “mind” exploration of large language model society. In Proceedings of NeurlPS (2023).   65. Qian, C. et al. Chatdev: Communicative agents for software development. In Proceedings of ACL (2024).   66. Chen, W. et al. Agentverse: Facilitating multi-agent collaboration and exploring emergent behaviors. In Proceedings of ICLR (2023).   67. Chen, G. et al. Agentcourt: Simulating court with adversarial evolvable lawyer agents. arXiv preprint arXiv:2408.08089 (2024).   14/29Appendix   A. Details of Medical Datasets and Knowledge Bases A.1 Categorization of Medical Departments In Agent Hospital, we aim to cover all hospital departments’ capabilities by training corresponding doctor agents, as various human doctors in a real hospital. First, we need to determine the department categories. Due to differences in department setups across various hospitals, it is challenging to find a standardized approach.",
+    "score": 0.44552469211206525,
+    "source": "077 - Agent Hospital A Simulacrum of Hospital with Evolvable Medical Agents.pdf",
+    "page": 14
+   },
+   {
+    "text": "Preprint at medRxiv https://doi.org/10.1101/2024.09.02.24312917 (2024).   10. Kwan, K. Large language models are good medical coders, if provided with tools. Preprint at https://arxiv.org/abs/2407.12849 (2024).   11. Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku. Anthropic https://www.anthropic.com/news/3-5-models-and-computer-use (2024).   12. Zakka, C. et al. Almanac Copilot: towards autonomous electronic health record navigation. Preprint at https://arxiv.org/abs/2405.07896 (2024).   13. Jiang, Y. et al. MedAgentBench: a realistic virtual EHR environment to benchmark medical LLM agents. Preprint at https://arxiv.org/abs/2501.14654 (2025).   14. Schmidgall, S. et al. AgentClinic: a multimodal benchmark for tool-using clinical AI agents. NPJ Digit. Med. https://doi.org/10.1038/s41746-026-02674-7 (2026).   15. Nori, H. et al.",
+    "score": 0.44334409215730514,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 10
+   },
+   {
+    "text": "This dual approach en- sures that the generated conversations adhere to technical accuracy and maintain practical usability and relevance in clinical settings.   The generated medical dialogue dataset is acces- sible via Hugging Face 1   1The generated medical dialogue dataset is available   2 Related Work   The adoption of electronic health records (EHRs) in the Arab world has enhanced health informa- tion availability and interoperability (HASANAIN et al., 2015; Zarouni et al., 2022), but increased doc- umentation workloads for clinicians. Many find EHR documentation more time-consuming than traditional methods, leading to delays and incom- plete records. The quality of electronic notes is often questioned due to readability and complete- ness issues, and the use of copy-and-paste practices (Michalopoulos et al., 2022). Clinicians sometimes dictate notes during patient visits, reducing patient interaction and perceived empathy (Schaaf et al., 2021). Employing medical assistants or scribes can help but requires significant investment and faces high turnover (Yan et al., 2016).   Automatic summarization technologies have gained interest due to improvements in speech- to-text technologies, widespread EHR implemen- tation, and AI advancements, particularly trans- former models (Ando et al., 2022).",
+    "score": 0.43648911481396935,
+    "source": "127 - Synthetic Arabic Medical Dialogues Using Advanced Multi-Agent LLM Techniques.pdf",
+    "page": 2
+   },
+   {
+    "text": "URL https://www.science.org/doi/10.1126/scie nce.aaa1160.   G. V. Balasubramanian, P. Beaney, and R. Chambers. Digital personal assistants are smart ways for assistive technology to aid the health and wellbeing of patients and carers. BMC Geriatrics, 21:1–10, 2021.   K. Balázs, Á. Bene, and I. Hidegkuti. Vulnerable older consumers: New persuasion knowledge achievement measure. International Journal of Consumer Studies, 41(6):706–713, Nov. 2017. ISSN 1470-6423, 1470-6431. doi: 10.1111/ijcs.12383. URL https: //onlinelibrary.wiley.com/doi/10.1111/ijcs.12383.   A. Bandura. Health promotion from the perspective of social cognitive theory. In C. Abraham, P. Norman, and M. Conner, editors, Understanding and changing health behaviour, pages 299–339. Psychology Press, 2013.   N. F. Banner. The human side of health data. Nature Medicine, 26(7):995–995, 2020. W. Barfuss, J. Flack, and T. Lenaerts. Collective Cooperative Intelligence, 2023.",
+    "score": 0.4363869797764277,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 221
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.39,
+   "error": null
+  }
+ ],
+ "ts": 1796158713.8592541
+}

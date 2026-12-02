@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "repeat1",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, remember that AutoGen paper with the chess demo where they have a board agent and player agents chatting? I'm trying to recall—what exactly does the board agent do when a player sends a move, and how does it let the player know if the move was illegal?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.132,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-4c5b105b-5e7e-4d1b-9132-8b8f4adcf059",
+  "object": "chat.completion",
+  "created": 1796159373,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The board agent checks each proposed move for legality. If a move is invalid, the agent responds with an error, prompting the player agent to re-propose a legal move before continuing. This process ensures that only valid moves are played and helps maintain a consistent gaming experience."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1707,
+   "completion_tokens": 56,
+   "total_tokens": 1763
+  },
+  "contexts": [
+   {
+    "text": "Every move matters, just like every decision in life. I'll move my knight from g1 to f3, aiming to control the center.   (a) Conversation between two AI players   Error: illegal uci: 'e4e5' in ...   I'll move my pawn from d2 to d4, opening up lines for my queen and bishop.   Indeed, the king's safety is paramount in the early game. Now, let's stir things up a bit. I'll move my pawn from e4 to e5, attacking your knight.   (b) Conversation between the AI players (player white shown in blue) and the board agent for making a new move.   Figure 15: Example conversations during a game involving two AI player agents and a board agent.   To illustrate the effect facilitated by this board agent, we provide a demonstration of conversational chess without a board agent in Figure 16. In this demonstration, instead of employing an additional board agent for grounding, the system utilizes prompting for grounding by including the sentence “You should make sure both you and the opponent are making legal moves.” in the system messages directed to both players.   Player White: Your move Player black: Alright, let's start. I'll move my pawn from e7 to e5.",
+    "score": 0.5780118934484606,
+    "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+    "page": 31
+   },
+   {
+    "text": "Firstly, the agent design in AutoGen facilitates the natural creation of objects and their interactions needed in our chess game. This makes development easy and intuitive. For example, the isolation of chat messages simplifies the process of making a proper LLM chat completion inference call. Secondly, AutoGen greatly simplifies the implementation of agent behaviors using composition. Specifically, we utilized the register reply method supported by AutoGen agents to instantiate player agents and a board agent with custom reply functions. Concentrating the extension work needed at a single point (the reply function) simplifies the reasoning processes, and development and maintenance effort.   30Alright, let's kick things off. I'll move my pawn from e2 to e4. The center of the board is the heart of the battle, isn't it?   Ah, the King's Pawn Opening, a classic. Let's see how this plays   out. I'll move my pawn from e7 to e5.You know, I've always admired   how chess reflects life. It's all about making strategic decisions,   isn't it? Your move.   …   Indeed, chess is a mirror of life in many ways. Every move matters, just like every decision in life. I'll move my knight from g1 to f3, aiming to control the center.   (a) Conversation between two AI players   Error: illegal uci: 'e4e5' in ...",
+    "score": 0.5463123431004443,
+    "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+    "page": 30
+   },
+   {
+    "text": "An illustrative example of these entertaining game dy- namics can be found in Figure 15, Appendix D. (2) Grounding, which is a crucial aspect to maintain game integrity. During gameplay, the board agent checks each proposed move for legality; if a move is invalid, the agent responds with an error, prompting the player agent to re-propose a legal move before continuing. This process ensures that only valid moves are played and helps maintain a con- sistent gaming experience. As an ablation study, we removed the board agent and instead only relied on a relevant prompt “you should make sure both you and the opponent are making legal moves” to ground their move. The results highlighted that without the board agent, illegitimate moves caused game disruptions. The modular design offered flexibility, allowing swift adjustments to the board agent in response to evolving game rules or varying chess rule variants. A comprehensive demon- stration of this ablation study is in Appendix D.   4 Discussion   We introduced an open-source library, AutoGen, that incorporates the paradigms of conversable agents and conversation programming. This library utilizes capable agents that are well-suited for multi-agent cooperation. It features a unified conversation interface among the agents, along with an auto-reply mechanisms, which help establish an agent-interaction interface that capitalizes on the strengths of chat-optimized LLMs with broad capabilities while accommodating a wide range of applications.",
+    "score": 0.5406997235334808,
+    "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+    "page": 9
+   },
+   {
+    "text": "Figure 14: A6: Conversational Chess: Our conversational chess application can support various scenarios, as each player can be an LLM-empowered AI, a human, or a hybrid of the two. Here, the board agent maintains the rules of the game and supports the players with information about the board. Players and the board agent all use natural language for communication.   In Conversational Chess, each player is a AutoGen agent and can be powered either by a human or an AI. A third party, known as the board agent, is designed to provide players with information about the board and ensure that players’ moves adhere to legal chess moves. Figure 14 illustrates the scenarios supported by Conversational Chess: AI/human vs. AI/human, and demonstrates how players and the board agent interact. This setup fosters social interaction and allows players to express their moves creatively, employing jokes, meme references, and character-playing, thereby making chess games more entertaining for both players and observers (Figure 15 provides an example of conversational chess).   To realize these scenarios, we constructed a player agent with LLM and human as back-end options. When human input is enabled, before sending the input to the board agent, it first prompts the human player to input the message that contains the move along with anything else the player wants to say (such as a witty comment). If human input is skipped or disabled, LLM is used to generate the message.",
+    "score": 0.5404750939448756,
+    "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+    "page": 30
+   },
+   {
+    "text": "When human input is enabled, before sending the input to the board agent, it first prompts the human player to input the message that contains the move along with anything else the player wants to say (such as a witty comment). If human input is skipped or disabled, LLM is used to generate the message. The board agent is implemented with a custom reply function, which employs an LLM to parse the natural language input into a legal move in a structured format (e.g., UCI), and then pushes the move to the board. If the move is not legitimate, the board agent will reply with an error. Subsequently, the player agent needs to resend a message to the board agent until a legal move is made. Once the move is successfully pushed, the player agent sends the message to the opponent. As shown in Figure 15, the conversation between AI players can be natural and entertaining. When the player agent uses LLM to generate a message, it utilizes the board state and the error message from the board agent. This helps reduce the chance of hallucinating an invalid move. The chat between one player agent and the board agent is invisible to the other player agent, which helps keep the messages used in chat completion well-managed.   There are two notable benefits of using AutoGen to implement Conversational Chess. Firstly, the agent design in AutoGen facilitates the natural creation of objects and their interactions needed in our chess game. This makes development easy and intuitive.",
+    "score": 0.5399235620709563,
+    "source": "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+    "page": 30
+   }
+  ],
+  "sources": [
+   "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+   "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+   "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+   "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf",
+   "064 - AutoGen Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.132,
+   "error": null
+  }
+ ],
+ "ts": 1796159373.5648441
+}

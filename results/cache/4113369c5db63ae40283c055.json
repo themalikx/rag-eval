@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, quick one—how much does ACE cut adaptation latency on average in the Agentic Context Engineering paper?"
+ },
+ "status": 200,
+ "latency_s": 0.504,
+ "error": null,
+ "json": {
+  "query": "Hey, quick one—how much does ACE cut adaptation latency on average in the Agentic Context Engineering paper?",
+  "contexts": [
+   {
+    "text": "Sensitivity to Hyperparameter Choice ACE’s gains are stable across a wide range of reasonable hyperparameter settings (e.g., Reflector refinement rounds, number of adaptation epochs, and grow- and-refine thresholds): performance changes are modest, and ACE consistently remains above the corresponding baselines. Full discussion and detailed results are reported in Appendix §A.6.   4.7 COST AND SPEED ANALYSIS   Due to its support for incremental, “delta” context updates and non-LLM-based context merging and de-duplication, ACE demonstrates particular advantages in reducing the cost (in terms of the number of rollouts or the amount of dollar cost for token ingestion/generation) and latency of adaptation.   As examples, on the offline adaptation of AppWorld, ACE achieves 82.3% reduction in adaptation latency and 75.1% reduction in the number of rollouts as compared to GEPA (Table 4(a)). On   9Published as a conference paper at ICLR 2026   the online adaptation of FiNER, ACE achieves 91.5% reduction in adaptation latency and 83.6% reduction in token dollar cost for token ingestion/generation as compared to DC (Table 4(b)).",
+    "score": 0.6513929153652824,
+    "source": "051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf",
+    "page": 9
+   },
+   {
+    "text": "As the context grows large, the model tends to compress it into much shorter, less informative summaries, causing a dramatic loss of information. For instance, at step 60 the context contained 18,282 tokens and achieved an accuracy of 66.7, but at the very next step it collapsed to just 122 tokens, with accuracy dropping to 57.1—worse than the baseline accuracy of 63.7 without adaptation. While we highlight this through Dynamic Cheat-   3Published as a conference paper at ICLR 2026   sheet (Suzgun et al., 2025), the issue is not specific to that method; rather, it reflects a fundamental risk of end-to-end context rewriting with LLMs, where accumulated knowledge can be abruptly erased instead of preserved.   Figure 3: Example ACE-Generated Context on the AppWorld Benchmark (partially shown). ACE-generated contexts contain detailed, domain-specific insights along with tools and code that are readily usable, serving as a comprehensive playbook for LLM applications.   3 AGENTIC CONTEXT ENGINEERING (ACE)   We present ACE (Agentic Context Engineering), a framework for scalable and efficient context adaptation in both offline (e.g., system prompt optimization) and online (e.g., test-time memory adaptation) scenarios.",
+    "score": 0.6124122691570016,
+    "source": "051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf",
+    "page": 3
+   },
+   {
+    "text": "Thus, instead of compressing away domain-specific heuristics and tactics, contexts should preserve them, allowing the model to decide what matters during inference time.   To address these limitations, we introduce ACE (Agentic Context Engineering), a framework for comprehensive context adaptation in both offline settings (e.g., system prompt optimization) and online settings (e.g., test-time memory adaptation). Rather than compressing contexts into distilled summaries, ACE treats them as evolving playbooks that accumulate and organize strategies over time. By design, ACE incorporates a modular workflow of generation, reflection, and curation, while adding structured, incremental updates guided by a grow-and-refine principle. This design preserves detailed, domain-specific knowledge, prevents context collapse, and yields contexts that remain comprehensive and scalable throughout adaptation.   We evaluate ACE on two categories of LLM applications that most benefit from comprehensive, evolving contexts: (1) agents (Trivedi et al., 2024), which require multi-turn reasoning, tool use, and environment interaction, where accumulated strategies can be reused across episodes; and (2) domain-specific benchmarks, which demand specialized tactics and knowledge, like financial anal- ysis (Loukas et al., 2022; Wang et al., 2025a). Our key findings are:   • ACE consistently outperforms strong baselines, yielding average gains of 10.6% on agents and 8.6% on domain-specific benchmarks, across both offline and online adaptation settings.",
+    "score": 0.5985586542111557,
+    "source": "051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf",
+    "page": 2
+   },
+   {
+    "text": "We introduce ACE (Agentic Context Engineering), a frame- work that treats contexts as evolving playbooks that accumulate, refine, and orga- nize strategies through a modular process of generation, reflection, and curation. ACE prevents collapse with structured, incremental updates that preserve detailed knowledge and scale with long-context models. Across agent and domain-specific benchmarks, ACE optimizes contexts both offline (e.g., system prompts) and on- line (e.g., agent memory), consistently outperforming strong baselines: +10.6% on agents and +8.6% on finance, while significantly reducing adaptation latency and rollout cost. Notably, ACE could adapt effectively without labeled supervision and instead by leveraging natural execution feedback. On the AppWorld leader- board, ACE matches the top-ranked production-level agent on the overall average and surpasses it on the harder test-challenge split, despite using a smaller open- source model.",
+    "score": 0.5914584584838665,
+    "source": "051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf",
+    "page": 1
+   },
+   {
+    "text": "Method Latency (s)↓ # Rollouts↓ ReAct + GEPA 53898 1434 ReAct + ACE 9517(-82.3%) 357(-75.1%)   (a) Offline (AppWorld).   Method Latency (s)↓ Token Cost ($)↓ DC (CU) 65104 17.7 ACE 5503(-91.5%) 2.9(-83.6%)   (b) Online (FiNER).   Table 4: Cost and Speed Analysis. We measure the context adaptation latency, number of rollouts, and dollar costs of ACE against GEPA (offline) and DC (online).   Fine-Grained Cost Analysis We conduct a fine-grained cost analysis of ACE and GEPA (as a rep- resentative baseline). On AppWorld, ACE is substantially cheaper during offline adaptation, reduc- ing input/output token usage by 80.8%/83.6% vs. GEPA: ACE avoids GEPA’s prompt-validation loop and replaces repeated full rewrites with localized delta updates. At evaluation time, while ACE may use more raw input tokens due to a richer playbook, this does not necessarily translate to higher billed serving cost because a large fraction of the context is reused by KV caching; we quantify this effect in the next paragraph. Full results, including a component-wise token breakdown for both methods, are in Appendix §A.3.",
+    "score": 0.5878250343810326,
+    "source": "051 - Agentic Context Engineering Evolving Contexts for Self-Improving Language Models.pdf",
+    "page": 10
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.504,
+   "error": null
+  }
+ ],
+ "ts": 1796158668.1975622
+}

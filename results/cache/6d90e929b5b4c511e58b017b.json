@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, can you break down how the multi‑agent system for qualitative data analysis in the 'QualData' paper differs from the L3 data agents in the 'Data Agents Survey' when it comes to how autonomous they are and how much of the data pipeline they handle?"
+ },
+ "status": 200,
+ "latency_s": 0.417,
+ "error": null,
+ "json": {
+  "query": "Hey, can you break down how the multi‑agent system for qualitative data analysis in the 'QualData' paper differs from the L3 data agents in the 'Data Agents Survey' when it comes to how autonomous they are and how much of the data pipeline they handle?",
+  "contexts": [
+   {
+    "text": "DS Agent [203] - - ✓ ✓ - - ✓ - ✓ ✓ ✓ ✓ ✓ ✓ 2025 TabTab [204] - - ✓ ✓ - - - - ✓ ✓ - ✓ ✓ ✓ 2025 ByteDance Data Agent [205] - - ✓ ✓ - - - - - ✓ - ✓ ✓ ✓ 2025 BigQuery [206] - - ✓ ✓ - - ✓ - ✓ ✓ ✓ ✓ - - 2025 Cortex [207] - - ✓ ✓ ✓ - - - ✓ ✓ ✓ ✓ ✓ - 2025 Xata Agent [208] - - ✓ ✓ - ✓ ✓ ✓ - - ✓ - - - 2025 SiriusBI [209] - - - - - - - - ✓ - ✓ ✓ - ✓   L3 Data Agent   Environment Data Lake   … Tools   User   This time, help me analyze customer churn!   Perception Planning   Memory Tool Calling   Multi-agents ……   Key Factors   Pipeline   An sw   er Execution   Orchestrate   Optimize Supervise   I’ll orchestrate a tailored pipeline to manage, prepare, and analyze relavent data. Firstly, …   Task   Fig. 6: L3 Data Agents (Conditional Autonomy).",
+    "score": 0.6135851346733823,
+    "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+    "page": 14
+   },
+   {
+    "text": ".   • L2: Partial Autonomy. At L2, data agents gain the ability to perceive and interact with their environment (e.g., data lakes, code interpreters, APIs, etc.). L2 data agents evolve into procedural executors, utilizing memory, external tools, and environmental feedback to adaptively optimize their ac- tions, enabling partial autonomy in task-specific procedures. However, they operate within human-orchestrated pipelines, where humans remain responsible for managing the overall workflow and still retain dominance over data-related tasks.   • L3: Conditional Autonomy. L3 data agents are expected to autonomously orchestrate tailored data pipelines for a wide range of diverse and comprehensive data-related tasks under supervision, extending beyond human-defined workflows or specific tasks. This marks a critical transition where data agents assume dominance in data-related tasks, while humans act as supervisors overseeing the process.   • L4: High Autonomy. Human supervision is eliminated. Data agents proactively identify issues worthy of investi- gation through continuous monitoring and exploration of data lakes, and selectively and reliably orchestrate pipelines to tackle self-discovered problems. Humans delegate full responsibility and become onlookers.   • L5: Full Autonomy. The ultimate level where data agents go beyond applying existing methods, inventing novel so- lutions and pioneering new paradigms to advance the state- of-the-art in data management, preparation, and analysis, making any form of human involvement unnecessary.",
+    "score": 0.5871372850123387,
+    "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+    "page": 4
+   },
+   {
+    "text": "As illustrated in Figure 6, L3 data agents are expected to autonomously orchestrate and optimize pipelines rather than following human-defined ones; managing diverse and com- prehensive tasks that potentially span the entire data lifecycle from data management and preparation to analysis, rather than isolated and task-specific procedures. Formally, at L3, data agent A autonomously manage the entire pipeline from orchestration πA to execution ϵA, tackling versatile and com- prehensive data-related tasks T under human H supervision:   A : πA(T ,D, E ,M) → P ; ϵA(P,D, E ,M) → O H : Supervise(πA, ϵA)   Given a high-level goal such as “analyze customer churn”, L3 data agents are expected to orchestrate and coordinate an effective pipeline from data management and preparation to analysis to achieve it. However, this autonomy remains conditional, as humans retain a supervisory role.   Developing L3 data agents remains an ongoing research frontier. To date, no existing system has fully realized such versatile, self-directed orchestration capabilities that define a complete L3 data agent. However, emerging efforts from both academia and industry are beginning to address these challenges, giving rise to what we term “Proto-L3” data agents. While they do not yet achieve the full spectrum of L3, they exhibit exploratory steps and promising potential toward this goal.",
+    "score": 0.5751701190199765,
+    "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+    "page": 14
+   },
+   {
+    "text": "L2 data agents execute and optimize outputs within pre-established workflows but lack the ability to independently orchestrate pipelines tailored to high-level or evolving task goals. For example, CleanAgent [139] follows a human-crafted architecture with four specified components and workflows for data cleaning rather than autonomously orchestrating the entire process.   Task-specific rigidity. At L2, data agents are closely tied to specific domains, restricting generalizability. For instance, Chase-SQL [159] designs a pipeline specialized for NL2SQL translation and query-fixing and fine-tunes an LLM solely for SQL candidate selection. This approach can not be adopted for a broader range of data-related tasks, such as data integration or more comprehensive tasks spanning data management, preparation, and analysis. Such narrow task specialization limits their effectiveness in addressing the diverse and compre- hensive challenges common in real-world data-related tasks.   Together, the constraints of pipeline dependence and task specificity highlight that although L2 data agents represent a notable advancement towards partial autonomy, they remain primarily reactive executors rather than self-directed orchestra- tors of comprehensive and flexible data solutions that can take over the dominance and responsibility in data-related tasks.   V. L3: STRIVING FOR AUTONOMOUS DATA AGENT   A.",
+    "score": 0.5669500332758246,
+    "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+    "page": 13
+   },
+   {
+    "text": "Ji Sun, Jiannan Wang, Yong Zhang, and Guoliang Li are with Tsinghua University, Beijing, China. Chong Chen and Yanwei Xu are with Huawei. Chenglin Wu is with DeepWisdom.   responsibility allocation. Through this lens, we offer a structured review of existing research arranged by increasing autonomy, encompassing specialized data agents for data management, preparation, and analysis, alongside emerging efforts toward versatile, comprehensive systems with enhanced autonomy. We further analyze critical evolutionary leaps and technical gaps for advancing data agents, especially the ongoing L2-to-L3 transition, where data agents evolve from procedural execution to autonomous orchestration. Finally, we conclude with a forward- looking roadmap, envisioning proactive, generative data agents.   Index Terms—Data Agents, Autonomy, Data Management, Data Preparation, Data Analysis, Data Lake   I. INTRODUCTION   THE way humans interact with data is undergoing a rev- olutionary transformation. Traditionally, handling data-   related tasks has been a demanding endeavor, requiring spe- cialized expertise, extensive manual effort, and solid technical proficiency [1]–[6], fueling a long-standing aspiration in data science and analytics to develop an intelligent agent capable of autonomously managing, preparing, and analyzing data to de- liver trustworthy insights with minimal human intervention [7].",
+    "score": 0.566396423507691,
+    "source": "104 - A Survey of Data Agents Emerging Paradigm or Overstated Hype.pdf",
+    "page": 1
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.417,
+   "error": null
+  }
+ ],
+ "ts": 1796158684.792526
+}

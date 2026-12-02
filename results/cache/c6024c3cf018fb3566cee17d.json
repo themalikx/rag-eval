@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm trying to understand how ScienceFlow manages its limited batch submission quota — how does it split the quota between its two workers, and what do the workers share with each other?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.841,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-ab121624-66a2-40a9-bbcd-0b50b32d0224",
+  "object": "chat.completion",
+  "created": 1796158652,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "ScienceFlow splits the quota between two homogeneous workers, which share only short summaries of their best score and method. Each system–task run uses eight logical CPU cores, no accelerator, and less than 32 GiB peak RSS."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1706,
+   "completion_tokens": 48,
+   "total_tokens": 1754
+  },
+  "contexts": [
+   {
+    "text": "Its two workers each cover 43 conditions, with only 20 shared. One uses a general molecular and experimental- context model; the other models repeated measurements and matches treatment and control across dose and duration. Their partly non-overlapping coverage reflects complementary, protocol-aware   20         https://www.noahlab.com.hk/news/212Technical Report   hypotheses rather than duplicate searches, under the same eight submissions and batch-level feedback as the baselines.   Query-budget saturation across tasks We next track the aggregate best-so-far score across all 12 tasks to see how quickly each system uses its query quota.   Figure 9 shows that Codex leads from 10% through 20% of the quota, but ScienceFlow jumps from 38.43 to 52.24 at 25% and remains ahead thereafter. Its advantage over the strongest baseline is about five points at that point and ends at 3.01. By 50%, ScienceFlow, Codex, and Claude Code are within 2.2 points of their final scores, while Pi has reached 92% of its final score. By 80%, those four are within 0.36 points; OpenCode improves later.",
+    "score": 0.4759669704679588,
+    "source": "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+    "page": 20
+   },
+   {
+    "text": "We run each system–task pair once and report its best valid submission within these limits. ScienceFlow splits the quota between two homogeneous workers, which share only short summaries of their best score and method. Each system–task run uses eight logical CPU cores, no accelerator, and less than 32 GiB peak RSS.   Tools and baselines Agents receive an isolated workspace with shell, Python, and common data and machine-learning packages. Hidden labels and evaluator state remain outside the workspace, and network access is disabled. The model may still use knowledge learned during pretraining. We compare ScienceFlow with OpenCode, Pi, Codex, and Claude Code (OpenCode Contributors, 2026; Zechner, 2026; OpenAI, 2026a; Anthropic, 2026).   3.3.2 Main Results   We report results at both the task level and after group-balanced aggregation. As a reference, Random is the mean score of 5,000 uniformly sampled, task-sized batches. Each batch contains distinct candidates and, for ranking tasks, uses a random order.   Table 5 reports the task-level results. All five systems beat Random on every task. ScienceFlow ranks first on five tasks and second on six, placing in the top two on 11 of 12. It leads on TFBind8, UTR MRL, GFP, MCH, and Phosphorus.",
+    "score": 0.4467779461506489,
+    "source": "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+    "page": 19
+   },
+   {
+    "text": "The goal of our optimization is to minimize the discrepancy between the model’s allocation scheme 𝑀 and the optimal scheme 𝑀∗:   min |𝑀 −𝑀∗ | (3)   The optimal scheme𝑀∗ is derived through a search strategy that maximizes SLM usage while maintaining accuracy. During the opti- mization process, as the allocation scheme gradually approaches the optimal solution, both time cost 𝐶𝑇𝑖𝑚𝑒 and API cost 𝐶𝐴𝑝𝑖 decrease, while 𝐴𝑐𝑐 remains well-maintained.   4 Methodology 4.1 Division-of-Thoughts Framework The division-of-labour is a prominent concept in economics, fa- mously introduced by Adam Smith. It refers to the separation and allocation of tasks within any economic system or organization, enabling participants to specialize in specific areas based on their unique capabilities. This specialization allows individuals, organiza- tions, and nations to optimize productivity by leveraging specialized skills, equipment, and resources. This concept inspires us to con- sider a similar approach in the context of edge-cloud collaboration, where user queries can be intricately divided: simpler sub-tasks can be assigned to SLMs while more complex ones are allocated to LLMs.",
+    "score": 0.443193973336957,
+    "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+    "page": 3
+   },
+   {
+    "text": "Importantly, the training of the adapter does not require modifying the LLM’s parameters, ensuring that the LLM’s question-answering remains unaffected. Once the appropriate models have been assigned to each sub-task, reasoning proceeds along the order defined by the constructed dependency graph, leading to the final results. Figure 2WWW ’25, April 28-May 2, 2025, Sydney, NSW, Australia Chenyang Shao, Xinyuan Hu, Yutang Lin, and Fengli Xu∗   Task Pool (1) Simple Referral   T1   T2   Difficulty   0.5   0.6   T4 0.9   T3 0.3 Threshold (Difficulty < 0.5)   T1   T2   T4   T3   / Easy/Hard Subtasks   (2) Division-of-Thought   Threshold   (Difficulty < 0.5)   T1   T2   T4   T3   Figure 2: Advantage of “Division-and-Allocate” Strategy   clearly demonstrates that, compared to the simple referral strategy, DoT exhibits significant advantages in both accuracy and efficiency.   4.2 Decomposing User Query As emphasized in the division-of-labour, an effective divisionmethod serves as the foundation for collaborative work. The granularity and accuracy of division directly influence the quality and efficiency of the collaboration.",
+    "score": 0.4401389831721479,
+    "source": "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+    "page": 3
+   },
+   {
+    "text": "Figure 1 shows SWARMRESEARCH’s 23rd completed Search Agent applied batching on a fresh branch from main, even after significant serial exploration on approaches like relaxed acceptance conditions. Additionally, SWARMRESEARCH’s best solution optimizes the construction of token distributions for rejection sampling by using a persistent thread pool, top-k bounded distributions, and parallel distribution construction during batching. The best solution additionally adapts the number of target-model experts. The baseline uses k = 8 experts throughout, but SWARMRESEARCH finds that k = 8 is only necessary during prefill. For target-token generation, SWARMRESEARCH uses k = 4 for most tokens and increases to k = 5 when the previous verification round’s mean top-1 probability is less than 0.7. Unlike batching and distribution-construction optimizations, adaptive MoE expert count is not strictly lossless with respect to the original target model.   Existing inference engines (Zheng et al., 2024) already implement batching for speculative decoding and optimized token-distribution processing, while adaptive expert count has been explored outside speculative decoding (Balsamo, 2026). Other than systems optimizations, SWARMRESEARCH ex- plores decoding techniques that trade speed and accuracy, including relaxed draft acceptance and skipping verification for confident tokens. Prior work explores related techniques (Kim et al., 2023; Huang et al., 2025; Lu et al., 2025).",
+    "score": 0.4394946261949466,
+    "source": "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf",
+    "page": 10
+   }
+  ],
+  "sources": [
+   "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+   "094 - ScienceFlow A long-horizon agent for ML research, scientific discovery and beyond.pdf",
+   "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+   "060 - Division-of-Thoughts Harnessing Hybrid Language Model Synergy for Efficient On-Device Agents.pdf",
+   "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.841,
+   "error": null
+  }
+ ],
+ "ts": 1796158652.5025861
+}

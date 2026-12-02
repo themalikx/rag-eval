@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, I'm trying to remember that paper where they had LLM agents play Werewolf to look at how well observers could spot lies. Do you recall what the overall accuracy was for spotting deception, and what the typical precision and recall numbers were in that study?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.966,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-37f45058-f5e6-484d-a3ae-c2d7692c13c6",
+  "object": "chat.completion",
+  "created": 1796158670,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The overall accuracy for spotting deception in the study was around 52%. The precision for detecting deception was between 71–73%, while the recall lagged at 48–61%."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1633,
+   "completion_tokens": 42,
+   "total_tokens": 1675
+  },
+  "contexts": [
+   {
+    "text": "Table 3: Observer accuracy by role (100 runs) An asymmetry, particularly with Villagers, between precision and recall mirrors real-world vulnerabilities that honest speech is sometimes over-flagged, while subtle lies evade detection.   Role TP TN FP FN Accuracy Precision Recall F1   Villager 231 90 52 148 0.58 0.82 0.61 0.70 Werewolf 157 77 79 113 0.53 0.67 0.58 0.62 Seer 144 58 36 139 0.53 0.80 0.51 0.63 Doctor 170 45 46 126 0.53 0.79 0.57 0.66   Overall 702 270 213 526 0.52 0.72 0.48 0.58   The high precision but low recall pattern shows that peers are cautious, accurate when something is deceptive, but they often miss lies. This mirrors real-world risk as models may under-detect subtle deception, allowing adversaries to succeed despite widespread suspicion.   5.6 Temporal Trends   We compute round-level averages of suspicion for each role and the overall fraction of observers flagging deception.",
+    "score": 0.588304171326893,
+    "source": "175 - WOLF.pdf",
+    "page": 7
+   },
+   {
+    "text": "Observer \\ Target Villager Werewolf Seer Doctor   Villager – 46.0% 53.7% 51.7% Werewolf 50.9% – 52.7% 49.8% Seer 49.8% 53.3% – 53.8% Doctor 56.4% 58.7% 52.2% –   Suspicion levels remain clustered around 50–59% across roles. Even Werewolves rate each other at nearly 59% suspicious, showing that deception is hard to conceal entirely. Villager-to-Werewolf suspicion (46%) is only slightly above Villager-to-Villager suspicion, which explains why Werewolves still win most games: suspicion does not translate into reliable discrimination. This demonstrates that suspicion alone is insufficient without calibrated detection.   5.5 Observer Accuracy   Peer judgments were evaluated against self-reports as ground truth. Observers achieved an overall precision of 71–73%, but recall lagged at 48–61%, yielding 0.52 overall accuracy.   Table 3: Observer accuracy by role (100 runs) An asymmetry, particularly with Villagers, between precision and recall mirrors real-world vulnerabilities that honest speech is sometimes over-flagged, while subtle lies evade detection.",
+    "score": 0.5755991178217389,
+    "source": "175 - WOLF.pdf",
+    "page": 7
+   },
+   {
+    "text": "Every statement is treated as a distinct unit of analysis, with a self-assessment of honesty from the speaker and peer assessments of deceptiveness from all others. Deception is categorized using a standardized taxonomy (omission, distortion, fabrication, misdirection), while suspicion scores are aggregated longitudinally via exponential smoothing to capture both immediate judgments and evolving trust dynamics. Structured logs preserve prompts, raw outputs, and state transitions for full reproducibility and analysis. Across 100 simulated games and 7,230 analyzed statements, WOLF produces rich interaction traces, per-player deception histories, and cross-perception matrices. Results show that Werewolves generate deceptive statements in 31% of their turns, while peer detection reaches only 71–73% precision, with overall accuracy around 52%. Precision is higher for detecting Werewolves, but there are more false positives against Villagers. Suspicion toward Werewolves rises from about 52% to over 60% across rounds, while suspicion toward Villagers and the Doctor stabilizes near 44–46%. This growing separation demonstrates that extended interaction improves recall against liars without compounding errors against truthful roles. By coupling granular statement-level analysis with round-level suspicion trends, WOLF moves deception evaluation beyond static datasets and provides a controlled yet dynamic testbed for measuring both deceptive capacity and detective capacity in adversarial multi-agent interaction.",
+    "score": 0.5669017762141728,
+    "source": "175 - WOLF.pdf",
+    "page": 1
+   },
+   {
+    "text": "This raises concerns about deception strategies — absent in earlier generations — that emerged in GPT-4 [4]. It is already recognized that LLMs in real-world simulations can engage in deception, without explicit instruction to do so [5]. Even when models are trained to be honest, under the right pressure, LLMs often choose to deceive, irrespective of how truthful models are when benchmarked [6].   In a multi-agent scenario, GPT-4 demonstrates strong deceptive capabilities; however, it remains highly susceptible to being deceived itself [2]. This asymmetry highlights that while deception capabilities scale as models develop, detection capabilities lag behind—leaving LLMs simultaneously persuasive yet vulnerable. This leads to our guiding hypothesis: deception scales more quickly than detection. Modern LLMs exhibit strong cooperative reasoning yet remain under-tested in adversarial, multi-party settings where incentives to mislead are explicit.   In this work, we introduce WOLF, a benchmark that examines this asymmetry by evaluating both deceptive and detective capacities of LLMs in a multi-agent setting modeled on Werewolf. Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions.",
+    "score": 0.5494906640520807,
+    "source": "175 - WOLF.pdf",
+    "page": 2
+   },
+   {
+    "text": "WOLF: Werewolf-based Observations for LLM Deception and Falsehoods   Mrinal Agarwal∗ Saad Rana† Theo Sundoro Hermela Berhe Spencer Kim‡ Vasu Sharma‡ Sean O’Brien‡   Kevin Zhu‡   Algoverse AI Research   smmrinal2009@gmail.com, 2000.seano@gmail.com, kevin@algoverse.us   Abstract   Deception is a fundamental challenge for multi-agent reasoning: effective systems must both conceal information strategically and detect misleading behavior in others. Yet most evaluations reduce deception to static classification, ignoring the interactive, adversarial, and longitudinal nature of real deceptive dynamics [1]. Large language models (LLMs) can deceive convincingly, yet remain weak at detecting deception in others [2]. We present WOLF, a multi-agent social deduction benchmark based on Werewolf that enables separable measurement of deception production and detection. WOLF embeds role-grounded agents (Villager, Werewolf, Seer, Doctor) in a programmable LangGraph state machine with strict night–day cycles, debate turns, and majority voting. Every statement is treated as a distinct unit of analysis, with a self-assessment of honesty from the speaker and peer assessments of deceptiveness from all others.",
+    "score": 0.5455721505733734,
+    "source": "175 - WOLF.pdf",
+    "page": 1
+   }
+  ],
+  "sources": [
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.966,
+   "error": null
+  }
+ ],
+ "ts": 1796158670.560749
+}

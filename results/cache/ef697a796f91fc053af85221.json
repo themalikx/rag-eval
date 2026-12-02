@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, quick question about the ResearchStudio‑Reel system – how does it spin out an editable PowerPoint of the poster without having to re‑run the fill‑layout loop?"
+ },
+ "status": 200,
+ "latency_s": 0.466,
+ "error": null,
+ "json": {
+  "query": "Hey, quick question about the ResearchStudio‑Reel system – how does it spin out an editable PowerPoint of the poster without having to re‑run the fill‑layout loop?",
+  "contexts": [
+   {
+    "text": "The poster starts as a lean draft holding only each section’s essential text and a small set of selected figures (always the Method diagram and at least one key-result or teaser visual), and a measured-fill loop   PPTXRender Poster Render   Editable   Deliverables gate   (Mandatory)   Native shapes, equations, texts, 1-1 mapping   render_poster.py   ResearchStudio - Reel /Paper2PosterINPUT   COMPOSE   FINISHING   ARTIFACTS   Pick figures   Audio   Logo   Edge TTS Azure Speech   narration HTML listen buttons   mp3,   pack header institute logos   Playwright Headless Chromium   PDF + PNG   Finetune HTML   Compose poster.html   Staged-fill loop   Method + Secondary (target >= 2)   Paper2AssetsPaper2Assets   paper_spec.md   figures.json   logos/ qr/ Layout: full / half / 3-col   Style: 11 themes   Headers: 5 variants   Scan: 1-QR / 2-QR   OVERFLOW   SPILLAGE   FULL (target)   SPARSE   EMPTY   Measure   Verdict per-section   fail   pass   Slack + Polish   every section   bounded ~ 12 rounds, circuit breaker   every figure >=   FULL - 90%~98%   70% on one axis   Edit ONE section   Figure 3: The Paper2Poster pipeline.",
+    "score": 0.5554341799272373,
+    "source": "091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf",
+    "page": 4
+   },
+   {
+    "text": "Implemented as five composable skills, it uses one Paper2Assets bundle to produce a native-editable PowerPoint poster and video deck, plus a native-editable bilingual Word blog, then binds their sections, slides, video times, captions, and passages through Paper2Reel. On the 100-paper Paper2Poster benchmark, our posters achieve the best scores among automated systems on all three aesthetic sub-criteria and the best or tied-best scores on two of three information sub-criteria under two VLM judges, exceed the authors’ own on aesthetics (3.56 vs. 3.03), and win on overall quality on 74 and 95 of the 100 papers under the two judges; the capability audits in §3 further document native-editable source files and aligned deliverables across all three artifact packages. This delivery-contract pattern may extend to other dissemination targets with native authoring formats, deterministic renderers, and testable package criteria, although its evaluative, generative, and architectural limits remain to be studied (§6). By keeping generated artifacts editable and connected after generation, ResearchStudio-Reel shifts the last mile from one-way automation toward a workflow authors can inspect, navigate, and revise.   References [1] Wei Pang, Kevin Qinghong Lin, Xiangru Jian, Xi He, and Philip Torr. Paper2poster: Towards multimodal poster   automation from scientific papers. Advances in Neural Information Processing Systems, 38, 2026.",
+    "score": 0.5431276381105268,
+    "source": "091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf",
+    "page": 18
+   },
+   {
+    "text": "Rather than rasterize the finished page and reverse-engineer shapes from pixels the way a generic PDF-to-PowerPoint converter does, the bridge rebuilds each slide directly from the live DOM, reading every element’s on-screen position, size, and style and turning it into the native PowerPoint object its role calls for: a text block becomes an editable text frame that keeps its bold and italic emphasis, a figure becomes a replaceable picture, an equation stays a native editable equation rather than a flattened image, and a section card becomes a styled shape. Because the layout and its meaning are read from the DOM rather than guessed from pixels, the author can fix a typo, swap a figure, or recolor a card in PowerPoint and re-export without re-running the fill loop, turning “a poster the system designed” into one the author can continue editing.   Figure 3 summarizes the pipeline, and Figure 4 shows the staged-fill loop bringing an example poster to convergence.   2.2.3 Author Preference Alignment   Several of the poster’s defaults are not technical necessities but choices matched to what real posters and venues do, so the output reads like something an author would have made rather than a generic render. Author ground-truth posters tend to blow up their institution logos, so the header packs every logo to one shared, generous height instead of a timid uniform small mark, and caps that shared height when a paper lists many institutions so the title band absorbs the rest rather than overflow.",
+    "score": 0.5311864856905073,
+    "source": "091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf",
+    "page": 6
+   },
+   {
+    "text": "(A5) A faithful editable export. A poster the author can reopen requires converting the rendered page into native PowerPoint shapes, including native equation objects, rather than pasting in a flat image.   2.2.2 Our Solution   Composition over fixed templates (A1). Rather than maintain a combinatorial set of fixed templates, the poster is assembled at build time from four orthogonal axes: the column layout (full, half, or three-column), the visual style (one of a family of interchangeable themes, each a self-contained CSS file that adds a new look with no other code change), the title-band header (one of five arrangements of the venue logo, institution logos, and QR codes), and the internal layout of the bottom Scan-to-Read block. Only the layout is fixed by a hard rule (the Method figure’s shape routes a wide or full-column figure to a merged-column grid and everything else to a half-width default), while the remaining axes are sampled reproducibly, so a batch of posters gets a stable spread without a brittle “pick a random style” step and the agent never debates layout family or theme but only layout fill, where its budget is best spent. A companion rule that every section carry a distinct visual widget keeps adjacent sections from collapsing into an undifferentiated wall of text.   A staged fill loop (A2).",
+    "score": 0.5300495223597171,
+    "source": "091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf",
+    "page": 4
+   },
+   {
+    "text": "A shared asset bundle feeds a PowerPoint poster and video deck, plus a bilingual Word blog; rather than re-rendering the paper into a fourth format, Paper2Reel converges these already-produced artifacts at the experience level, binding poster regions, video segments, and blog passages into one interactive viewer. Artifact-specific release checks make this delivery contract testable, and Paper2Poster additionally uses a measured-fill loop. On the Paper2Poster benchmark, our Claude Code configuration achieves the best scores among automated systems on all three aesthetic sub-criteria and the best or tied-best scores on two of three information sub-criteria. Under two VLM judges, it exceeds the authors’ posters in average aesthetics (3.56 vs. 3.03) and wins on overall quality on 74 and 95 of the 100 papers under the two judges. The full pipeline additionally packages the native-editable source artifacts and their aligned viewer.   Project: https://aka.ms/ResearchStudio   (a) Poster (PAPER2POSTER) (b) Talk video (PAPER2VIDEO) (c) Bilingual blog (PAPER2BLOG)   Figure 1: Three editor-ready artifacts from one paper. From a single accepted PDF, ResearchStudio-Reel produces a print-ready conference poster, a narration-aligned talk video, and a bilingual blog spread, shown here across example papers.",
+    "score": 0.528101719574263,
+    "source": "091 - ResearchStudio-Reel Automate the Last Mile of Research from Paper to Poster, Video, and Blog.pdf",
+    "page": 1
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.466,
+   "error": null
+  }
+ ],
+ "ts": 1796158675.5871942
+}

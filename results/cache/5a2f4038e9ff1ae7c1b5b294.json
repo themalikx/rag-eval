@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "agents"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.382,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-1c1bce58-07c4-498e-a13a-f8594dacf97d",
+  "object": "chat.completion",
+  "created": 1796158722,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "Agents are systems that independently accomplish tasks on your behalf. They possess core characteristics that allow them to act reliably and consistently on behalf of a user, such as leveraging an LLM to manage workflow execution, having access to various tools to interact with external systems, and operating within clearly defined guardrails. Agents are uniquely suited to workflows where traditional deterministic and rule-based approaches fall short. They can be built using components like a model backbone (typically an LLM) and an outer loop that interfaces with the environment. Agents can also have personas that describe their role, personality, and the tools they have access to, which can influence their behavior and performance in tasks."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1562,
+   "completion_tokens": 133,
+   "total_tokens": 1695
+  },
+  "contexts": [
+   {
+    "text": "Agents are systems that independently accomplish tasks on your behalf.   A workflow is a sequence of steps that must be executed to meet the user’s goal, whether that's resolving a customer service issue, booking a restaurant reservation, committing a code change,   or generating a report.   Applications that integrate LLMs but don’t use them to control workflow execution—think simple chatbots, single-turn LLMs, or sentiment classifiers—are not agents.   More concretely, an agent possesses core characteristics that allow it to act reliably and consistently on behalf of a user:   01 It leverages an LLM to manage workflow execution and make decisions. It recognizes when a workflow is complete and can proactively correct its actions if needed. In case   of failure, it can halt execution and transfer control back to the user.   02 It has access to various tools to interact with external systems—both to gather context and to take actions—and dynamically selects the appropriate tools depending on the workflow’s current state, always operating within clearly defined guardrails.   4 A practical guide to building agentsWhen should you build an agent?   Building agents requires rethinking how your systems make decisions and handle complexity. Unlike conventional automation, agents are uniquely suited to workflows where traditional deterministic and rule-based approaches fall short.   Consider the example of payment fraud analysis. A traditional rules engine works like a checklist, flagging transactions based on preset criteria.",
+    "score": 0.5121343946429301,
+    "source": "033 - A practical guide to building agents.pdf",
+    "page": 4
+   },
+   {
+    "text": "Artificial intelligence (AI) developers are shifting their focus to building agents that can operate independently, with little human intervention. To be an agent is to have the ability to perceive   and act on an environment in a goal-directed and autonomous way1. For example, a digital agent could be programmed to browse the web and make online purchases on behalf of a user — comparing prices, selecting items and completing checkouts. A robot with arms could be an agent if it could pick up objects, open doors or assemble parts without being told how to do each step.   Companies such as the digital-marketing firm Salesforce, based in San Francisco, California, and computer graphics and hardware firm Nvidia, based in Santa Clara, California, are already offering customer-services solutions for businesses, using agents. In the near future, AI assistants might be able to fulfil complex multistep requests, such as ‘get me a better mobile- phone contract’, by retrieving a list of contracts from a price-comparison website, selecting the best option, authorizing the switch, cancelling the old contract, and arranging the transfer of cancellation fees from the user’s bank account.   The rise of more-capable AI agents is likely to have far-reaching political, economic and social consequences.",
+    "score": 0.494339667116891,
+    "source": "183 - We need a new ethics for a world of AI agents.pdf",
+    "page": 1
+   },
+   {
+    "text": "In the   Appendix A, we provide additional results where we control diversity via the sampling temperature parameter.   22 Research Agents andMLE-bench   Agents Broadly, Wooldridge and Jennings (1995) define an agent as a computer system that is situated in some environment and that is capable of autonomous action in this environment in order to meet its design objectives. In the particular context of recent work on research agents based on generative AI and LLMs (Schick et al., 2023; Boiko et al., 2023; Shen et al., 2023; Huang et al., 2024; Swanson et al., 2025; Toledo et al., 2025; Zhao et al., 2025), we specifically refer to agent systems implemented using two main components: 1. a model backbone (typically, an LLM), which processes observations from the environment as prompts and emits text-based actions, and 2. an outer loop making use of the model backbone to interface with the environment. This outer loop orchestrating the LLM actions is usually referred to as agentic frameworks or agentic scaffolds in the literature (Wu et al., 2022). The environments for AI research agents allow the agent to create and run code among other tools (Schick et al., 2023).",
+    "score": 0.4824148993060641,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 2
+   },
+   {
+    "text": "In this paper, we follow the definition of agent that consists of “brain, perception, and action” [31]. These components satisfy the minimum requirements for agents to understand, reason, and act on the environment around them.   Agent Persona. An agent persona describes the role or personality that the agent should take on, including any other instructions specific to that agent. Personas also contain descriptions of any tools the agent has access to. They make the agent aware of their role, the purpose of their tools, and how to leverage them effectively. Researchers have found that “shaped personality verifiably influences Large Language Model (LLM) behavior in common downstream (i.e. subsequent) tasks, such as writing social media posts” [21]. Solutions that use multiple agent personas to solve problems also show significant improvements compared to Chain-of-Thought (CoT) prompting where the model is asked to break down its plans step by step [28, 29].   Tools. In the context of AI agents, tools represent any functions that the model can call. They allow the agent to interact with external data sources by pulling or pushing information to that source. An example of an agent persona and associated tools is a professional contract writer. The writer is given a persona explaining their role and the types of tasks it must accomplish. It is also given tools related to adding notes to a document, reading an existing document, or sending an email with a final draft.   Single Agent Architectures.",
+    "score": 0.4772885602201422,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 2
+   },
+   {
+    "text": "Although no universally accepted definition of agents exists [9], a consensus about the typical agent properties can be found in the literature. Among the most named properties are: reaction to the environment, autonomy, goal-orientation and persistence [10]. VDI guideline 2653 defines agents as follows: \"A technical agent is a delimited (hardware or/and software) entity with defined goals. A technical agent strives to achieve these goals through autonomous behavior, interacting with his environment and with other agents.\" [11]. Multiple agents can collaborate on a task in a multi-agent system. Approaches using the MAS implementation paradigm usually make use of the previously described agent properties. However, based on the purpose of the application, some properties are put more into focus than others.   Assistance systems that aim to support the user in a specified situation or during a specific action are another field where MAS can be applied. The goal orientation along with other agent properties can be used to provide adequate support to the user. The approaches in that field can be classified into different levels of automation, from simple assistance activities like data evaluation to highly automated or even autonomous execution of actions.",
+    "score": 0.47637089384905396,
+    "source": "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf",
+    "page": 1
+   }
+  ],
+  "sources": [
+   "033 - A practical guide to building agents.pdf",
+   "183 - We need a new ethics for a world of AI agents.pdf",
+   "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+   "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+   "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.382,
+   "error": null
+  }
+ ],
+ "ts": 1796158722.474015
+}

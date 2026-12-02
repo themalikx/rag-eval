@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, looking at the Autodata paper—how many source docs did they process total, and how many of those got an accept verdict after the agentic loop?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.876,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-584ca8e4-b6b7-4824-828b-3bf3748e3bb5",
+  "object": "chat.completion",
+  "created": 1796158655,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The context does not provide the total number of source documents processed by the Autodata paper. However, it does mention that the agentic loop produced 1.3k high-quality accepted examples from a 10k-paper corpus."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1666,
+   "completion_tokens": 50,
+   "total_tokens": 1716
+  },
+  "contexts": [
+   {
+    "text": ". CoT Self-Instruct data). Left : per-step Kimi-K2.6 rubric reward, EMA-smoothed. Middle / Right : mean@3 on the CoT and Agentic held-out test sets (each is in-distribution for one arm, out-of-distribution for the other). Agentic-trained leads on both held-out sets throughout training, with the larger margin on the harder Agentic test.   removes questions with paper-specific reference leakage, short contexts, or malformed rubrics) further filters this set and we retain 1.3k high-quality accepted examples as the Agentic Self-Instruct data for RL training. For the CoT Self-Instruct baseline we also apply the same quality verifier and sample an equal amount of 1.3k filtered data for fair comparison.   3.1.1 Agentic Self-Instruct Loop Analysis   Running the data creation loop over our 10k-paper corpus, the agent needed substantial iterations to produce an accepted question: a mean of 6.59 rounds per accepted item (Table 1), with a long tail extending past 10 rounds on a fraction of papers. The failure modes we saw at each round were heavily one-sided: across 880 pre-acceptance rounds, 80% of failed rounds were rejected because the question was too easy and the weak solver scored too high, 13% because the strong solver could not reliably solve them either.",
+    "score": 0.48903168833240274,
+    "source": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+    "page": 5
+   },
+   {
+    "text": "Val: Agentic Self-Instruct mean@3   CoT Self-Instruct Agentic Self-Instruct   Figure 3 Train reward and held-out validation for the two CS RL runs (Qwen3.5-4B trained on Agentic vs. CoT Self-Instruct data). Left : per-step Kimi-K2.6 rubric reward, EMA-smoothed. Middle / Right : mean@3 on the CoT and Agentic held-out test sets (each is in-distribution for one arm, out-of-distribution for the other). Agentic-trained leads on both held-out sets throughout training, with the larger margin on the harder Agentic test.   removes questions with paper-specific reference leakage, short contexts, or malformed rubrics) further filters this set and we retain 1.3k high-quality accepted examples as the Agentic Self-Instruct data for RL training. For the CoT Self-Instruct baseline we also apply the same quality verifier and sample an equal amount of 1.3k filtered data for fair comparison.   3.1.1 Agentic Self-Instruct Loop Analysis   Running the data creation loop over our 10k-paper corpus, the agent needed substantial iterations to produce an accepted question: a mean of 6.59 rounds per accepted item (Table 1), with a long tail extending past 10 rounds on a fraction of papers.",
+    "score": 0.46206125745693155,
+    "source": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+    "page": 5
+   },
+   {
+    "text": "4Expert OutReach   1   Expert Task   Submission   Editing   Auto-Review w. Agent   Website Display   Task Implementation   Execution   Backend Trigger & Email Notified   QC Committee Review   Issues Found Quality Control (QC)   Feedback   3 2   Engineer Review   5 4   Major Revision · Minor Revision   Borderline Acc · Acc · Strong Acc   Advisory Committee   Expert Practitioners   Figure 4: Task construction pipeline. Tasks proceed from expert sourcing through submission, first-pass review, engineering implementation, and final quality control.   External submissions 960 variants Total 1,490 Strong Accept 42 86 128   Accept 344 369   Borderline Accept 35 122 157   Minor Revision 49 109 158   Major Revision 148 148   150 Public   1,017 Private   323 Unverified   Commissioned build 530 variants, internally authored   Commissioned 48 416 66 530   Figure 5: Provenance and review yield. The 1,490 task in- stances split into 960 external submissions (top, by first-pass review verdict) and 530 commissioned tasks (bottom). Each bar is segmented by release state: 150 public, 1,017 private, and 323 unverified pending QC.",
+    "score": 0.4615281603928493,
+    "source": "144 - Agents' Last Exam.pdf",
+    "page": 4
+   },
+   {
+    "text": "Saha, E. Helenowski, W. Yuan, O. Golovneva, J. Lanchantin, Y. Bachrach, J. Foerster, X. Li, H. Fang, S. Sukhbaatar, and J. Weston. Autodata: An agentic data scientist to create high quality synthetic data. arXiv preprint arXiv:2606.25996, 2026. URL https://arxiv.org/ abs/2606.25996. 12   R. T. Lange, Q. Sun, A. Prasad, M. Faldor, Y. Tang, and D. Ha. Towards robust agentic CUDA kernel benchmarking, verification, and optimization. arXiv preprint arXiv:2509.14279, 2025. URL https://arxiv.org/abs/ 2509.14279. 12   17         https://proceedings.mlr.press/v235/huang24y.html        https://proceedings.mlr.press/v235/huang24y.html        https://arxiv.org/abs/2406.04268        https://arxiv.org/abs/2606.26294",
+    "score": 0.456894591414806,
+    "source": "090 - Recursive self-improvement of AI research agents.pdf",
+    "page": 17
+   },
+   {
+    "text": "The aggregate effect of this search is visible in the corpus statistics in Table 1: the weak solver’s score drops by 22 points (0.677 → 0.458) while the strong solver’s score improves by 8 points (0.696 → 0.772), confirming that the accepted questions are harder in a way the strong solver’s deeper reasoning specifically rewards. That is, the agentic data creation loop produces questions that specifically reward stronger model capabilities, rather than questions both models can answer.   Improvement works through exploration. Each round the agent generates a new question from a different reasoning angle, guided by feedback on which previous questions were too easy or failed to discriminate. The   5Figure 4 Autodata creation of CS research questions. Shown is the progression of Agentic Self-Instruct generating a training example with corresponding evaluation rubric for a given paper about Large Language Modeling.   accepted questions after the agentic loop also qualitatively test different reasoning types: specific technical mechanisms, multi-step derivations, and paper-specific design tradeoffs, compared to the broader, more generic questions produced without this loop.",
+    "score": 0.45656542258522265,
+    "source": "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+   "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf",
+   "144 - Agents' Last Exam.pdf",
+   "090 - Recursive self-improvement of AI research agents.pdf",
+   "125 - Autodata An agentic data scientist to create high quality synthetic data.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.876,
+   "error": null
+  }
+ ],
+ "ts": 1796158655.3720121
+}

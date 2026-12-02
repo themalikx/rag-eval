@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, quick question about the LLM Agents as Social Scientists paper—what's the exact % drop in performance when you take out the G-Refine module during the behavior graph generation step of YuLan-OneSim?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.774,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-0f5b21d4-91c2-4af7-aad4-0335416e2499",
+  "object": "chat.completion",
+  "created": 1796158667,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The performance drops by 27.1% when the G-Refine module is removed during the behavior graph generation step of YuLan-OneSim."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1672,
+   "completion_tokens": 33,
+   "total_tokens": 1705
+  },
+  "contexts": [
+   {
+    "text": "Finally, we conduct an ablation study by in- dividually removing each component of our framework (Fig. 2c–d). Here, G-Refine and C-Refine denote the LLM-driven validation and iterative repair modules applied at the behavior graph stage and the code generation stage, respectively. For behavior graph generation, removing G-Refine causes a 27.1% performance drop, confirming that automated verification is essential for producing high-quality behavior graphs. For code generation, the agent behavior graph is by far the most influential component—its removal leads to the largest degradation by 35.8%, validating our core design of progressively translating natural-language descriptions into structured behavior graphs   4a b   c d   e f   g   Figure 2: Platform capability validation of YuLan-OneSim. a, Human expert ratings for auto-generated code across eight social science domains. b, Error type distribution across domains. c, Ablation study on workflow scores: OneSim vs. w/o G-Valid. d, Code quality ablation: four variant comparison. e, Runtime scaling with agent count. f, Distributed vs. single-node deployment efficiency. g, Feedback-driven optimization trajectories for two backbone models (Qwen2.5-1.5B, Llama-3.2-1B) under SFT and DPO strategies.   before generating executable code.",
+    "score": 0.5821515944596204,
+    "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+    "page": 4
+   },
+   {
+    "text": "before generating executable code. Removing C-Refine and G-Refine also results in meaningful drops of 22.4% and 19.4%, respectively. Notably, G-Refine’s impact on code quality reflects the fact that the behavior graph serves as the direct input to code generation, and lower graph quality inevitably propagates downstream.   5Distributed architecture for scalable simulation. Large-scale social experiments are es- sential for achieving statistical power, capturing population-level dynamics, and testing theories across diverse conditions. YuLan-OneSim employs an event-driven, asynchronous architecture: events encapsulate agent actions and environmental changes, while agents subscribe to relevant event types, enabling natural parallelism. A Master–Worker distributed design orchestrates paral- lel execution: the master node manages agent registry and global state; worker nodes execute agent logic in parallel; high-performance gRPC [30] communication with optimized batching minimizes overhead; topology-aware allocation co-locates frequently interacting agents to reduce cross-node communication. To evaluate the scalability of our framework, we examine two questions: (1) whether our framework can support large-scale LLM-agent simulations, and (2) how much our event-driven parallel architecture contributes to efficiency. As shown in Fig. 2e, the simulator scales smoothly from 1k to 100k agents, completing a single simulation round with 100k concur- rent agents in approximately 3,538 seconds.",
+    "score": 0.5456126568799123,
+    "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+    "page": 5
+   },
+   {
+    "text": "Ablation analysis confirms that the behavior graph is the most influential component: its removal leads to the largest quality degradation, followed by removing the code-level refinement module and the graph validation module. To further support researchers, we provide a default repository of 50 scenarios spanning eight social-science   14domains, including economics, sociology, politics, psychology, organizational studies, demography, law, and communication, as ready-to-use examples.   Distributed architecture for scalable simulation. Each agent in YuLan-OneSim comprises four modules: a profile module storing public and private attributes, a memory module supporting configurable storage strategies (e.g., sliding windows, vector databases, knowledge graphs), a plan- ning module implementing reasoning approaches such as Chain-of-Thought, Belief-Desire-Intention, and Theory-of-Mind, and an action module that converts the above components into specific be- haviors. The simulation engine employs an event-driven, asynchronous architecture centered on an event bus: events encapsulate agent actions and environmental state changes with full contex- tual metadata, while agents subscribe to relevant event types, enabling natural representation of concurrent activities and complex causal relationships.   For large-scale simulations, a Master–Worker distributed design orchestrates parallel execution.",
+    "score": 0.5101830799900635,
+    "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+    "page": 14
+   },
+   {
+    "text": "As shown in Fig. 2e, the simulator scales smoothly from 1k to 100k agents, completing a single simulation round with 100k concur- rent agents in approximately 3,538 seconds. Fig. 2f further compares our distributed architecture against a single-node baseline. When agent counts are small, the speedup is modest, as LLM infer- ence dominates the overall cost. However, at 10k agents our framework achieves a 3–4 × speedup, demonstrating its capacity to support population-level social simulations.   Feedback mechanism for reliable simulation. General-purpose LLMs are not specifically trained for social-science domains and often produce unreliable simulation outcomes that can accu- mulate over extended runs. To address this, we design a Verifier–Reasoner–Refiner–Tuner (VR2T) multi-agent feedback framework that iteratively evaluates simulation outputs and fine-tunes the backbone LLMs. The verifier assesses response correctness, the reasoner provides explanatory diag- noses, the refiner revises low-scoring outputs, and the tuner conducts supervised or reinforcement- based fine-tuning. Each component can operate in either fully automatic or human-in-the-loop mode, enabling the platform to serve as a “social-science gym” in which LLMs progressively ac- quire social intelligence through continual simulation and feedback.",
+    "score": 0.4834200886943567,
+    "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+    "page": 6
+   },
+   {
+    "text": "To support arbitrary experimental designs, YuLan-OneSim translates natural-language scenario descriptions into exe- cutable simulation code through a structured pipeline. User inputs are first formalized following the ODD (Overview, Design Concepts, Details) protocol [25], a standard documentation format for agent-based models, through interaction with a dedicated LLM agent that resolves ambiguities. A behavior graph G = {N , E} is then constructed, where each node ni ∈ N represents an action associated with an agent type, and each directed edge eij ∈ E indicates that action ni can trigger action nj via a structured event carrying typed variables. The graph undergoes structural vali- dation and semantic validation. Guided by the validated graph, executable code is generated via breadth-first traversal, instantiating each node against base code templates, and iteratively refined through compilation testing and logical verification.   Finally, code and data are decoupled: environment data, agent profiles, and agent relationships are specified independently to enable flexible configuration. This progressive construction from logical specification to structured behavior graph and finally to concrete code constitutes a workflow that ensures stable, high-quality scenario generation. Ablation analysis confirms that the behavior graph is the most influential component: its removal leads to the largest quality degradation, followed by removing the code-level refinement module and the graph validation module.",
+    "score": 0.47542783561976126,
+    "source": "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+    "page": 14
+   }
+  ],
+  "sources": [
+   "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+   "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+   "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+   "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf",
+   "107 - LLM Agents as Social Scientists A Human–AI Collaborative Platform for Social Science Automation.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.774,
+   "error": null
+  }
+ ],
+ "ts": 1796158667.547446
+}

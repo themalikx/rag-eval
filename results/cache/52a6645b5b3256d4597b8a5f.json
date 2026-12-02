@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Why does Anthropic's 'Building effective agents' recommend always starting with a complex multi-agent framework?"
+ },
+ "status": 200,
+ "latency_s": 0.484,
+ "error": null,
+ "json": {
+  "query": "Why does Anthropic's 'Building effective agents' recommend always starting with a complex multi-agent framework?",
+  "contexts": [
+   {
+    "text": "Engineering at Anthropic   Building effective agents   We've worked with dozens of teams building LLM agents across   industries. Consistently, the most successful implementations   use simple, composable patterns rather than complex   frameworks.   Published Dec 19, 2024   Note: Much of the tooling landscape described in this post has changed since   December 2024. For our current approach, see how we built Claude Managed Agents   and the Managed Agents documentation.   Over the past year, we've worked with dozens of teams building large language model   (LLM) agents across industries. Consistently, the most successful implementations   weren't using complex frameworks or specialized libraries. Instead, they were   building with simple, composable patterns.         https://www.anthropic.com/engineering        https://www.anthropic.com/engineering/managed-agents        https://platform.claude.com/docs/en/managed-agents/overview        https://platform.claude.com/docs/en/managed-agents/overview        https://www.anthropic.com/In this post, we share what we’ve learned from working with our customers and   building agents ourselves, and give practical advice for developers on building   effective agents.   What are agents?   \"Agent\" can be defined in several ways. Some customers define agents as fully   autonomous systems that operate independently over extended periods, using   various tools to accomplish complex tasks.",
+    "score": 0.5575235281237706,
+    "source": "034 - Building effective agents.pdf",
+    "page": 1
+   },
+   {
+    "text": "We highlight how these implementations facilitate goal execution through inter-agent communication and collaborative plan execution. This is not intended to be an exhaustive list of all agent frameworks, our goal is to provide broad coverage of key themes and examples related to multi-agent patterns.   4.2 Key Themes   Multi-agent architectures create an opportunity for both the intelligent division of labor based on skill and helpful feedback from a variety of agent personas. Many multi-agent architectures work in stages where teams of agents are   6created and reorganized dynamically for each planning, execution, and evaluation phase [2, 9, 18]. This reorganization provides superior results because specialized agents are employed for certain tasks, and removed when they are no longer needed. By matching agents roles and skills to the task at hand, agent teams can achieve greater accuracy and decrease time to meet the goal. Key features of effective multi-agent architectures include clear leadership in agent teams, dynamic team construction, and effective information sharing between team members so that important information does not get lost in superfluous chatter.   4.3 Examples   Embodied LLM Agents Learn to Cooperate in Organized Teams. Research by Guo et al. demonstrates the impact of a lead agent on the overall effectiveness of the agent team [9]. This architecture contains a vertical component through the leader agent, as well as a horizontal component from the ability for agents to converse with other agents besides the leader.",
+    "score": 0.5322464651685387,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 6
+   },
+   {
+    "text": "Most observed agent implementations broadly follow the plan, act, and evaluate process to iteratively solve problems.   We find that both single and multi-agent architectures demonstrate compelling performance on complex goal execution. We also find that across architectures clear feedback, task decomposition, iterative refinement, and role definition yield improved agent performance.   5.2 Key Findings   Typical Conditions for Selecting a Single vs Multi-Agent Architecture. Based on the aforementioned agent patterns, we find that single-agent patterns are generally best suited for tasks with a narrowly defined list of tools and where processes are well-defined. Single agents are also typically easier to implement since only one agent and set of tools needs to be defined. Additionally, single agent architectures do not face limitations like poor feedback from other agents or distracting and unrelated chatter from other team members. However, they may get stuck in an execution loop and fail to make progress towards their goal if their reasoning and refinement capabilities are not robust.   8Multi-agent architectures are generally well-suited for tasks where feedback from multiple personas is beneficial in accomplishing the task. For example, document generation may benefit from a multi-agent architecture where one agent provides clear feedback to another on a written section of the document. Multi-agent systems are also useful when parallelization across distinct tasks or workflows is required. Crucially, Wang et. al finds that multi-agent patterns perform better than single agents in scenarios when no examples are provided [26].",
+    "score": 0.5255699636857979,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 8
+   },
+   {
+    "text": "When your agents fail to follow complicated instructions   or consistently select incorrect tools, you may need to further divide your system and introduce more distinct agents.   Practical guidelines for splitting agents include:   Complex logic When prompts contain many conditional statements   (multiple if-then-else branches), and prompt templates get difficult to scale, consider dividing each logical segment across separate agents.   Tool overload The issue isn’t solely the number of tools, but their similarity   or overlap. Some implementations successfully manage   more than 15 well-defined, distinct tools while others struggle with fewer than 10 overlapping tools. Use multiple agents   if improving tool clarity by providing descriptive names,   clear parameters, and detailed descriptions doesn’t   improve performance.   16 A practical guide to building agentsMulti-agent systems   While multi-agent systems can be designed in numerous ways for specific workflows and requirements, our experience with customers highlights two broadly applicable categories:   Manager (agents as tools) A central “manager” agent coordinates multiple specialized agents via tool calls, each handling a specific task or domain.   Decentralized (agents handing off to agents)   Multiple agents operate as peers, handing off tasks to one another based on their specializations.   Multi-agent systems can be modeled as graphs, with agents represented as nodes. In the manager pattern, edges represent tool calls whereas in the decentralized pattern, edges represent handoffs that transfer execution between agents.",
+    "score": 0.5251734424239267,
+    "source": "033 - A practical guide to building agents.pdf",
+    "page": 16
+   },
+   {
+    "text": "Prioritize transparency by explicitly showing the agent’s planning steps.   3. Carefully craft your agent-computer interface (ACI) through thorough tool   documentation and testing.   Frameworks can help you get started quickly, but don't hesitate to reduce abstraction   layers and build with basic components as you move to production. By following   these principles, you can create agents that are not only powerful but also reliable,   maintainable, and trusted by their users.   Acknowledgements   Written by Erik S. and Barry Zhang. This work draws upon our experiences building   agents at Anthropic and the valuable insights shared by our customers, for which   we're deeply grateful.   Appendix 1: Agents in practice   Our work with customers has revealed two particularly promising applications for AI   agents that demonstrate the practical value of the patterns discussed above. Both   applications illustrate how agents add the most value for tasks that require both   conversation and action, have clear success criteria, enable feedback loops, and   integrate meaningful human oversight.   A. Customer support   Customer support combines familiar chatbot interfaces with enhanced capabilities   through tool integration.",
+    "score": 0.5070068765832051,
+    "source": "034 - Building effective agents.pdf",
+    "page": 12
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.484,
+   "error": null
+  }
+ ],
+ "ts": 1796158704.656998
+}

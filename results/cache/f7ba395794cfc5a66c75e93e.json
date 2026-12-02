@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "What does the Toolformer paper propose for teaching language models to use tools?"
+ },
+ "status": 200,
+ "latency_s": 0.438,
+ "error": null,
+ "json": {
+  "query": "What does the Toolformer paper propose for teaching language models to use tools?",
+  "contexts": [
+   {
+    "text": "Toolformer: Language models can teach themselves to use tools. arXiv preprint arXiv:2302.04761, 2023. URL https://arxiv.org/abs/2302.04761.   Dingfeng Shi, Jingyi Cao, Qianben Chen, Weichen Sun, Weizhen Li, Hongxuan Lu, Fangchen Dong, Tianrui Qin, King Zhu, Minghao Liu, et al.",
+    "score": 0.6344876129394778,
+    "source": "111 - Apodex 1.1 Scaling Agentic Intelligence for Complex Work.pdf",
+    "page": 32
+   },
+   {
+    "text": "Toolformer: Language models can teach themselves to use tools. Advances in Neural Information Processing Systems, 2024, 36   16. Zhu X, Chen Y, Tian H, Tao C, Su W, Yang C, Huang G, Li B, Lu L, Wang X, others . Ghost in the minecraft: Generally capable agents for open-world enviroments via large language models with text-based knowledge and memory. arXiv preprint arXiv:2305.17144, 2023   17. Sclar M, Kumar S, West P, Suhr A, Choi Y, Tsvetkov Y. Minding language models’(lack of) theory of mind: A plug-and-play multi-character belief tracker. arXiv preprint arXiv:2306.00924, 2023   18. Qian C, Cong X, Yang C, Chen W, Su Y, Xu J, Liu Z, Sun M. Communicative agents for software develop- ment. arXiv preprint arXiv:2307.07924, 2023   19. al. e C. Agentverse. https://github.com/ OpenBMB/AgentVerse, 2023   20. Park J S, O’Brien J, Cai C J, Morris M R, Liang P, Bernstein M S. Generative agents: Interactive simu- lacra of human behavior.",
+    "score": 0.5507925687131722,
+    "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+    "page": 34
+   },
+   {
+    "text": "This is often referred to as ‘tool use’. Indeed, database access was standard for task-based dialogue systems (Budzianowski et al., 2020; Wen et al., 2017) and, similarly, access to external APIs and memory have been integrated into modern (multimodal) assistants (e.g. Boureau and Weston, 2017; Komeili et al., 2022; Xu et al., 2021c; Liu et al., 2023a). For example, models can learn how and when to use tools such as calculators or machine translation systems (Schick et al., 2023). Assistants like those analysed by Glaese et al. (2022) and Thoppilan et al. (2022) can also cite sources retrieved from internet searches, and they might be considered more trustworthy (Chiesurin et al., 2023). Language models can also interface with the world via additional inputs such as images and videos (Alayrac et al., 2022; Reed et al., 2022). The PaLM-E model (Driess et al., 2023) demonstrates that language models can be integrated into embodied setups in which additional inputs – like visual inputs – are integrated into a language model, and language model outputs are connected to low-level robotic controllers. This allows the model to accomplish tasks like moving objects on a table or finding objects in a kitchen.",
+    "score": 0.5415599372305995,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 28
+   },
+   {
+    "text": "In: International Con- ference on Machine Learning. 2019, 1052–1061   12. Shinn N, Cassano F, Gopinath A, Narasimhan K, Yao S. Reflexion: Language agents with verbal reinforcement learning. Advances in Neural Information Processing Systems, 2024, 36   13. Shen Y, Song K, Tan X, Li D, Lu W, Zhuang Y. Hug- ginggpt: Solving ai tasks with chatgpt and its friends in hugging face. Advances in Neural Information Pro- cessing Systems, 2024, 36   14. Qin Y, Liang S, Ye Y, Zhu K, Yan L, Lu Y, Lin Y, Cong X, Tang X, Qian B, others . Toolllm: Facilitating large language models to master 16000+ real-world apis. arXiv preprint arXiv:2307.16789, 2023   15. Schick T, Dwivedi-Yu J, Dessì R, Raileanu R, Lomeli M, Hambro E, Zettlemoyer L, Cancedda N, Scialom T. Toolformer: Language models can teach themselves to use tools. Advances in Neural Information Processing Systems, 2024, 36   16.",
+    "score": 0.5290071070876076,
+    "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+    "page": 34
+   },
+   {
+    "text": "Peer-reviewed.   18. Patil, S.; et al. Gorilla: Large Language Model Connected with Massive APIs. arXiv preprint 2023, [arXiv:2305.15334]. Peer-reviewed.   19. Qin, Y.; et al. ToolLLM: Facilitating Large Language Models to Master 16000+ Real-World APIs. In Proceedings of the International Conference on Learning Representations (ICLR 2024), 2024. Peer-reviewed.   20. Qu, C.; et al. Tool Learning with Large Language Models: A Survey. Frontiers of Computer Science 2024, [arXiv:2405.17935]. Peer-reviewed.   21. Schick, T.; et al. Toolformer: Language Models Can Teach Themselves to Use Tools. In Proceedings of the Advances in Neural Information Processing Systems (NeurIPS 2023), 2023, [arXiv:2302.04761]. Peer- reviewed.   22. Shinn, N.; et al. Reflexion: Language Agents with Verbal Reinforcement Learning. In Proceedings of the Advances in Neural Information Processing Systems (NeurIPS 2023), 2023, [arXiv:2303.11366]. Peer- reviewed.   23. Wang, L.; et al.",
+    "score": 0.5164118637703528,
+    "source": "043 - Agent Harness for Large Language Model Agents.pdf",
+    "page": 101
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.438,
+   "error": null
+  }
+ ],
+ "ts": 1796158700.369149
+}

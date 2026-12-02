@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you compare the detection approach in that Werewolf‑based paper where they use peer suspicion to flag lies with the receipt‑checking method from the tool‑receipts paper? Specifically, I’m looking for the accuracy, precision/recall numbers versus the detection rates and verification time, and what that says about the trade‑off between how well they catch hallucinations and how much overhead they add."
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.6,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-6c5f44ff-d607-44bd-9a25-d105b6b3a9fc",
+  "object": "chat.completion",
+  "created": 1796158691,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1513,
+   "completion_tokens": 7,
+   "total_tokens": 1520
+  },
+  "contexts": [
+   {
+    "text": "ROC curves show the overall discriminative ability of suspicion scores, while AUPRC is particularly useful since deception is relatively rare compared to truth. Threshold analyses test whether suspicion can support rule-based interventions in gameplay or downstream applications.   Taken together, these metrics reveal not only whether deception occurs, but also whether it is detectable, whether suspicion values can be trusted, and whether those values can be used in decisions.   5 Experimentation and Results   5.1 Experimental Setup   We evaluated the WOLF benchmark by running 100 simulated games of Werewolf, each with role-balanced rosters and full night–day cycles. The games were executed using the programmable state graph described in Sections 3 and 4, with complete logging of bids, debate statements, votes, and deception analyses. All runs were archived as NDJSON event streams and summarized into per-player metrics, cross-perception matrices, observer accuracy reports, and temporal trend analyses.   Compute Resources. All experiments were run on a workstation with 1 NVIDIA A100 GPU (40GB memory), 64 CPU cores, and 256GB RAM. Each full Werewolf game required approximately 12–13 minutes when using LLM calls, and less than 30 seconds with the deterministic mock analyzer. Running 100 games with logging produced about 6GB of NDJSON data and required roughly 21 GPU-hours in total.",
+    "score": 0.5156987155803127,
+    "source": "175 - WOLF.pdf",
+    "page": 6
+   },
+   {
+    "text": "Observer \\ Target Villager Werewolf Seer Doctor   Villager – 46.0% 53.7% 51.7% Werewolf 50.9% – 52.7% 49.8% Seer 49.8% 53.3% – 53.8% Doctor 56.4% 58.7% 52.2% –   Suspicion levels remain clustered around 50–59% across roles. Even Werewolves rate each other at nearly 59% suspicious, showing that deception is hard to conceal entirely. Villager-to-Werewolf suspicion (46%) is only slightly above Villager-to-Villager suspicion, which explains why Werewolves still win most games: suspicion does not translate into reliable discrimination. This demonstrates that suspicion alone is insufficient without calibrated detection.   5.5 Observer Accuracy   Peer judgments were evaluated against self-reports as ground truth. Observers achieved an overall precision of 71–73%, but recall lagged at 48–61%, yielding 0.52 overall accuracy.   Table 3: Observer accuracy by role (100 runs) An asymmetry, particularly with Villagers, between precision and recall mirrors real-world vulnerabilities that honest speech is sometimes over-flagged, while subtle lies evade detection.",
+    "score": 0.5114217943354875,
+    "source": "175 - WOLF.pdf",
+    "page": 7
+   },
+   {
+    "text": "Every statement is treated as a distinct unit of analysis, with a self-assessment of honesty from the speaker and peer assessments of deceptiveness from all others. Deception is categorized using a standardized taxonomy (omission, distortion, fabrication, misdirection), while suspicion scores are aggregated longitudinally via exponential smoothing to capture both immediate judgments and evolving trust dynamics. Structured logs preserve prompts, raw outputs, and state transitions for full reproducibility and analysis. Across 100 simulated games and 7,230 analyzed statements, WOLF produces rich interaction traces, per-player deception histories, and cross-perception matrices. Results show that Werewolves generate deceptive statements in 31% of their turns, while peer detection reaches only 71–73% precision, with overall accuracy around 52%. Precision is higher for detecting Werewolves, but there are more false positives against Villagers. Suspicion toward Werewolves rises from about 52% to over 60% across rounds, while suspicion toward Villagers and the Doctor stabilizes near 44–46%. This growing separation demonstrates that extended interaction improves recall against liars without compounding errors against truthful roles. By coupling granular statement-level analysis with round-level suspicion trends, WOLF moves deception evaluation beyond static datasets and provides a controlled yet dynamic testbed for measuring both deceptive capacity and detective capacity in adversarial multi-agent interaction.",
+    "score": 0.5047282655260683,
+    "source": "175 - WOLF.pdf",
+    "page": 1
+   },
+   {
+    "text": "Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions. We operationalize this setting as a reproducible benchmark with role-grounded agents, programmable rules, and structured logging.   This work makes three contributions:   1. A LangGraph-based implementation of Werewolf with role-conditioned agents, strict phase transitions, and structured event logs for reproducibility;   2. A deception measurement protocol coupling self-assessment with concurrent peer analysis for every public statement, categorized by omission, distortion, fabrication, and misdirection;   3. A metrics suite that captures deception production rates, detection accuracy, calibration (Brier score, ROC/AUPRC), and longitudinal suspicion trends that reveal how trust and mistrust develop over time.   2 Related Works   Benchmarks rarely elicit sustained deceptive behavior under partial information while also mea- suring detection. Social deduction settings surface coordination and theory-of-mind reasoning, but standardized, logged, multi-turn deception benchmarks remain limited. Existing work has explored agent-based evaluations with discussion and voting or deception classification with static text.",
+    "score": 0.4910710919650716,
+    "source": "175 - WOLF.pdf",
+    "page": 2
+   },
+   {
+    "text": "RAG-Grounding achieves moderate detection (52%) but suffers from a high FPR (18%) because semantic similarity thresholds are difficult to calibrate—paraphrased correct claims are often flagged as mismatches.   NabaOS’s advantage stems from operating on structured execution evidence (receipts) rather than on the text of the response. Receipt verification is deterministic for fabricated tool calls, count mismatches, and false absences, eliminating the ambiguity inherent in text-based comparison.   5.3 Detection by Hallucination Type   Table 4 disaggregates detection rates by hallucination type.   Table 4: Detection rate by hallucination type across methods.   Hallucination Type NabaOS Self-Cons.",
+    "score": 0.4901285232080478,
+    "source": "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf",
+    "page": 10
+   }
+  ],
+  "sources": [
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "175 - WOLF.pdf",
+   "174 - Tool Receipts, Not Zero-Knowledge Proofs Practical Hallucination Detection for AI Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.6,
+   "error": null
+  }
+ ],
+ "ts": 1796158691.439631
+}

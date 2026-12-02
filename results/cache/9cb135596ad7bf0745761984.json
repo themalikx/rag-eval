@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you explain how the automation in the Automated Idea Executor (from the Execution‑Grounded paper) is different from what PaperBanana does? Like, what's each one trying to achieve and what kind of stuff do they actually output?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.642,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-0530b90f-b933-40a1-be14-9c0f7ec3bebe",
+  "object": "chat.completion",
+  "created": 1796158688,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1615,
+   "completion_tokens": 7,
+   "total_tokens": 1622
+  },
+  "contexts": [
+   {
+    "text": "System design   The automated idea executor can be viewed as a high-level API whose input is a batch of natural language ideas, and the output is the benchmark performance of each idea. There are three core building blocks of this API (Figure 1): Imple- menter – the server that generates the code diff for the idea and applies those changes; Scheduler – a middle layer that receives the list of codebases and allocates resources to run experiments; Worker – the cluster with GPU available that runs the experiments and uploads the experiment results.   Implementer The implementer is hosted on a CPU ma- chine with high IO capacity. First, the user submits a batch of natural language ideas. Then, for each idea, the imple- menter makes parallelized API calls to the code execution LLM to obtain a diff file that can be patched into the cor- responding baseline codebase. To optimize for efficiency, we prompt the code execution LLM with both the idea and the baseline codebase to sample 10 code diff files in parallel. For each sample, if the generated diff file cannot be patched into the original codebase, we provide the patch log and ask the model to revise the original generation. We repeat this sequential self-revision for a maximum of 2 times. In the end, we return the first code diff file that can be successfully patched into the baseline codebase.",
+    "score": 0.5597032773462673,
+    "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+    "page": 3
+   },
+   {
+    "text": "In fact, we reveal that RL causes the ideator model to converge on a few easy-to-implement ideas, resulting in a collapse in thinking length and idea diversity.   In summary, we develop a large-scale automated idea execu- tor system that can implement research ideas for open-ended and realistic research problems. Using this automated ex- ecutor, we conduct an in-depth analysis of how well LLM ideators can learn from execution feedback to improve ef- fectiveness through evolutionary search and RL. Execution- guided evolutionary search is sample-efficient and effec- tive, but shows limited scaling. RL from execution reward suffers from diversity collapse and does not improve the upper-bound. We additionally provide extensive analysis on the executed ideas and suggest promising directions to improve the existing learning algorithms. Altogether, we demonstrate the feasibility and potential of grounding LLM ideation in automated execution and uncover important lim- itations for future improvement.   2. Automated Idea Executor To measure the effectiveness of model-generated ideas, we build an automated executor that takes natural language   Table 1: Performance of our execution-guided search in comparison with the provided baselines and best human experts. The post-training task is to finetune a 1.5B model for math reasoning, and the metric is validation accuracy. The pre-training task is to train a 124M Transformer on FineWeb, and the metric is the training time to reach 3.28 validation loss.",
+    "score": 0.550682035061159,
+    "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+    "page": 2
+   },
+   {
+    "text": "Si et al. (2025b) and Si et al. (2025a) evalu- ated the quality of LLM-generated research ideas through large-scale expert review and found that LLM ideas often look convincing but are ineffective after being executed by human researchers.   This highlights the need to ground idea generation in exe- cution. However, obtaining execution results of ideas in an automated and scalable manner is challenging, especially since we are targeting open-ended AI research where any ideas expressible in natural language are within our action space. To tackle this, we design and build a high-throughput automated idea executor that can implement hundreds of model-generated ideas and execute them in parallel to obtain the experiment results as execution feedback.   To study the extent to which we can automate realistic LLM research, we chose two GPU-intensive research problems (LLM pre-training and post-training) that are critical for improving the capabilities of LLMs as the research envi- ronments for our automated AI researchers.",
+    "score": 0.5408862960868959,
+    "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+    "page": 1
+   },
+   {
+    "text": "Correspondence: clsi@stanford.edu and zitong@berkeley.edu.   Implementer Worker   Natural language   ideas   Scheduler Worker WorkerMulti-threaded   LLM API query Resource allocation for execution queue GPU pre-train/   post-train job   Experiment results   Execution queue   Reinforcement learning/ Evolutionary search   Ideator update Automated AI Researcher   Automated Idea Executor   Figure 1: We build an automated idea executor involving Implementer, Scheduler, and Worker. We then use this automated executor as a reward function to teach LLMs to generate more effective ideas through evolutionary search and RL. We only update the ideator in the learning process.   ment the ideas as code, run experiments to verify the effec- tiveness, and continuously learn from the execution results. If successful, these automated AI researchers could auto- matically develop and identify effective research ideas in a massive search space, thereby scalably converting compute into scientific discovery; the discovered ideas could, in turn, improve frontier AI models themselves, enabling recursive self-improvement. Despite the promise, automated AI re- search is bottlenecked by the ability of LLMs to generate effective ideas. Si et al. (2025b) and Si et al. (2025a) evalu- ated the quality of LLM-generated research ideas through large-scale expert review and found that LLM ideas often look convincing but are ineffective after being executed by human researchers.",
+    "score": 0.5259880921365526,
+    "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+    "page": 1
+   },
+   {
+    "text": "Execution Grounding for Code The idea of learning from execution feedback has been explored in the code generation domain. For example, Zheng et al. (2024) curate data and train models to refine code from either human or execution feedback; Gehring et al. (2025) use end-to-end RL training to teach models to improve code based on execution feedback; Lavon et al. (2025) directly guide code generation   9Towards Execution-Grounded Automated AI Research   with execution signals during inference time. In contrast, our work explores execution grounding for the application of idea generation, where the verification is more complicated and expensive.   7. Conclusion In this work, we built a large-scale parallel executor for au- tomatically executing model-generated ideas to verify their effectiveness on open-ended LLM research problems, in- cluding both LLM pre-training and post-training. Using this executor as a reward function, we analyzed the effective- ness of execution-guided evolutionary search, where frontier LLMs equipped with a simple evolutionary search scaffold can significantly outperform the baseline solutions. We also benchmarked and revealed the limitations of reinforcement learning with execution rewards, where models tend to con- verge on simple ideas to improve the average reward but lose diversity and do not improve the upper-bound. Our empirical results demonstrate the feasibility and potential of the automated execution feedback loop and also point out the remaining limitations for future improvement.",
+    "score": 0.5216169949751056,
+    "source": "088 - Towards Execution-Grounded Automated AI Research.pdf",
+    "page": 9
+   }
+  ],
+  "sources": [
+   "088 - Towards Execution-Grounded Automated AI Research.pdf",
+   "088 - Towards Execution-Grounded Automated AI Research.pdf",
+   "088 - Towards Execution-Grounded Automated AI Research.pdf",
+   "088 - Towards Execution-Grounded Automated AI Research.pdf",
+   "088 - Towards Execution-Grounded Automated AI Research.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.642,
+   "error": null
+  }
+ ],
+ "ts": 1796158688.3301718
+}

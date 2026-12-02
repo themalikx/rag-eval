@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In that paper about an LLM agent that helps with data science tasks, what’s the exact percent performance gain that the Data Interpreter gets on the public InfiAgent‑DABench dataset?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.919,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-e31b3892-bdfa-48d4-af40-870702990b82",
+  "object": "chat.completion",
+  "created": 1796158647,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The Data Interpreter achieved a 25% performance boost on the InfiAgent-DABench dataset, raising accuracy from 75.9% to 94.9%."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1644,
+   "completion_tokens": 40,
+   "total_tokens": 1684
+  },
+  "contexts": [
+   {
+    "text": "Our programmable node generation approach not only ensures that tools are used in a context-aware and task-specific manner but also facilitates the seamless integration of domain-specific expertise. By allowing real-time adaptability and optimization of tool usage, Data Interpreter significantly enhances the efficiency and robustness of task execution, representing a novel contribution to LLM-based task automation.   4 EXPERIMENTS   4.1 EXPERIMENTAL SETUP   InfiAgent-DABench: InfiAgent-DABench (Hu et al., 2024) evaluates LLMs in data analysis tasks across 257 challenges from 52 CSV files, covering 7 categories as detailed in Appendix D.1. We used accuracy as the evaluation metric. Data Interpreter was primarily evaluated with gpt-4o and   7Table 1: Performance comparisons on InfiAgent-DABench. Results marked with an asterisk (*) are reported by Hu et al. (2024). Rows marked with a dagger symbol (†) indicate the w/o Agent baseline for comparison. The ∆ column represents the accuracy improvement of the agent framework compared to the w/o agent setups. The best results are highlighted in bold.",
+    "score": 0.6280001904526334,
+    "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "page": 7
+   },
+   {
+    "text": "Ablation on different base LLMs. Based on GPT-4o and GPT-4o-mini, Data Interpreter shows further improvement in task completion across a wide range of tasks, as illustrated in Figure 5. In machine learning tasks, LLMs like Qwen-72B-Chat (Bai et al., 2023) and Mixtral-8x7B (Jiang et al., 2024) performed comparably to GPT-3.5-Turbo, while smaller LLMs experienced performance degradation. Our Data Interpreter handled data loading and analysis effectively with smaller models but had limitations with tasks requiring advanced coding proficiency. Smaller LLMs also encountered failures when using tools to handle images or webpage results, as shown in Figure 5.   5 CONCLUSION   In this work, we present the Data Interpreter, an LLM-based agent designed to tackle data science challenges via hierarchical graph representation. Our framework continuously monitors data changes and adapts to dynamic environments through iterative task refinement and graph optimization. It enhances data analysis and machine learning performance, and improves reasoning capabilities through hierarchical decomposition, fine-grained execution, validation, and iterative modifications. Combined with the LLM’s planning and coding abilities, this approach effectively solves tasks requiring complex multi-step reasoning.",
+    "score": 0.5740036587001833,
+    "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "page": 10
+   },
+   {
+    "text": "We used MathChat (Wu et al., 2023c) and AutoGen (Wu et al., 2023b) as baselines for the MATH benchmark.   4.2 MAIN RESULT   Performance on InfiAgent-DABench. As demonstrated in Table 1, with gpt-4-0613, Data Interpreter achieved a score of 73.55, outperforming AutoGen by 2.9%. Notably, it still did not surpass the performance of directly invoking the LLM. We found this is primarily due to the growing context overhead in the problem-solving process, where the context length exceeds the maximum window size of gpt-4-0613, leading to task failures. However, by incorporating LLMs like gpt-4o with longer context windows, Data Interpreter demonstrated outstanding performance, improving results by 25% compared to direct LLM inference. This indicates that Data Interpreter significantly enhances the LLM’s multi-step reasoning capabilities across a wide range of data analysis tasks, especially as the number of interaction rounds increases and the context overhead grows.   Performance on ML-Benchmark. As shown in Table 2, Data Interpreter achieved a comprehensive score of 0.95 across tasks, outperforming AutoGen (0.86) and OpenDevin (0.88) by 10.3% and 7.9%, respectively.",
+    "score": 0.5717255909251615,
+    "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "page": 8
+   },
+   {
+    "text": "shown effectiveness across many applications. However, their use in data science scenarios requiring solving long- term interconnected tasks, dynamic data adjustments and domain expertise remains challenging. Previous approaches primarily focus on individual tasks, making it difficult to assess the complete data science workflow. Moreover, they struggle to handle real-time changes in intermediate data and fail to adapt dynamically to evolving task dependencies inherent to data science problems. In this paper, we present Data Interpreter, an LLM-based agent designed to automatically solve various data science problems end-to-end. Our Data Interpreter incorporates two key modules: 1) Hierarchical Graph Modeling, which breaks down complex problems into manageable subproblems, enabling dynamic node generation and graph optimization; and 2) Programmable Node Generation, a technique that refines and verifies each subproblem to iteratively improve code generation results and robustness. Extensive experiments consistently demonstrate the superiority of Data Interpreter. On InfiAgent-DABench, it achieves a 25% performance boost, raising accuracy from 75.9% to 94.9%. For machine learning and open- ended tasks, it improves performance from 88% to 95%, and from 60% to 97%, respectively. Moreover, on the MATH dataset, Data Interpreter achieves remarkable performance with a 26% improvement compared to state-of-the-art baselines.",
+    "score": 0.5705948574614443,
+    "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "page": 1
+   },
+   {
+    "text": "A higher score indicates better performance.   Leveraging the extensive knowledge and coding capabilities of LLMs, recent efforts (Shen et al., 2024; Hollmann et al., 2023; Bordt et al., 2024; Zhang et al., 2024c; Liu et al., 2024) have integrated LLMs into data science tasks. These approaches primarily focus on individual tasks, such as feature engineering (Hollmann et al., 2023), model selection (Shen et al., 2024), and hyperparameter optimization (Liu et al., 2024), often operating within fixed pipelines. However, they lack a holistic evaluation of end-to-end workflows, making it difficult to assess the complete data science process. Furthermore, these methods often struggle to handle real-time changes in intermediate data and adapt dynamically to evolving task dependencies. While recent works (Wu et al., 2023b; Zhang et al., 2023) have improved performance in data-related tasks, they remain inadequate for machine learning or comprehensive data transformation tasks, involving intricate task interdependencies that require continuous updates and dynamic global planning (Zhang et al., 2024c).   To address these challenges, we present Data Interpreter, an LLM agent that reframes the data science workflows as a Hierarchical Graph Modeling problem, where interconnected tasks are represented as nodes, and their dependencies as edges within the graph.",
+    "score": 0.5646980196981717,
+    "source": "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+   "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+   "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+   "124 - Data Interpreter An LLM Agent For Data Science.pdf",
+   "124 - Data Interpreter An LLM Agent For Data Science.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.919,
+   "error": null
+  }
+ ],
+ "ts": 1796158647.2135
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm preparing a project on automated agent evaluation—how does the Anatomy of a Personal Health Agent paper ensure reliable assessment of the DS Agent's analysis plans without expensive human expert raters?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.8,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-6e1ca490-a171-4777-aaf2-5a1c6817a800",
+  "object": "chat.completion",
+  "created": 1796158666,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1564,
+   "completion_tokens": 7,
+   "total_tokens": 1571
+  },
+  "contexts": [
+   {
+    "text": "First, like in this work, introduce a debate round after each judgment, where individuals present evidence and either persuade others or adjust their own opinions after discussion. This is particularly important when there are only a few evaluators, as majority voting with a small group can still lead to errors (around 5% compared to consensus evaluation, as shown in Figure 5). The second approach involves assembling a larger panel of experts (more is better when their accuracy exceeds 50% (Grofman et al., 1983)), with over 5 people recommended by Hastie & Kameda (2005); Larrick & Soll (2006), and relying on a majority vote. However, due to the high cost of engaging more experts and the fact that this is not always feasible in practice, we argue for the former.   4 AGENT-AS-A-JUDGE: EVALUATING AGENTS WITH AGENTS   Human evaluation, while somewhat reliable, is time-consuming and requires significant expertise. To address this, we propose the Agent-as-a-Judge framework.",
+    "score": 0.5312693776878601,
+    "source": "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+    "page": 7
+   },
+   {
+    "text": "AGENTS ARE SYSTEMS, NOT MODELS: RETHINKING AGENTIC EVALUATION   Luis Wiedmann1,2, Leander Girrbach1,2, Cordelia Schmid3, Zeynep Akata1,2   1Technical University of Munich, MCML 2Helmholtz Munich 3Inria, École normale supérieure, CNRS, PSL Research University   ABSTRACT   Agent evaluations increasingly go beyond a single success rate, reporting metrics such as cost, consistency, and robustness. Yet they typically treat the agent it- self as fixed. In practice, an agent is a configurable system: users decide what to tell it, how long to let it run, and which model to use, and each of these choices can change how well and how consistently it performs. We study these choices on a new benchmark of four scientific tasks, where a coding agent must find and correctly operate a published specialist model. We investigate five parts of the agent’s configuration: task information, reasoning, self-verification, time budget, and backbone model. We find substantial run-to-run variability, with approxi- mately 54% of the outcome variance coming from repeating the same configu- ration rather than changing it. Across configurations, the information provided to the agent has the largest effect, exceeding both time budget and model size, while also reducing cost and improving calibration.",
+    "score": 0.5160566385862303,
+    "source": "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+    "page": 1
+   },
+   {
+    "text": "Second, we conduct three-dimensional analysis spanning models, scaffolds, and benchmarks. We validate the harness by conducting 21,730 agent rollouts across 9 models and 9 benchmarks in coding, web navigation, science, and customer ser- vice with a total cost of about $40,000. Our analysis reveals surprising insights, such as higher reasoning effort reducing accuracy in the majority of runs. Third, we use LLM-aided log inspection to uncover previously unreported behaviors, such as searching for the benchmark on HuggingFace instead of solving a task, or misusing credit cards in flight booking tasks. We share all agent logs, com- prising 2.5B tokens of language model calls, to incentivize further research into agent behavior. By standardizing how the field evaluates agents and addressing common pitfalls in agent evaluation, we hope to shift the focus from agents that ace benchmarks to agents that work reliably in the real world.   Figure 1: Challenges in evaluating AI agents and how HAL addresses them.   * Equal contribution. #Contact: {sayashk,arvindn}@princeton.edu.",
+    "score": 0.5057024854669301,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 1
+   },
+   {
+    "text": "- tems.   ■ Step 2: Dataset Creation Description: To address the lack of suitable datasets for evaluating agentic systems in automated AI development, we introduce DevAI, a new dataset consisting of 55 realistic AI code generation tasks. This also serves as a testbed for the Agent-as-a- Judge proof-of-concept.   ■ Step 3: Baseline Evaluation of Developer Agents (Experiment Level 1) Description: In the first level of experiments, we select three popular open-source developer agents: MetaGPT, GPT-Pilot, and OpenDevin. These agents are evalu- ated on the DevAI tasks to establish performance baselines.   ■ Step 4: Conducting Human-as-a-Judge Evaluation Description: We conduct a Human-as-a-Judge experiment, where three human ex- perts assess the performance of the developer agents on the same DevAI tasks.   ■ Step 5: Human-as-a-Judge Analysis (Experiment Level 2) Description: In the second level of experiments, we statistically analyze the results of Human-as-a-Judge evaluations, focusing on the costs of human labor and potential biases, highlighting the challenges of relying on human evaluation for complex tasks.   ■ Step 6: Agent-as-a-Judge Implementation Description: We design and implement the Agent-as-a-Judge proof-of-concept to evaluate code generation on the DevAI dataset.",
+    "score": 0.5050737021199938,
+    "source": "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+    "page": 19
+   },
+   {
+    "text": "Well-documented and transparent papers will naturally lend themselves to this new standard. We emphasize that open-ended scientific reasoning, including hypothesis generation and mechanistic interpretation, remains human-in-the-loop.   Paper2Agent can generate hypotheses, propose validation strate- gies, and execute analyses at scale, but researchers remain respon- sible for selecting directions and evaluating evidence. We therefore view Paper2Agent as a tool for augmenting scientific discovery and improving access, reproducibility and reuse of papers, rather than as an autonomous or authoritative source of scientific conclusions. For open-ended analyses, however, multiple answers may be defensible, so benchmarks based on agreement with a single reference should be interpreted primarily as measures of faithful execution rather than of         https://www.ncbi.nlm.nih.gov/snp/?term=rs887314        https://www.ncbi.nlm.nih.gov/snp/?term=rs8873148  |  Nature  |  www.nature.com   Article   analytical validity. Evaluating the range of defensible answers will be important for assessing AI systems on open-ended scientific tasks.   Looking forward, just as many journals now require data and code availability sections, we anticipate the emergence of an ‘agent avail- ability’ section that specifies whether and how the contribution has been embodied as an interactive agent. This would not only provide immediate utility to readers but also incentivize authors to present their work in a form conducive to agentification.",
+    "score": 0.4952339548124095,
+    "source": "092 - Reimagining research papers as interactive and reliable AI agents.pdf",
+    "page": 7
+   }
+  ],
+  "sources": [
+   "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+   "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+   "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+   "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+   "092 - Reimagining research papers as interactive and reliable AI agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.8,
+   "error": null
+  }
+ ],
+ "ts": 1796158666.160152
+}

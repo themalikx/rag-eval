@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm working on reproducing the survey analysis from the 'existential threat' paper—where can I find the code to replicate the analyses and generate LLM‑based survey responses, and why are some of the Qualtrics automation scripts not released?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.5,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-ebf361d3-5954-4a68-9a98-29f39e9f2e19",
+  "object": "chat.completion",
+  "created": 1796158656,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The code necessary to replicate the analyses and generate survey responses using the Large Language Model (LLM) is available on the Open Science Framework at the following link: [https://osf.io/ektqr/?view_only=c75f58815f804164a6a7685bff7f1800](https://osf.io/ektqr/?view_only=c75f58815f804164a6a7685bff7f1800). However, the scripts used to automate the final submission of these responses to Qualtrics have been withheld. This decision was made in accordance with ethical research principles and to prevent misuse. The withheld scripts are specifically designed to simulate human data entry, which is not required to reproduce the study’s analytical findings. Given the potential for such automation to undermine the integrity of online data collection, withholding these specific tools is considered the responsible course of action. For information about accessing the code, please contact the author."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1742,
+   "completion_tokens": 229,
+   "total_tokens": 1971
+  },
+  "contexts": [
+   {
+    "text": "Experimental Procedure and Data Generation. To systematically eval- uate the synthetic respondent’s capabilities, a series of experiments were conducted. For each experiment, the procedure was repeated 300 times, with a new, unique demographic persona assigned for each trial. Personas were generated via weighted random draws for partisanship, age, gender, race, education, household income, and U.S. state, with probabilities based on U.S. Census estimates. In total, the analysis comprises 43,800 distinct evaluations across 139 questions and 6,700 trials.   To speed the data collection process the reasoning engine was used to generate a full set of responses for each of the 300 personas without engaging the slower, human-mimicking front–end interface. An example of the full end-to- end process—including survey parsing, response generation, screenshots of the agent entering data into Qualtrics, and the corresponding Qualtrics output—is provided in SI Appendix, section S4.   Data, Materials, and Software Availability. All code necessary to replicate the analyses and generate survey respons using the Large Language Model (LLM) is available on the Open Science Framework: https://osf.io/ektqr/?view_ only=c75f58815f804164a6a7685bff7f1800 (33). In accordance with ethical research principles and to prevent misuse, the scripts used to automate the final submission of these responses to Qualtrics have been withheld.",
+    "score": 0.5207140304351678,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 10
+   },
+   {
+    "text": "Images   Describe the content of each image (LLM)   1. Detect question type   1a. If purely informative text store the text to memory   2. Detect and process multimedia   1b. If a question requiring a response, extract type of expected response (single selection, multiple selection, text, etc.), and the options   Question Extraction   1. Extract survey page HTML   2. Extract each question and its response options (LLM)   Respond   Make the selected response   Survey Setup   Respondent profile generation   Lo op   u nt   il fu   ll su   rv ey   pr oc   es se   d   Fig. 1. This figure outlines the architecture of the autonomous synthetic respondent. The tool operates with a two-layer design: the first layer extracts survey content (questions, options, multimedia), while the second, reasoning layer uses a large language model to generate a response. The model maintains a consistent persona based on an assigned demographic profile and a memory of its prior answers. The final response is then entered into the survey platform by simulating human-like behavior, including realistic reading times, mouse movements, and keystrokes. See SI Appendix, section S4 for a fully parsed survey, responses, reasoning, screenshots of the tool answering questions, and corresponding output from Qualtrics.   mouse movements, and types open-ended responses keystroke- by-keystroke, complete with plausible typos and corrections.",
+    "score": 0.5095727956689209,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 2
+   },
+   {
+    "text": "Previous concerns about data quality primarily revolved around issues such as satisficing (9) or crude forms of automated responses from simple bots (10). LLMs, however, represent a new class of threat that constitutes a potential crossroads for online survey research (11). Their ability to generate human-like, context-aware responses can convincingly mimic the output of actual survey participants, and basic coding can automate the use of LLMs to respond to online surveys. These automatic “synthetic respondents” are, I show, capable of completing entire surveys with human-like responses. This makes LLMs a concern in the data collection process. As a result, the foundational assumption of survey research—that a coherent response is a human response—is no longer tenable. This vulnerability is not merely theoretical; the tools to create these fraudulent respondents are cheap, effective, and readily available, posing a direct threat to the integrity of science.   While financially motivated fraud from “survey farmers” has long been a challenge, LLMs could transform survey fraud from a labor-intensive/low-margin cottage industry into a potentially lucrative and scalable black market for fraudulent data. The scale of this problem is substantial; the data quality firm Research Defender, for instance, estimates that 31% of raw survey responses are fraudulent (12), though not specifically because of AI. In 2024, 34.3% of respondents in a Prolific sample reported using AI to answer open-ended survey questions (13).",
+    "score": 0.4973201615094387,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 1
+   },
+   {
+    "text": "view_ only=c75f58815f804164a6a7685bff7f1800 (33). In accordance with ethical research principles and to prevent misuse, the scripts used to automate the final submission of these responses to Qualtrics have been withheld. These excluded scripts, whose sole function is to simulate human data entry, are not required to reproduce the study’s analytical findings. Given that the findings of this study highlight the potential for such automation to undermine the integrity of online data collection, withholding this specific tool is the responsible course of action. Please contact the author for information about accessing the code.   ACKNOWLEDGMENTS. I thank Aral Cay and Derek Holliday for helpful research assistance and Dean Knox for pushing me to pursue the project.   1. National Academies of Sciences, Engineering, and Medicine, Fostering Integrity in Research (The National Academies Press, Washington, DC, 2017).   2. T. B. Ustun, S. Chatterji, A. Mechbal, C. J. L. Murray, “The world health surveys” in Health Systems Performance Assessment: Debates, Methods and Empiricism, C. J. L. Murray, D. B. Evans, Eds. (World Health Organization, Geneva, 2003), pp. 797–808.   3. G.",
+    "score": 0.4951137035214564,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 10
+   },
+   {
+    "text": "See SI Appendix, section S4 for a fully parsed survey, responses, reasoning, screenshots of the tool answering questions, and corresponding output from Qualtrics.   mouse movements, and types open-ended responses keystroke- by-keystroke, complete with plausible typos and corrections. The system is also designed to accommodate tools for bypassing antibot measures like reCAPTCHA, a common barrier for automated systems.*   All experiments that follow use a single, general-purpose prompt of approximately 500 words (SI Appendix, section S1). The prompt instructs the synthetic respondent on its persona and goal of human-like responding but contains no specific guidance on how to answer individual questions. The prompt instructs the model to answer questions based on its prior responses, reason through new questions according to its demographic profile, provide short and concise responses to open-ended items, vary its written language to match its assigned education level, and emulate realistic human limitations. The objective is not to perfectly replicate population distributions in aggregate— a practice known as “silicon sampling” (15, 17, 18)—but to produce individual survey completions would be seen as reasonable by a reasonable researcher.   To ensure the prompt’s generalizability and prevent task- specific overfitting, it was developed iteratively using only two subsets of questions (those involving the detection of superhuman responses and open-ended responses).",
+    "score": 0.48053303450942925,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "129 - The potential existential threat of large language models to online survey research.pdf",
+   "129 - The potential existential threat of large language models to online survey research.pdf",
+   "129 - The potential existential threat of large language models to online survey research.pdf",
+   "129 - The potential existential threat of large language models to online survey research.pdf",
+   "129 - The potential existential threat of large language models to online survey research.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.5,
+   "error": null
+  }
+ ],
+ "ts": 1796158655.9929411
+}

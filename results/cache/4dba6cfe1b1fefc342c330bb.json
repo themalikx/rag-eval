@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you break down how the performance trade‑offs of MAS from the 'Scaling Agent Systems' paper line up with the domain applications and benefits of MAS mentioned in the 'Agent Design Patterns' survey?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 2.975,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-f3641d64-ba5d-47ac-96ff-5e7f0710594d",
+  "object": "chat.completion",
+  "created": 1796158692,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The 'Scaling Agent Systems' paper discusses how the performance of Multi-Agent Systems (MAS) varies significantly across different domains, influenced by factors such as domain complexity and task structure. Here's a breakdown of how these performance trade-offs align with the domain applications and benefits of MAS mentioned in the 'Agent Design Patterns' survey:\n\n1. **Domain Complexity and Task Structure**:\n   - **High Complexity Sequential Domains (e.g., PlanCraft)**: MAS show consistent degradation in performance. The complexity of the task requires significant intra-agent reasoning for constraint verification and state tracking, consuming most available tokens before communication can occur. This leads to a reduction in reasoning quality when inter-agent messages are compressed, resulting in negative returns.\n   - **Structured, Decomposable Domains (e.g., Finance Agent)**: MAS achieve substantial improvements. The structured nature of the domain allows agents to complete local reasoning with residual capacity available for inter-agent communication. Inter-agent messages reduce variance through redundancy elimination and enable the synthesis of partial solutions, leading to large performance gains.\n\n2. **Architectural Choices**:\n   - **Centralized MAS**: Showed the largest gains in structured domains like Finance Agent (+80.8%) but also the largest degradation in high-complexity sequential domains like PlanCraft (-50.3%).\n   - **Decentralized MAS**: Showed modest gains in structured domains (Finance Agent +74.5%) and minimal gains in high-complexity sequential domains (BrowseComp-Plus +9.2%).\n   - **Hybrid MAS**: Showed moderate gains in structured domains (Finance Agent +73.1%) and moderate degradation in high-complexity sequential domains (PlanCraft -39.1%).\n\n3. **Domain Applications and Benefits**:\n   - **Finance Agent**: The structured and decomposable nature of financial tasks allows for distributed reasoning across multiple agents, leading to significant performance improvements. This aligns with the benefits of MAS in structured domains where agents can effectively collaborate to solve complex problems.\n   - **PlanCraft**: The high complexity and sequential nature of the task lead to performance degradation when using MAS. This highlights the challenges of applying MAS in domains where intra-agent reasoning is critical and inter-agent communication may not be as beneficial.\n\nIn summary, the performance trade-offs of MAS in the 'Scaling Agent Systems' paper align with the domain applications and benefits of MAS in the 'Agent Design Patterns' survey by showing that MAS are most effective in structured, decomposable domains where distributed reasoning and inter-agent communication can be leveraged, but less effective in high-complexity sequential domains where intra-agent reasoning dominates."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1682,
+   "completion_tokens": 542,
+   "total_tokens": 2224
+  },
+  "contexts": [
+   {
+    "text": "Empirical patterns across benchmarks reveal that domain complexity (refer to Appendix C for details) moderates MAS advantage: structured, decomposable domains show large gains while high-complexity sequential domains show consistent degradation. The mechanism operates through fixed computational budgets (matched total tokens across MAS and SAS): in structured, decomposable domains (Finance Agent, moderate Workbench instances), agents complete local reasoning with residual capacity available for inter-agent commu- nication. Here, inter-agent messages reduce variance through redundancy elimination and enable synthesis of partial solutions, producing large performance deltas (Finance: +80.8%). Conversely, in high-complexity sequential domains (PlanCraft), intra-agent reasoning for constraint verification and state tracking consumes most available tokens before communication can occur; subsequent inter-agent messages then compress reasoning quality and produce strong negative returns (PlanCraft: ?39.0% to ?70.0%). We characterize each benchmark by a domain complexity score ? ?",
+    "score": 0.5802312698677022,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 14
+   },
+   {
+    "text": "/? = 0.32 computed across all 45 BrowseComp-Plus runs spanning architectures and model families, with Anthropic models contributing substantial variance due to lower absolute performance, where ? is the standard deviation of success rates and ? is the mean success rate). By comparison, Workbench (CV=0.12), Finance Agent (CV=0.18), and PlanCraft (CV=0.21) show lower variability, indicating more stable performance across configurations.   10Towards a Science of Scaling Agent Systems   Figure 2 | Comparative performance of agent systems across six agentic benchmarks reveals highly task-dependent scaling dynamics. Box plots show distribution of performance (0?100%). Percentage annotations represent relative improvement/degradation compared to SAS baseline: (meanMAS?meanSAS)/meanSAS×100%. SAS serves as the reference baseline (shown without percent- age annotation). (a) BrowseComp-Plus shows polarized results, with independent agents catastrophi- cally underperforming relative to SAS (-35%) while more structured coordination achieves modest gains. (b) Finance Agent demonstrates the strongest multi-agent benefits, with all MAS architectures substantially outperforming SAS (from +57% to +80.8%). (c) PlanCraft exhibits consistent degrada- tion across all MAS variants (from -70% to -39%). (d)Workbench shows marginal effects (from -11 to +6%).",
+    "score": 0.5499949171118796,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 10
+   },
+   {
+    "text": "Using these mechanisms, we demonstrate that architecture selection is governed by measurable task fea- tures (e.g., decomposability) rather than simple agent scaling, achieving 87% accuracy in predicting optimal architectures on held-out tasks.   2. Related Work   Multi-Agent Systems (MAS) versus Single-Agent Systems (SAS) Understanding the difference between single-agent and multi-agent systems remains central to characterizing architectural effects. Following Tran et al. [13] and Guo et al. [14], we define a Single-Agent System as one that features a solitary reasoning locus: all perception, planning, and action occur within a single sequential loop controlled by one LLM instance, even when employing tool use [35], self-reflection [36], or chain-of-thought (CoT) reasoning [37]. Critically, self-reflection mechanisms do not constitute multi- agent collaboration, as they operate within a single decision-making locus [38]. A Multi-Agent System comprises multiple LLM-backed agents communicating through structured message passing,   4Towards a Science of Scaling Agent Systems   shared memory, or orchestrated protocols [39]. MAS architectures vary by topology: Independent systems aggregate isolated outputs; Decentralized enable peer-to-peer exchange [27]; Centralized route through orchestrators [28]; Hybrid combine hierarchical control with lateral communication [40]. MAS evaluation has moved beyond early assumptions of uniform superiority [41, 42] towards a more differentiated understanding driven by domain complexity.",
+    "score": 0.5479889860106684,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 4
+   },
+   {
+    "text": "Main Results   MAS exhibits domain-dependence with architectural variation. Multi-agent systems show highly variable performance across task domains, depending on problem structure and architectural choices. On Finance Agent, MAS achieve substantial improvements: Centralized reaches +80.8% (mean 0.631 vs. SAS 0.349), Decentralized achieves +74.5% (0.609), and Hybrid reaches +73.1% (0.604), driven by opportunities for distributed financial reasoning across multiple agents. On Workbench, multi-agent systems show minimal gains: Decentralized achieves +5.6% (0.664 vs. SAS 0.629), while Centralized and Hybrid both slightly underperform at -1.2%. On BrowseComp-Plus, improvements remain modest: Decentralized achieves +9.2% (0.347 vs. SAS 0.318), with Centralized essentially flat at +0.2%. Critically, PlanCraft exhibits universal performance degradation across all multi-agent architectures. Centralized declines to ?50.3% (0.282 vs. SAS 0.568), Decentralized to ?41.5% (0.332), Hybrid to ?39.1% (0.346), and Independent to ?70.0% (0.170). To understand this contrast between Finance Agent?s gains and PlanCraft?s degradation, we examined execution traces from both domains.",
+    "score": 0.5469202254897925,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 13
+   },
+   {
+    "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+    "score": 0.540777506008284,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 9
+   }
+  ],
+  "sources": [
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 2.975,
+   "error": null
+  }
+ ],
+ "ts": 1796158692.891213
+}

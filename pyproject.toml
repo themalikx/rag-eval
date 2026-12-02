@@ -1,0 +1,17 @@
+[project]
+name = "literatureexplorer-rag-eval"
+version = "0.1.0"
+description = "Black-box evaluation of the LiteratureExplorer RAG endpoint with Ragas"
+requires-python = ">=3.11"
+dependencies = [
+  "ragas==0.4.4",
+  "openai>=1.60",
+  "instructor",
+  "python-dotenv",
+  "requests",
+  "pypdf",
+  "pandas",
+  "matplotlib",
+  "tqdm",
+  "tabulate",
+]

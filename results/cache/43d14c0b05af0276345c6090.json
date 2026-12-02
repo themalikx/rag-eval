@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "How do the performance trade‑offs of multi‑agent system (MAS) architectures reported in ‘Towards a Science of Scaling Agent Systems’ compare with the domain applications and benefits of MAS described in the survey ‘Agent Design Patterns for Assistance Systems in various Domains – a Survey’?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 2.29,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-dded56ef-c18a-4d16-aff2-35cd3018a77c",
+  "object": "chat.completion",
+  "created": 1796159531,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The performance trade-offs of multi-agent system (MAS) architectures in \"Towards a Science of Scaling Agent Systems\" show that MAS architectures vary significantly in their effectiveness across different task domains. For instance, centralized MAS architectures showed substantial improvements in the Finance Agent domain but underperformed in the PlanCraft domain. This variability suggests that the effectiveness of MAS architectures is highly domain-dependent.\n\nIn contrast, the survey \"Agent Design Patterns for Assistance Systems in various Domains – a Survey\" highlights that different domains may benefit from specific types of agent architectures. For example, some domains may benefit from dedicated agents for specific tasks, while others may combine multiple roles within a single agent for performance reasons. The survey also notes that the level of automation in assistance systems does not significantly influence the choice of MAS architecture, except for low-assisted processes that typically do not require dedicated agents for optimization algorithms.\n\nIn summary, while \"Towards a Science of Scaling Agent Systems\" emphasizes the domain-dependent performance of MAS architectures, the survey \"Agent Design Patterns for Assistance Systems in various Domains – a Survey\" suggests that domain-specific needs and preferences of MAS architects play a crucial role in determining the appropriate MAS architecture. Both studies underscore the importance of considering domain characteristics when designing and selecting MAS architectures."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1773,
+   "completion_tokens": 255,
+   "total_tokens": 2028
+  },
+  "contexts": [
+   {
+    "text": "Using these mechanisms, we demonstrate that architecture selection is governed by measurable task fea- tures (e.g., decomposability) rather than simple agent scaling, achieving 87% accuracy in predicting optimal architectures on held-out tasks.   2. Related Work   Multi-Agent Systems (MAS) versus Single-Agent Systems (SAS) Understanding the difference between single-agent and multi-agent systems remains central to characterizing architectural effects. Following Tran et al. [13] and Guo et al. [14], we define a Single-Agent System as one that features a solitary reasoning locus: all perception, planning, and action occur within a single sequential loop controlled by one LLM instance, even when employing tool use [35], self-reflection [36], or chain-of-thought (CoT) reasoning [37]. Critically, self-reflection mechanisms do not constitute multi- agent collaboration, as they operate within a single decision-making locus [38]. A Multi-Agent System comprises multiple LLM-backed agents communicating through structured message passing,   4Towards a Science of Scaling Agent Systems   shared memory, or orchestrated protocols [39]. MAS architectures vary by topology: Independent systems aggregate isolated outputs; Decentralized enable peer-to-peer exchange [27]; Centralized route through orchestrators [28]; Hybrid combine hierarchical control with lateral communication [40]. MAS evaluation has moved beyond early assumptions of uniform superiority [41, 42] towards a more differentiated understanding driven by domain complexity.",
+    "score": 0.601395382782498,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 4
+   },
+   {
+    "text": "Main Results   MAS exhibits domain-dependence with architectural variation. Multi-agent systems show highly variable performance across task domains, depending on problem structure and architectural choices. On Finance Agent, MAS achieve substantial improvements: Centralized reaches +80.8% (mean 0.631 vs. SAS 0.349), Decentralized achieves +74.5% (0.609), and Hybrid reaches +73.1% (0.604), driven by opportunities for distributed financial reasoning across multiple agents. On Workbench, multi-agent systems show minimal gains: Decentralized achieves +5.6% (0.664 vs. SAS 0.629), while Centralized and Hybrid both slightly underperform at -1.2%. On BrowseComp-Plus, improvements remain modest: Decentralized achieves +9.2% (0.347 vs. SAS 0.318), with Centralized essentially flat at +0.2%. Critically, PlanCraft exhibits universal performance degradation across all multi-agent architectures. Centralized declines to ?50.3% (0.282 vs. SAS 0.568), Decentralized to ?41.5% (0.332), Hybrid to ?39.1% (0.346), and Independent to ?70.0% (0.170). To understand this contrast between Finance Agent?s gains and PlanCraft?s degradation, we examined execution traces from both domains.",
+    "score": 0.5685387380269781,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 13
+   },
+   {
+    "text": "Since multi-agent assistance systems consider different aspects and can be applied in various domains, an analysis of MAS architectures of assistance systems was conducted by the authors in this paper. The research questions that will be discussed are: (1) Which criteria can be used for the comparison of MAS architectures for assistance systems? (2) Do application domain and/or the level of automation of the provided assistance functionality have an influence on the MAS architecture? And finally, based on the previous findings: (3) Is it possible to identify general design patterns for agent-based assistance systems?   Accordingly, the aim of this paper is to analyze MAS architectures of agent-based assistance systems from various domains and to identify design patterns that can be used for future MAS development of assistance systems. Therefore, a literature review of existing MAS architectures has been conducted and the results have been analyzed and discussed.   The remainder of this paper is structured as follows: Section II gives an overview about assistance systems and application examples as well as their different levels of automation. The methodology of our literature review is described in Section III. Subsequently, the results of the analysis of different multi-agent architectures from our literature review are presented in Section IV. A discussion on findings and identified patterns is included in Section V. Finally, in Section VI the paper closes with conclusions and an outlook on future work.   II. BASICS   Engineers are confronted with different types of tasks in their daily work. While some are repetitive, others are highly knowledge-based.",
+    "score": 0.568484392751143,
+    "source": "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf",
+    "page": 1
+   },
+   {
+    "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+    "score": 0.5637508786127626,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 9
+   },
+   {
+    "text": "In many cases, the agent architecture used dedicated agents for the different types, however some architectures included more than one type in one agent. This observation goes hand in hand with the Gaia design methodology which allows to assign multiple roles to one agent. It seems to depend on the application and the preferences of the MAS architect whether to use dedicated agents for one type or to combine them, e.g. for performance reasons.   Based on the literature review of multi-agent assistance systems, patterns for the agent architecture in the investigated domains and the level of automation were identified. Within most domains, it could be observed that some of the agent types are typically used in assistance systems of that domain. This observation could be confirmed by deeper analysis of the assistance function that the assistance system is providing. Regarding the level of automation, no significant patterns could be identified for the levels 3 to 5. However, only low assisted processes (automation level 2) which do not require a narrowing of a complete set of decision or action alternatives, usually do not use dedicated agents for the execution of optimization algorithms since they are not required.   Since only a limited number of papers in the wide field of agent-based assistance systems could be reviewed and summarized in a conference paper, future research will investigate a greater number of approaches to verify our observations. However, the current findings in this paper seem plausible.",
+    "score": 0.5586255424736242,
+    "source": "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "035 - Agent Design Patterns for Assistance Systems in various Domains.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 2.29,
+   "error": null
+  }
+ ],
+ "ts": 1796159531.637677
+}

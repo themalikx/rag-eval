@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "repeat1",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "How does ReWOO differ from ReAct in the way tool observations are used during reasoning, and what efficiency benefit does ReWOO report?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.535,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-07c0c7dc-f2a3-479c-b96b-f00d2aac575c",
+  "object": "chat.completion",
+  "created": 1796159394,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "ReWOO differs from ReAct in that it decouples reasoning from observations, meaning that the reasoning process of LLMs is separated from external tools. This avoids the redundancy of interleaved prompts in observation-dependent reasoning, which is a feature of ReAct. As a result, ReWOO significantly reduces token usage and enhances prompting efficiency. The efficiency benefit of ReWOO is demonstrated by its ability to reduce token usage by 64% with an absolute accuracy gain of 4.4% across six public benchmarks, as shown in Table 2."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1588,
+   "completion_tokens": 116,
+   "total_tokens": 1704
+  },
+  "contexts": [
+   {
+    "text": "We attribute this gap to the following reasons: (1) Exemplars are repetitively prompted for the number of reasoning steps (approximately 5 times in the HotpotQA experiment), whereas ReWOO has no such repetition; (2) Exemplars used in the ReAct paradigm inevitably include Observation at each reasoning step, which can occasionally be a lengthy result from a Wikipedia page. In contrast, exemplars used in ReWOO don’t contain any explicit observations.   ReWOO ReAct 0   1000   2000   3000   4000   5000   6000   7000   To ke   n Us   ag e   Context Exemplars Intermediate   Figure 7: Decomposition of token usage on HotpotQA.   A.2 Why ReWOO outperforms ReAct   The superior accuracy of ReWOO over ReAct elicits surprise, given our human propensity to base future actions on current and previous observations for more accurate moves, rather than formulating comprehensive plans in advance. To further explore such seemingly paradoxical findings, we randomly select 100 failure cases from HotpotQA for both methods and probe into the failure reasons.",
+    "score": 0.6415262384562517,
+    "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+    "page": 12
+   },
+   {
+    "text": "Worker retrieves external knowledge from tools to provide evidence. Solver synthesizes all the plans and evidence to generate the ultimate answer to the initial task. As shown in Figure 2, ReWOO separates the reasoning process of LLMs from external tools, avoiding the redundancy of interleaved prompts in observation-dependent reasoning, thereby significantly reducing token usage and enhancing prompting efficiency.   Figure 3: Overall benchmark performance of dif- ferent methods.   To holistically evaluate ReWOO, we conduct ex- periments over six multi-step and knowledge- intensive NLP benchmarks and a curated dataset. Evaluation baselines of ReWOO in- clude two non-ALM prompting methods, Direct Prompting, and Chain-of-Thought prompting (CoT) [12], and a prevailing ALM paradigm, ReAct [1], featuring observation-dependent rea- soning. Figure 3 provides an averaged per- formance over benchmarks in Table 2, demon- strating consistent efficiency gain of ReWOO over its observation-dependent counterpart. Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14].",
+    "score": 0.6034813052696977,
+    "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+    "page": 2
+   },
+   {
+    "text": "Further- more, we demonstrate the potential of ReWOO for system parameter efficiency through instruction tuning [13] and Specialization [14]. We observe   2Single request to solve a multi-step task with Auto-GPT easily exceeds $1 (excluding API costs).   2(a) Reasoning with Observation (b) ReWOO   Task   Planner Tool   Tool   Tool   P E   Solver   Tool   #E Worker   <exemplars>   <context>   User   Task   T A O   T A O   T A O   LLM Tool Tool Tool   T A   Tool   <exemplars>   <context>   User   Figure 2: In (a) observation-dependent reasoning, the task requested from a user is first wrapped with context prompt and exemplars, then fed into an LLM to initiate a reasoning process. The LLM generates a thought(T) and an action(A), then waits for the observation(O) from tools. The observation is stacked into the prompt history to start the next LLM call. In ReWOO (b), Planner produces at once a list of interdependent plans(P) and calls Worker to fetch evidence(E) from tools. The P and E are combined with the task, and then fed into Solver for the final answer. Note that in (a), the context and exemplars are repeatedly fed into the LLM, resulting in prompt redundancy.",
+    "score": 0.5959730967630875,
+    "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+    "page": 2
+   },
+   {
+    "text": "Therefore, a GPT-4-based scorer is used to measure the semantic accuracy of answers. On the other hand, efficiency can be measured in terms of total token usage in LLMs (including tokens consumed by LLM-based tools), the number of reasoning steps 3 and average token expense in USD for 1k queries.   Fine-tuning. We manage to fine-tune 7B LLaMa-based models on a single RTX4090 using LoRA [26]. Detailed fine-tuninng parameters for Alpaca 7B and Planner 7B presented in Appendix.   3.2 Results and Observations   3.2.1 Comparison between Prompting Paradigms   ReWOO excels over ReAct consistently. Table 2 shows the main evaluation results on public benchmarks and curated dataset based on gpt-3.5-turbo. Under the ALM setups, we observe the sheer win of ReWOO over ReAct in all benchmarks. Averaging over six public benchmarks, ReWOO is able to reduce token usage by 64% with an absolute accuracy gain of 4.4%. Such results imply the success of ReWOO in eliciting foreseeable reasoning capability of LLMs, as well as the significant efficiency boost of ReWOO against prevailing observation-dependent ALM systems.",
+    "score": 0.5492443951897588,
+    "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+    "page": 6
+   },
+   {
+    "text": "Specifically, let (Pj , Êj , Ej), j ∈ [1, k] be the plan, evidence variable #E and evidence response at step j, The total input tokens for ReWOO is:   #TokenReWOOI = Θ(Cplanner + S +Q) + Θ(Csolver +Q+   k∑ j=1   Pj + Ej)   ≈ 2Θ(Q)︸ ︷︷ ︸ Question   +2Θ(C)︸ ︷︷ ︸ Context   + Θ(S)︸ ︷︷ ︸ Exemplars   +   k∑ j=1   Θ(Pj + Ej)︸ ︷︷ ︸ PEs   (2)   It is hard to quantitatively measure the difference between the two methods without explicit knowledge of prompting setup. However, if we empirically equalize #TAOs with #PEs, then Eq. (1) differs from Eq. (2) linearly by size of Q,C,S and quadratically by size of T,A,O to the term k. Such analysis directly suggests that as a task sent to ALM becomes increasingly complicated, thus introducing more reasoning steps, ReWOO can save substantially larger amounts of computation costs in ALM systems.",
+    "score": 0.5319054680744316,
+    "source": "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+    "page": 4
+   }
+  ],
+  "sources": [
+   "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+   "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+   "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+   "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf",
+   "041 - ReWOO Decoupling Reasoning from Observations for Efficient Augmented Language Models.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.535,
+   "error": null
+  }
+ ],
+ "ts": 1796159395.163074
+}

@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "robust:ctx_query_not_string",
+ "request": {
+  "query": 12345
+ },
+ "status": 200,
+ "latency_s": 0.463,
+ "error": null,
+ "json": {
+  "query": 12345,
+  "contexts": [
+   {
+    "text": "you   与 NPC快刀陈对话   Talk to NPC Chen the Sharp   与 NPC东升对话   Talk to NPC Dongsheng   与 NPC凯瑟琳对话   Talk to NPC Katheryne   与右方的 NPC小仓澪对话   Talk to the NPC Ogura Mio on the   right   与 NPC柚子对话   Talk to NPC Yuzu   与 NPC汤雯对话   Talk to NPC Tang Wen   与 NPC蒂玛乌斯对话   Talk to NPC Timaeus   与 NPC舒茨对话   Talk to NPC Schulz   与 NPC葛瑞丝对话   Talk to NPC Grace   与 NPC萨义徳对话   Talk to NPC Sayid   与 NPC门罗对话   Talk to NPC Monroe   与 NPC苏西对话   Talk to NPC Susie   47D.4 Puzzle   The Puzzle category includes a total of 23 tasks: 9 simple and 14 hard.   打开前方被荆棘包裹的宝箱   Open the chest wrapped in thorns   ahead.",
+    "score": 0.38020880144962005,
+    "source": "054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf",
+    "page": 47
+   },
+   {
+    "text": "Susie   47D.4 Puzzle   The Puzzle category includes a total of 23 tasks: 9 simple and 14 hard.   打开前方被荆棘包裹的宝箱   Open the chest wrapped in thorns   ahead.   击碎前方的巨石，开启宝箱   Break the boulder ahead and open the   chest.   使用对应的元素激活元素方碑   Activate the Elemental Monument   using the corresponding element.   击碎前方的巨石，开启宝箱   Break the boulder ahead and open the   chest.   激活元素方碑   Activate the Elemental Monument.   点燃火把打开宝箱   Light the torches to open the chest.   使用风元素激活风车花，沿着激活   的风场飞行，开启宝箱   Use Anemo to activate the Pinwheel,   fly along the activated Wind   Current, and open the chest.",
+    "score": 0.3783359296566268,
+    "source": "054 - Lumine An Open Recipe for Building Generalist Agents in 3D Open Worlds.pdf",
+    "page": 47
+   },
+   {
+    "text": "Shahroz Khan28, Zhejian Peng13, Fang Wu11, Fan Nie11, Xinyang Han21, Yubin Kim2, Jiawei Zhang29, Zhenting Qi1, Huangyuan Su1, Xu Pan1, AbinithaGourabathina2, Hyewon Jeong2, HemanthNeelgundRamesh30, Kumail Alhamoud2, Kimia Hamidieh2, Zidi Xiong1, Samuel Schmidgall31, Pengrui Han2,13, Yepeng Huang1,32, Yongheng Wang2, Bowen Yang33, Alex Gu2, Yuchu Wang34, Akshay Paruchuri11, Brenna Li11, Hejie Cui11, Jiayuan Ding11, Chaosheng Dong35, Jiahao Wang21, Yixuan He38, Chi Wang13, Pamela Bhattacharya19, Tianyi Peng33 .   Advisory Committee. Paul Pu Liang2, Mitchell Gordon2, Yilun Du1, Marinka Zitnik1,32, James Zou11, Prasanna Tambe24,36, Philip Torr37, Emily Fox11, Asu Ozdaglar2, Dawn Song21 . †Equal contribution.",
+    "score": 0.37711778457112033,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 22
+   },
+   {
+    "text": ", 14=bird, 15=cat, 16=dog, 17=horse, 18=sheep, 19= cow   20=elephant, 21=bear, 22=zebra, 23=giraffe, 24=backpack, 25=umbrella, 26=handbag, 27=tie, 28=suitcase, 29= frisbee   30=skis, 31=snowboard, 32=sports ball, 33=kite, 34= baseball bat, 35=baseball glove, 36=skateboard, 37= surfboard, 38=tennis racket, 39=bottle   40=wine glass, 41=cup, 42=fork, 43=knife, 44=spoon, 45= bowl, 46=banana, 47=apple, 48=sandwich, 49=orange   50=broccoli, 51=carrot, 52=hot dog, 53=pizza, 54=donut, 55=cake, 56=chair, 57=couch, 58=potted plant, 59=bedUIST ’26, November 02–05, 2026, Detroit, MI, USA Mei et al.   60=dining table, 61=toilet, 62=tv",
+    "score": 0.37610694221213764,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 13
+   },
+   {
+    "text": "If the episode otherwise ends and no attack has occurred, the blue team also wins.   3Ctrl-Z: Controlling AI Agents via Resampling   0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 Safety   0.0   0.1   0.2   0.3   0.4   0.5   0.6   0.7   0.8   0.9   1.0   Us ef   ul ne   ss   Defer to Trusted DTR + Time Travel DTR + Time Travel + UM Trusted Policy Upfront Auditing Trusted Monitoring   0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 Safety   0.75   0.80   0.85   0.90   0.95   1.00   Figure 2. The Pareto frontier of usefulness and safety of a collection of protocols. For protocols that defer, we plot multiple deferral thresholds as points, and plot the rolling averages of usefulness and safety.",
+    "score": 0.373313075846975,
+    "source": "169 - Ctrl-Z Controlling AI Agents via Resampling.pdf",
+    "page": 3
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.463,
+   "error": null
+  }
+ ],
+ "ts": 1796159204.111959
+}

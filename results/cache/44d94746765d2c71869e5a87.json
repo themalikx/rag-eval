@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "I'm a developer who just joined a team building an internal assistant. We already tried a few things, and my manager keeps talking about agents, frameworks, multi-agent setups and so on, and honestly I find the terminology confusing because everyone seems to use the words differently, and some blog posts say one thing and others the opposite. We use Python mostly, by the way, and we have a small budget. Anyway, the thing I actually want to know is: what is the difference between a 'workflow' and an 'agent' according to Anthropic's guidance on building effective agents?"
+ },
+ "status": 200,
+ "latency_s": 0.493,
+ "error": null,
+ "json": {
+  "query": "I'm a developer who just joined a team building an internal assistant. We already tried a few things, and my manager keeps talking about agents, frameworks, multi-agent setups and so on, and honestly I find the terminology confusing because everyone seems to use the words differently, and some blog posts say one thing and others the opposite. We use Python mostly, by the way, and we have a small budget. Anyway, the thing I actually want to know is: what is the difference between a 'workflow' and an 'agent' according to Anthropic's guidance on building effective agents?",
+  "contexts": [
+   {
+    "text": "\"Agent\" can be defined in several ways. Some customers define agents as fully   autonomous systems that operate independently over extended periods, using   various tools to accomplish complex tasks. Others use the term to describe more   prescriptive implementations that follow predefined workflows. At Anthropic, we   categorize all these variations as agentic systems, but draw an important   architectural distinction between workflows and agents:   Workflows are systems where LLMs and tools are orchestrated through predefined   code paths.   Agents, on the other hand, are systems where LLMs dynamically direct their own   processes and tool usage, maintaining control over how they accomplish tasks.   Below, we will explore both types of agentic systems in detail. In Appendix 1 (“Agents   in Practice”), we describe two domains where customers have found particular value   in using these kinds of systems.   When (and when not) to use agents   When building applications with LLMs, we recommend finding the simplest solution   possible, and only increasing complexity when needed. This might mean not building   agentic systems at all. Agentic systems often trade latency and cost for better task   performance, and you should consider when this tradeoff makes sense.   When more complexity is warranted, workflows offer predictability and consistency   for well-defined tasks, whereas agents are the better option when flexibility and   model-driven decision-making are needed at scale.",
+    "score": 0.6173451856784237,
+    "source": "034 - Building effective agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "Agents are systems that independently accomplish tasks on your behalf.   A workflow is a sequence of steps that must be executed to meet the user’s goal, whether that's resolving a customer service issue, booking a restaurant reservation, committing a code change,   or generating a report.   Applications that integrate LLMs but don’t use them to control workflow execution—think simple chatbots, single-turn LLMs, or sentiment classifiers—are not agents.   More concretely, an agent possesses core characteristics that allow it to act reliably and consistently on behalf of a user:   01 It leverages an LLM to manage workflow execution and make decisions. It recognizes when a workflow is complete and can proactively correct its actions if needed. In case   of failure, it can halt execution and transfer control back to the user.   02 It has access to various tools to interact with external systems—both to gather context and to take actions—and dynamically selects the appropriate tools depending on the workflow’s current state, always operating within clearly defined guardrails.   4 A practical guide to building agentsWhen should you build an agent?   Building agents requires rethinking how your systems make decisions and handle complexity. Unlike conventional automation, agents are uniquely suited to workflows where traditional deterministic and rule-based approaches fall short.   Consider the example of payment fraud analysis. A traditional rules engine works like a checklist, flagging transactions based on preset criteria.",
+    "score": 0.6041820948330041,
+    "source": "033 - A practical guide to building agents.pdf",
+    "page": 4
+   },
+   {
+    "text": "Agentic systems often trade latency and cost for better task   performance, and you should consider when this tradeoff makes sense.   When more complexity is warranted, workflows offer predictability and consistency   for well-defined tasks, whereas agents are the better option when flexibility and   model-driven decision-making are needed at scale. For many applications, however,   optimizing single LLM calls with retrieval and in-context examples is usually enough.When and how to use frameworks   There are many frameworks that make agentic systems easier to implement,   including:   The Claude Agent SDK;   Strands Agents SDK by AWS;   Rivet, a drag and drop GUI LLM workflow builder; and   Vellum, another GUI tool for building and testing complex workflows.   These frameworks make it easy to get started by simplifying standard low-level tasks   like calling LLMs, defining and parsing tools, and chaining calls together. However,   they often create extra layers of abstraction that can obscure the underlying prompts ​​   and responses, making them harder to debug. They can also make it tempting to add   complexity when a simpler setup would suffice.   We suggest that developers start by using LLM APIs directly: many patterns can be   implemented in a few lines of code. If you do use a framework, ensure you understand   the underlying code. Incorrect assumptions about what's under the hood are a   common source of customer error.   See our cookbook for some sample implementations.",
+    "score": 0.5431170359898052,
+    "source": "034 - Building effective agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "To automate intricate real- world tasks [42, 38, 103, 195], agents must perform extensive memory management, iterative tool usage, and complex planning over multiple steps. This multi-step execution leads to prohibitive latency, context window saturation, and excessive token consumption, raising profound concerns regarding the long-term sustainability and equitable accessibility of these increasingly capable systems. To understand the urgency of agent efficiency, one must examine the typical agentic workflow. Upon   receiving a user instruction, an agent engages in a recursive loop that heavily uses the following key   4components: memory, planning, and tool use to observe output and provide the final solution.   Input → [   Memory︸ ︷︷ ︸ Context   → Planning︸ ︷︷ ︸ Decision   → Tool Use︸ ︷︷ ︸ Action   → Observation︸ ︷︷ ︸ Feedback   ] n → Solution.   In each iteration n, the system must first retrieve relevant context from memory, reason over the current state to formulate a plan, execute a specific tool-incorporated action, and process the resulting observation. This cycle creates a compounding accumulation of tokens, where the output of step n becomes the input cost of step n + 1, resulting in high inference costs and slow response times. Consequently, mere model compression is insufficient.",
+    "score": 0.5129676691742657,
+    "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+    "page": 4
+   },
+   {
+    "text": "This architecture acts as the central controller for all user-facing tasks, managing user interaction, resource retrieval, and tool execution within an iterative, human-in-the- loop process.   1. Intent Agent: Devising a Task Plan The workflow begins when a user submits a prompt. Intent Agent is the first to process this input, analyzing the user’s high-level creative goal to devise a direct task plan. This plan is a dependency graph that specifies which tools from the toolset to use and in what sequence. The agent determines how data should flow between these tools to achieve the desired outcome. For example, for a complex request like, \"create a new retro-pop synth track with my scratch melody audio over my drum track,\" the Intent Agent constructs a multi-tool plan:   1. First, execute a transcription tool to convert the user’s scratch melody audio into a symbolic MIDI file.   2. Second, retrieve a suitable synth sound from BlockDB to serve as the prompt audio for the timbre.   9Figure 4: This diagram shows a multi-agent AI’s workflow for creating music, where it analyzes a user’s prompt and audio files, retrieves a relevant sound Block from BlockDB, and uses various tools to generate new musical stems as a final output.   3.",
+    "score": 0.5072724185927748,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 9
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.493,
+   "error": null
+  }
+ ],
+ "ts": 1796158720.5296462
+}

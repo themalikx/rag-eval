@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm trying to understand how RhinoInsight and AIDE85 improve the reliability of their generated research outputs—what safeguards do their evidence audit and robustness mechanisms use?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.69,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-2074eff6-cc69-4359-9b88-d736a07ee45d",
+  "object": "chat.completion",
+  "created": 1796158698,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "RhinoInsight improves the reliability of its generated research outputs through two main mechanisms: the Verifiable Checklist and the Evidence Audit. The Verifiable Checklist module converts user requirements into traceable and acceptance-ready subgoals with critic-driven refinement, ensuring that each sub-goal is well-defined and preventing unclear plans from resulting in incorrect actions. The Evidence Audit module organizes context information across various modules by structuring, summarizing, and persisting evidence aligned to outline nodes, reducing contamination and ensuring each claim and visualization is verifiable. These mechanisms help mitigate error propagation and context rot, leading to more reliable and high-quality research outputs."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1616,
+   "completion_tokens": 124,
+   "total_tokens": 1740
+  },
+  "contexts": [
+   {
+    "text": "Thus, in this paper, we introduce RhinoInsight, which involves two mechanisms for both model behavior and context, achieving the state-of-the-art performance in deep research tasks.   7 Conclusion   We address the challenge of open-ended deep research with RhinoInsight, a deep research framework that enhances robustness, traceability, and overall quality by adding two control mechanisms to agentic workflows. The Verifiable Checklist strengthens model behavior by converting user requirements into traceable and acceptance-ready subgoals with critic-driven refinement, while the Evidence Audit strengthens context by structuring, and extracting information, updating outlines iteratively, and binding high-quality evidence to claims and visualizations. RhinoInsight extends ReAct with a five-component loop and workspace reconstruction for execution-time interpretability and cross-step control, yielding state-of-the-art performance on DeepResearch and DeepConsult and competitive results on GAIA, HLE and BrowseComp-ZH. These findings indicate that principled behavior and context control can mitigate error propagation and context rot more effectively than scaling model capacity alone. Future work includes learning adaptive control policies for checklist and audit intensity, integrating multimodal evidence with provenance guarantees, and exploring human-in-the-loop review strategies to further improve reliability and efficiency in real-world research settings.   10References   anthropic. Meet claude, 2025a. URL https://www.anthropic.com/claude.   anthropic. Introducing claude 4, 2025b.",
+    "score": 0.5156160945999675,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 10
+   },
+   {
+    "text": "Specifically, different components may face distinct challenges in the absence of proper guidance. (1) Planning lacks executable and checkable anchors, which makes generated goals unclear and easily leads to incorrect actions in subsequent model generation. (2) Search, memory, and drifting modules often generate excessively long contexts that introduce substantial noisy or irrelevant content. As the context grows, the model struggles to maintain effectiveness due to context rot and performs poorly when processing lengthy and disorganized contexts. (3) The writing module operates at the end of the pipeline and is therefore highly sensitive to the cumulative context produced by all preceding modules—including erroneous actions and the noisy content they generate. Without proper intervention, this accumulated noise may propagate into the final information aggregation stage, degrading the final report quality and undermining the reliability of the produced analysis. Therefore, it is necessary to introduce control mechanisms to guide model behavior, e.g., actions, and efficiently organize contextual information, ensuring the entire process remains stable and effective.   In this paper, we introduce RhinoInsight, a deep research framework that involves two control mecha- nisms to drive overall improvement. Specifically, we introduce a verifiable checklist module to supervise and control model behavior, and an evidence audit module to organize the context information across planning, retrieval, memory, outlining, and writing modules.",
+    "score": 0.5100285113120022,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 2
+   },
+   {
+    "text": "(b) RhinoInsight with two enhanced modules: (1) a Verifiable Checklist to turn the query into goals and constrain planning; (2) an Evidence Audit to organize memory, summarize context, and extract evidence to the outline and writing.   3.1 The Framework of RhinoInsight   When RhinoInsight does not introduce control mechanisms (§ 3.2 and § 3.3) for model behavior and context, it can be described as a pipeline that interleaves planning, search, memory, drafting, extracting evidence, and writing to produce the final deep research reports. Specifically, let q be the original query, the RhinoInsight maintains an outline Ot from the planning module, a set of search queries Zt to get information from the web, and a persistent memory Mt to organize the context. Then it uses the drafting module to yield textual content T and visualizations and utilizes the extracting evidence module to get a citation set C, finally applying the writing module to the final report R.   Model Policy Over timesteps t = 0, 1, . . . , T, the agent generates an interleaved content of thought, action thought, action code, and observation, refreshing state at each step.",
+    "score": 0.5079474111500848,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 4
+   },
+   {
+    "text": "To address this, we audit retrieval outputs by structuring raw context, persisting them as evidence aligned to outline nodes, and constraining drafting to rely only on these audited, traceable sources. Specifically, we introduce a structuring operation that organizes searched materials into a hierarchical outline that clarifies dependencies, removes duplication, and enables node-level retrieval. Then we use a summarization model to condense each evidence cluster into concise, source-cited abstracts that preserve signal and improve factual precision. This module controls context growth, reduces contamination, and ensures each claim and visualization is verifiable.   Evidence Audit Module Our module operates in two stages. Stage 1 (Search → Memory → Outline ): Each search action produces raw results Rt, which are normalized, structured into evidence units with source, timestamp, and confidence fields, and persisted into a memory store E. After completing a search step, we summarize and compare all results, then update and refine the outline Ot to align new evidence with specific nodes. The ingestion update is:   Et+1 = Et ∪ P ( S(N (Rt))   ) , (15)   where N denotes normalization, S structuring, and P persistence. The prior syntax issue typically arises from mismatched delimiters or improper math operator spacing.   Stage 2 (Drafting & Extracting Evidence → Critic → Final Report): During drafting, we first produce node-level textual content and visualizations.",
+    "score": 0.4973597318056935,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 6
+   },
+   {
+    "text": "Specifically, we introduce a verifiable checklist module to supervise and control model behavior, and an evidence audit module to organize the context information across planning, retrieval, memory, outlining, and writing modules. Within the proposed verifiable check- list module, we use a checklist generator to produce traceable and verifiable sub-goals, then further incorporate manual efforts (e.g., scenarios where user queries are unclear in real-world applications) or automated LLMs as a critic to check these sub-goals, and then the planning module compiles them into a hierarchical outline. Unlike previous works that utilize a planning module to generate outlines to guide the following steps, our proposed approach can help ensure that each sub-goal is well-defined and prevent an unclear plan from resulting in incorrect actions later on. Meanwhile, to avoid the context rot phenomenon and filter noisy information in the context, we introduce the evidence audit module that dynamically organizes the context via iteratively updating the outlines, effectively structuring the content, and properly preserving useful information. In this way, we can effectively organize the context and ensure the model can fully utilize the context to provide high-quality answers. Finally, combined with two novel modules, we provide control mechanisms for both context and model behavior, and then ensure the deep research agents can achieve better performance without updating parameters.   Our proposed RhinoInsight achieves the new state-of-the-art results in various deep research tasks and shows competitive performance in deep search tasks, shown in Figure 1.",
+    "score": 0.4928975137743353,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.69,
+   "error": null
+  }
+ ],
+ "ts": 1796158698.677217
+}

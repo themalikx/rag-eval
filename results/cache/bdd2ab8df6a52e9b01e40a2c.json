@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "In that paper which surveys agentic world modeling and lists a bunch of failure modes for Level‑2 systems across several domains, how many recurring failure modes do they actually report?"
+ },
+ "status": 200,
+ "latency_s": 0.495,
+ "error": null,
+ "json": {
+  "query": "In that paper which surveys agentic world modeling and lists a bunch of failure modes for Level‑2 systems across several domains, how many recurring failure modes do they actually report?",
+  "contexts": [
+   {
+    "text": "• Diplomacy (CICERO): social (negotiation, trust modeling, alliance formation) + digital (game-state management, rule enforcement) (Bakhtin et al., 2022).   • Autonomous laboratories (A-Lab): scientific (experiment design, hypothesis evaluation) + physical (sample manipulation, instrument constraints) (Szymanski et al., 2023; Huang et al., 2025c; Fei et al., 2026; Boiko et al., 2023).   4.3 Failure Modes   Across all four domains, five recurring failure modes constrain L2 systems:   1. Compounding error. Small per-step deviations are amplified over time, pushing imagined trajectories into branches increasingly unrelated to reality. The most effective mitigations are not making one-step predictions look better, but shortening effective planning windows (decomposing long tasks into verifiable short segments and replanning frequently with real feedback), using multi-timescale structure (Shaj et al., 2023), and baking evidence-gathering actions into policies.   2. State aliasing and drift. In complex environments, distinct real states can look highly similar (two UI pages, slightly different kitchen layouts, or a one-word change in social tone). When representations collapse these states, agents can take irreversible wrong actions.",
+    "score": 0.550879884415547,
+    "source": "181 - Agentic World Modeling Foundations, Capabilities, Laws, and Beyond.pdf",
+    "page": 30
+   },
+   {
+    "text": "In particular, we want to measure how indicative of the failure modes given by the LLM Annotator on actual task completions. The analysis on ChatDev and MetaGPT are provided in Table 7. This new analysis reveals three key findings:   • Successful runs are not failure-free. Our results show that failures occur in both successful and failed traces, but failed traces have a higher overall frequency of failures. This confirms that a higher number of failures do signal a higher chance of final task failure.   • Some failures are more ”fatal” than others. The data shows a clear distinction between failure types. Certain failures, such as 1.5 Unaware of Termination Conditions and 2.4 Information Withholding, appear almost exclusively in failed runs, suggesting they are critical bugs that are highly likely to derail the task.   • Some failures are non-fatal. In contrast, verification-related failures like 3.2 No or Incom- plete Verification and 3.3 Incorrect Verification appear frequently even in successful runs. This suggests that while these systems can complete some tasks, their verification process still contains flaws. MAST identifies such systemic weaknesses, even when they do not cause an immediate task failure.   Table 7: Failure mode occurrence rates for ChatDev and MetaGPT on successful and unsuccessful examples.   MAS Framework Failure mode occurrence (%)   1.1 1.2 1.3 1.4 1.5",
+    "score": 0.5215869457020896,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 29
+   },
+   {
+    "text": "50   60   N um   be r    of  F   ai lu   re s   22   13   1   36   24   1 3 1   1617   6 3 1   36   26   15   7   52 57   16 13   Claude GPT4o   1. System Design Issues2. Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   N um   be r    of  F   ai lu   re s 63   38   58   47   83 77Claude GPT4o   Failure Mode Distribution Comparison: Effect of Underlying LLM   Figure 8: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze LLM choice effect.",
+    "score": 0.5194620353596231,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 23
+   },
+   {
+    "text": "Claude GPT4o   1. System Design Issues2. Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   N um   be r    of  F   ai lu   re s 63   38   58   47   83 77Claude GPT4o   Failure Mode Distribution Comparison: Effect of Underlying LLM   Figure 8: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze LLM choice effect.",
+    "score": 0.5162754374775631,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 23
+   },
+   {
+    "text": "To change the date or time format in Calc, open Format Cells and select Date/Time...”   Table 10: Failure statistics of WoM w/o world model (WebDreamer) and w/ world model (R-WoM) across OSWorld and WebArena.   Benchmark Model Retrieval Failures   Task Success Despite Retrieval Failure   Task Failure (WebDreamer Failed as well)   OSWorld Qwen2.5-72B 5 3 2 Claude-3.5-Sonnet 4 3 1 Claude-3.7-Sonnet 4 3 1   WebArena Qwen2.5-VL-72B 17 11 6 Claude-3.5-Sonnet 17 12 5 Claude-3.7-Sonnet 16 11 5   A.5 FAILURE MODE ANALYSIS.   To diagnose the failure cases of R-WoM, we conduct a qualitative and quantitative analysis on cases where retrieval fails and where overall task fails. This section illustrates representative examples of retrieved content, how R-WoM behaves when facing retrieval failure, and identifies major fail- ure causes. Table 9 shows two representative examples that demonstrate how retrieval behaves in distinct scenarios. When the user query contains explicit action semantics, the module successfully retrieves relevant procedural content.",
+    "score": 0.5103962268949581,
+    "source": "031 - R-WoM Retrieval-augmented World Model For Computer-use Agents.pdf",
+    "page": 23
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.495,
+   "error": null
+  }
+ ],
+ "ts": 1796158658.104425
+}

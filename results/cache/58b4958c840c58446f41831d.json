@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the ReAct paper, how many reasoning steps do they allow for HotpotQA before they switch to CoT‑SC?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.654,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-584c24fb-ed7c-4d0c-9b77-bfd88d5c4a8c",
+  "object": "chat.completion",
+  "created": 1796158673,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1619,
+   "completion_tokens": 7,
+   "total_tokens": 1626
+  },
+  "contexts": [
+   {
+    "text": "On the other hand, 3 shows a ReAct-only agent converging at a hallucination rate of 22% with no signs of long-term recovery.   4.2 Reasoning: HotpotQA   HotPotQA [28] is a Wikipedia-based dataset with 113k question-and-answer pairs that challenge agents to parse content and reason over several supporting documents. To test improvement in reasoning only ability, we implement Reflexion + Chain-of-Thought (CoT) [26] for step-by-step Q→ A and Q, Cgt → A implementations, where Q is the question, Cgt is the ground truth context from the dataset, and A is the final answer. Since CoT is not a multi-step decision-making technique, we give Cgt to the agent so that we can isolate the reasoning behavior over large sections of the provided text. To test holistic question and answering ability, which requires reasoning and action choice, we implement a Reflexion + ReAct [30] agent that can retrieve relevant context using a Wikipedia API and infer answers using step-by-step explicit thinking. For CoT implementations, we use 6-shot prompting; for ReAct, we use 2-shot prompting, and for self-reflection, we use 2-shot prompting. All examples can be found in the appendix.   Robustly evaluating natural language answers is a long-standing problem in NLP.",
+    "score": 0.6004525113924171,
+    "source": "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+    "page": 6
+   },
+   {
+    "text": "a HotpotQA EM is 27.1, 28.9, 33.8 for Standard, CoT,   CoT-SC in Wang et al. (2022b). b   (Zhu et al., 2021; Lewis et al., 2020)   0 5 10 15 20 #CoT-SC trials   26   28   30   32   34   Ho tp   ot QA   E M   0 5 10 15 20 #CoT-SC trials   47.5   50.0   52.5   55.0   57.5   60.0   62.5   65.0   Fe ve   r A cc   Method CoT-SC -> ReAct ReAct -> CoT-SC CoT-SC ReAct CoT   Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used.   search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“...so the answer is x”). See Appendix C for more details.",
+    "score": 0.5867031494786166,
+    "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 5
+   },
+   {
+    "text": "a HotpotQA EM is 27.1, 28.9, 33.8 for Standard, CoT,   CoT-SC in Wang et al. (2022b). b   (Zhu et al., 2021; Lewis et al., 2020)   0 5 10 15 20 #CoT-SC trials   26   28   30   32   34   Ho tp   ot QA   E M   0 5 10 15 20 #CoT-SC trials   47.5   50.0   52.5   55.0   57.5   60.0   62.5   65.0   Fe ve   r A cc   Method CoT-SC -> ReAct ReAct -> CoT-SC CoT-SC ReAct CoT   Figure 2: PaLM-540B prompting results with respect to number of CoT-SC samples used.   search reformulation (“maybe I can search/look up x instead”), and synthesize the final answer (“...so the answer is x”). See Appendix C for more details.",
+    "score": 0.5867031494786166,
+    "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 5
+   },
+   {
+    "text": "Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix D.1), so acting to retrieve accurate and up-to-date knowledge is vital. To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2. Some key observations are as follows:   A) Hallucination is a serious problem for CoT, resulting in much higher false positive rate than ReAct (14% vs. 6%) in success mode, and make up its major failure mode (56%). In contrast, the problem solving trajectory of ReActis more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.   B) While interleaving reasoning, action and observation steps improves ReAct’s grounded- ness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.",
+    "score": 0.5724887043532979,
+    "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 6
+   },
+   {
+    "text": "Fever claims for SUPPORTS/REFUTES might only differ by a slight amount (see Appendix D.1), so acting to retrieve accurate and up-to-date knowledge is vital. To better understand the behavioral difference between ReAct and CoT on HotpotQA, we randomly sampled 50 trajectories with correct and incorrect answers (judged by EM) from ReAct and CoT respectively (thus 200 examples in total), and manually labeled their success and failure modes in Table 2. Some key observations are as follows:   A) Hallucination is a serious problem for CoT, resulting in much higher false positive rate than ReAct (14% vs. 6%) in success mode, and make up its major failure mode (56%). In contrast, the problem solving trajectory of ReActis more grounded, fact-driven, and trustworthy, thanks to the access of an external knowledge base.   B) While interleaving reasoning, action and observation steps improves ReAct’s grounded- ness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT. we note that there is one frequent error pattern specific to ReAct, in which the model repetitively generates the previous thoughts and actions, and we categorize it as part of “reasoning error” as the model fails to reason about what the proper next action to take and jump out of the loop4.",
+    "score": 0.5724887043532979,
+    "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 6
+   }
+  ],
+  "sources": [
+   "038 - Reflexion Language Agents with Verbal Reinforcement Learning.pdf",
+   "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+   "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+   "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+   "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.654,
+   "error": null
+  }
+ ],
+ "ts": 1796158673.747157
+}

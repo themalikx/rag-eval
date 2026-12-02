@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "I'm preparing a project on autonomous agents and need to compare approaches: how do external planning methods like LLM+P or CO‑LLM differ from the end‑to‑end multimodal integration of GPT‑4o when it comes to low‑level execution or control?"
+ },
+ "status": 200,
+ "latency_s": 0.506,
+ "error": null,
+ "json": {
+  "query": "I'm preparing a project on autonomous agents and need to compare approaches: how do external planning methods like LLM+P or CO‑LLM differ from the end‑to‑end multimodal integration of GPT‑4o when it comes to low‑level execution or control?",
+  "contexts": [
+   {
+    "text": "Approaches categorize into External Module Augmented Methods integrating planners and memory, Finetuning-based Methods enhancing abilities through trajectory data, and Searching-based Methods identifying optimal solutions [349, 85], while three paradigms emerged: LLM-as-Planner employing inherent reasoning, LLM-as-Facilitator translating to Planning Domain Definition Language (PDDL) [351, 352], and Multi-Agent Planning coordinating multiple agents [73, 252], with task decomposition employing Single-Path following linear trajectories [72], Tree-Based exploring multiple trajectories [79, 353], and Hierarchical Planning at different abstraction levels.   Planning with feedback enables adaptation through ReAct interleaving Thought, Action, and Observation [354, 74], though incremental approaches risk local optima [355], while Memory-Enhanced Planning addresses limitations through Reflexion augmenting agents with Evaluator, Self-reflection, and memory buffers enabling continual improvement [356, 72, 357]. Multi-agent systems coordinate specialized agents distributing planning across components [351, 358], with Integration combining structured PDDL with LLMs where LLMs allocate sub- tasks while planners like Fast Downward generate plans [359, 352, 360, 361].",
+    "score": 0.5413580338537213,
+    "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+    "page": 17
+   },
+   {
+    "text": ".   • External Planner. Despite the demonstrated power of LLMs in zero-shot planning, effectively generating plans for domain-specific problems re- mains highly challenging. To address this challenge, researchers turn to external planners. These tools are well-developed and employ efficient search algo- rithms to rapidly identify correct, or even optimal, plans. In specific, LLM+P [58] first transforms the task descriptions into formal Planning Domain Definition Languages (PDDL), and then it uses an external planner to deal with the PDDL. Finally, the generated results are transformed back into natural language by LLMs. Similarly, LLM-DP [59] uti- lizes LLMs to convert the observations, the current world state, and the target objectives into PDDL. Subsequently, this transformed data is passed to an external planner, which efficiently determines the final action sequence. CO-LLM [22] demon- strates that LLMs is good at generating high-level plans, but struggle with low-level control. To ad- dress this limitation, a heuristically designed ex- ternal low-level planner is employed to effectively execute actions based on high-level plans.   Planning with Feedback: In many real-world scenarios, the agents need to make long-horizon planning to solve complex tasks. When facing these tasks, the above planning modules without feedback12 Front. Comput.",
+    "score": 0.5387872186557418,
+    "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+    "page": 11
+   },
+   {
+    "text": ".   • Conversation History   • Scratchpad   • Retrieved Examples   • Task Trajectory   LLMs   • API-based LLMs • GPT-4、 GPT-3.5 • Claude • . . .   • Open-sourced LLMs • Llama • Qwen • Baichuan • . . .   Agent Loop   Figure 3: A diagram showing the RAISE method [16]   specific and relevant feedback to the agent. This results in an improved success rate as well as reduced hallucination compared to Chain-of-Thought and ReAct.   Despite these advancements, the Reflexion authors identify various limitations of the pattern. Primarily, Reflexion is susceptible to “non-optimal local minima solutions”. It also uses a sliding window for long-term memory, rather than a database. This means that the volume of long-term memory is limited by the token limit of the language model. Finally, the researchers identify that while Reflexion surpasses other single-agent patterns, there are still opportunities to improve performance on tasks that require a significant amount of diversity, exploration, and reasoning.   AUTOGPT + P. AutoGPT + P (Planning) is a method that addresses reasoning limitations for agents that command robots in natural language [1]. AutoGPT+P combines object detection and Object Affordance Mapping (OAM) with a planning system driven by a LLM.",
+    "score": 0.533015343381588,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 5
+   },
+   {
+    "text": "The environment feed- back is then fed back to both the EXECUTOR so it can generate subsequent actions and/or to the PLANNER in case a new plan needs to be generated. Existing methods have shown this separa- tion of high-level planning and low-level execution can improve accuracy. However, a major challenge is that LLMs are not gener- ally trained to generate such plan/low-level action, a problem that we focus on solving in this paper.   actions. These agents are designed to tackle complex, multi- step, long-horizon tasks by leveraging the model’s reasoning and decision-making capabilities. At the heart of building such effective agents lies a fundamental challenge: planning. Even for seemingly simple tasks, an agent must understand the goal, break it down into manageable steps, and adapt those steps as circumstances change. However, despite these advancements, planning remains a significant challenge for several reasons. First, agents often struggle to break down high-level user goals (like ”book me a flight to New York”) into specific, actionable steps (like ”open the airline web- site”, ”enter travel dates”, etc.). Second, as tasks grow longer and more complex, maintaining a coherent strategy becomes increasingly difficult - agents lose track of what they’ve accomplished and what remains to be done. Third, real-world environments are dynamic and unpredictable, requiring agents to constantly revise their plans.",
+    "score": 0.5202530796929886,
+    "source": "036 - Plan-and-Act Improving Planning of Agents for Long-Horizon Tasks.pdf",
+    "page": 1
+   },
+   {
+    "text": "Recent works leverage LLMs as a high-level planner in Minecraft by decomposing a high-level task into several subgoals following Minecraft recipes [55, 53, 71], thus lacking full exploration flexibility. Like these latter works, VOYAGER also uses LLMs as a high-level planner by prompting GPT-4 and utilizes Mineflayer [52] as a low-level controller following Volum et al. [70]. Unlike prior works, VOYAGER employs an automatic curriculum that unfolds in a bottom-up manner, driven by curiosity, and therefore enables open-ended exploration.   Large Language Models for Agent Planning. Inspired by the strong emergent capabilities of LLMs, such as zero-shot prompting and complex reasoning [72, 37, 38, 36, 73, 74], embodied agent research [75–78] has witnessed a significant increase in the utilization of LLMs for planning purposes. Recent efforts can be roughly classified into two groups. 1) Large language models for robot learning: Many prior works apply LLMs to generate subgoals for robot planning [27, 27, 25, 79, 80]. Inner Monologue [26] incorporates environment feedback for robot planning with LLMs. Code as Policies [16] and ProgPrompt [22] directly leverage LLMs to generate executable robot policies.",
+    "score": 0.5107247311941213,
+    "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+    "page": 10
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.506,
+   "error": null
+  }
+ ],
+ "ts": 1796158694.5200808
+}

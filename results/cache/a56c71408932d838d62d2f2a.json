@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Which agent framework is the best?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.369,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-eb568611-804a-4972-a841-248cdb0ec792",
+  "object": "chat.completion",
+  "created": 1796158707,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The context does not provide a definitive answer to which agent framework is the best. It mentions several frameworks like Smolagent, OAgents, AWorld, and others, each with their own strengths and applications. The performance and suitability of a framework depend on the specific requirements and context of the task at hand. For example, Smolagent is lightweight and efficient, OAgents offers modular components and extensive tool and memory modules, and AWorld is designed for large-scale agent-environment interaction. Therefore, the \"best\" framework would depend on the specific needs of the project or application."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1721,
+   "completion_tokens": 119,
+   "total_tokens": 1840
+  },
+  "contexts": [
+   {
+    "text": "• Smolagent (Roucher et al., 2025) is a lightweight library designed to facilitate the development and implementation of AI agents that can think and operate using code. It emphasizes simplicity and efficiency, enabling users to create multi-agent systems with minimal code. Smolagent’s architecture allows for smart threading, dependency management, and context sharing, making it ideal for orchestrating complex tasks. By providing a streamlined framework, Smolagent serves as a foundational model for evaluating the performance and capabilities of more advanced agent-based systems in various applications.   • OAgents (Zhu et al., 2025) is a modular multi-agent framework that conducts a thorough empirical study of key agent components (planning, memory, tool use, test-time scaling) on benchmarks such as GAIA and BrowseComp. It delivers great performance among open-source agent frameworks. Importantly, OAgents builds on the lightweight agentience model provided by Smolagent (which emphasises code-based agent orchestration and minimal overhead) and extends it with fine-grained task decomposition, dynamic workflow adaptation, multi-source web browsing and more extensive tool and memory modules.   • AWorld (Yu et al., 2025) is an open-source framework for large-scale agent–environment interac- tion, designed to operationalize the “learning from practice” paradigm in agentic AI.",
+    "score": 0.5835952265954873,
+    "source": "061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf",
+    "page": 18
+   },
+   {
+    "text": "Agentic systems often trade latency and cost for better task   performance, and you should consider when this tradeoff makes sense.   When more complexity is warranted, workflows offer predictability and consistency   for well-defined tasks, whereas agents are the better option when flexibility and   model-driven decision-making are needed at scale. For many applications, however,   optimizing single LLM calls with retrieval and in-context examples is usually enough.When and how to use frameworks   There are many frameworks that make agentic systems easier to implement,   including:   The Claude Agent SDK;   Strands Agents SDK by AWS;   Rivet, a drag and drop GUI LLM workflow builder; and   Vellum, another GUI tool for building and testing complex workflows.   These frameworks make it easy to get started by simplifying standard low-level tasks   like calling LLMs, defining and parsing tools, and chaining calls together. However,   they often create extra layers of abstraction that can obscure the underlying prompts ​​   and responses, making them harder to debug. They can also make it tempting to add   complexity when a simpler setup would suffice.   We suggest that developers start by using LLM APIs directly: many patterns can be   implemented in a few lines of code. If you do use a framework, ensure you understand   the underlying code. Incorrect assumptions about what's under the hood are a   common source of customer error.   See our cookbook for some sample implementations.",
+    "score": 0.5552567512288501,
+    "source": "034 - Building effective agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "Regardless of the architecture selected, the best performing agent systems tend to incorporate at least one of the following approaches: well defined system prompts, clear leadership and task division, dedicated reasoning / planning- execution - evaluation phases, dynamic team structures, human or agentic feedback, and intelligent message filtering. Architectures that leverage these techniques are more effective across a variety of benchmarks and problem types.   While the current state of AI-driven agents is promising, there are notable limitations and areas for future improvement. Challenges around comprehensive agent benchmarks, real world applicability, and the mitigation of harmful language model biases will need to be addressed in the near-term to enable reliable agents. By examining the progression from static language models to more dynamic, autonomous agents, this survey aims to provide a holistic understanding of the current AI agent landscape and offer insight for those building with existing agent architectures or developing custom agent architectures.   11References   [1] Timo Birr et al. AutoGPT+P: Affordance-based Task Planning with Large Language Models. arXiv:2402.10778 [cs] version: 1. Feb. 2024. URL: http://arxiv.org/abs/2402.10778.   [2] Weize Chen et al. AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors. arXiv:2308.10848 [cs]. Oct. 2023.",
+    "score": 0.5487545832127351,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 11
+   },
+   {
+    "text": "In GPTSwarm, multiple agents represented as subgraphs in a graph are connected by optimizable edges, and reinforcement learning is employed to optimize the edges. Following this approach, sev- eral agent frameworks have incorporated graphs into their designs (Hong et al., 2024a; Zhou et al., 2024; Qian et al., 2024b). Additionally, various optimization methods have been developed to en- hance agent performance further (Wu et al., 2024; Song et al., 2024; Hu et al., 2024). In practical ap- plications, many studies focus on understanding and interacting with GUIs (Wang et al., 2024a; Chen et al., 2024b; Yang et al., 2023; Xu et al., 2024; Tan et al.). For code generation agents (Jin et al., 2024), current research mainly emphasizes automated repair (Yang et al., 2024a; Phan et al., 2024; Tao et al., 2024), computational modular design (Khattab et al., 2024; Cheng et al.), and automated development (Tufano et al., 2024; Huang et al., 2023). Among these, open-sourced frameworks like OpenHands (Wang et al., 2024b) have gained popularity due to their strong user experience.",
+    "score": 0.5375216313867838,
+    "source": "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+    "page": 22
+   },
+   {
+    "text": "Table 1 and Figure 1 summarize performance across all 16 benchmarks. OctoTools achieves con- sistent gains, outperforming zero-shot and CoT base- lines by 9.3% and 7.7% on average, respectively. OctoToolsbase also demonstrates improvements over zero-shot (4.2%) and CoT (2.6%), indicating that our framework’s step-by-step reasoning contributes signif- icantly to performance, independent of external tool integration. Figure 16 visualizes gains over zero-shot. Detailed analyses of these gains are presented in §3.4.   3.3 Comparisons with Other Agent Frameworks In addition, we compare three commonly used gen- eral AI agent frameworks: GPT-Functions (OpenAI, 2023a), LangChain (LangChain, 2024), and Auto- Gen (AutoGen, 2024). GPT-Functions enables GPT-   Datasets AutoGen GPT-Functions LangChain OctoTools   AlgoPuzzleVQA 44.0 ±1.0 44.5 ±0.5 42.7 ±2.8 48.7 ±0.3 Hallusion-VD 52.7 ±4.7 57.0 ±1.7 53.7 ±3.1 63.3 ±2.9 Puzzle VQA 40.0 ±2.3 52.5",
+    "score": 0.5366238417972551,
+    "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+    "page": 6
+   }
+  ],
+  "sources": [
+   "061 - Stop Wasting Your Tokens Towards Efficient Runtime Multi-Agent Systems.pdf",
+   "034 - Building effective agents.pdf",
+   "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+   "139 - Agent-as-a-Judge: Evaluating Agents with Agents.pdf",
+   "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.369,
+   "error": null
+  }
+ ],
+ "ts": 1796158707.7049
+}

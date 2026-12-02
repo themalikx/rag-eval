@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "repeat2",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm studying Bilevel Autoresearch and trying to figure out why Groups A and B couldn't reduce the TOTAL_BATCH_SIZE, but Group C managed to—what caused the failures in A/B and what mechanisms let C succeed?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.977,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-1cad2b40-ac7b-450e-a129-3b6a13253a0e",
+  "object": "chat.completion",
+  "created": 1796159383,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The failures in Groups A and B to reduce the TOTAL_BATCH_SIZE were primarily due to the implicit bias in DeepSeek's default search path, which initially attempted to increase the TOTAL_BATCH_SIZE (believing that a larger batch size is better). After this direction was discarded, Group A repeated the failed increase, while Group B's outer loop froze TOTAL_BATCH_SIZE after the failed increase, blocking the decrease direction entirely. \n\nIn contrast, Group C succeeded in moving the search toward the decrease direction. The key mechanisms that enabled this success were Tabu Search, which prevented revisiting failed directions, and Orthogonal Exploration, which forced dimensional diversity. These mechanisms allowed Group C to discover the impactful reduction in TOTAL_BATCH_SIZE from 219 to 217 or 218, leading to significant improvements."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1684,
+   "completion_tokens": 176,
+   "total_tokens": 1860
+  },
+  "contexts": [
+   {
+    "text": "However, the per-repeat reports show that Group D’s generated mechanism patches were not successfully applied or validated, so these repeats cannot cleanly establish that successful mechanism injection alone caused the gains. R1 failed to benefit: its two Level 2 sessions generated mechanisms (diversity_enforcer and fixation_detector) that failed import validation, leaving it to run as bare Level 1 with no mechanism injection; the inner loop could not discover the batch size direction on its own. The absence of Level 1.5 means there is no focused parameter-freeze guidance to steer Level 2’s attention; combined with failed mechanism application in R1, this makes Group D outcomes more variable (±0.031) than Group C’s repeats, where Level 1.5 provides enriched trace context. The Group D mechanism-session artifacts and per-repeat reports are included in the repository.   4.4 The TOTAL_BATCH_SIZE Discovery   The most impactful finding across all experiments is that reducing TOTAL_BATCH_SIZE from 219   to 217–218 dramatically improves val_bpb on the RTX 5090 under a 300-second training budget. The mechanism is straightforward: a smaller batch size yields more gradient steps within the fixed time budget, and better convergence for this 50M-parameter model.",
+    "score": 0.5648825805478452,
+    "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+    "page": 11
+   },
+   {
+    "text": "The mechanism is straightforward: a smaller batch size yields more gradient steps within the fixed time budget, and better convergence for this 50M-parameter model. The original 219 batch size appears better matched to the H100-oriented setting used by the original benchmark; in our   11RTX 5090 setup, running SDPA rather than Flash Attention 3, smaller batch sizes produced more gradient steps within the fixed wall-clock budget.   Groups A and B both miss this direction for the same reason: DeepSeek’s default search path attempts TOTAL_BATCH_SIZE increase first (an implicit “larger batch is better” bias). After the increase is discarded, Group A repeats it; Group B’s outer loop freezes TOTAL_BATCH_SIZE after the failed increase, blocking the decrease direction entirely. Only the high-performing Level 2-condition repeats—Group C R1/R3 and Group D R2/R3—moved the search toward the decrease direction. In Group C, the relevant active mechanisms were Tabu Search (which prevents revisiting failed directions) and Orthogonal Exploration (which forces dimensional diversity). In Group D, the same direction appeared in the reported trajectories, but the mechanism patches were not successfully applied or validated, so those repeats should not be interpreted as clean evidence of successful mechanism injection.   5 Discussion   5.1 Hypothesis Testing   The experimental design is motivated by four hypotheses. H1 (Group B > Group A): Not supported.",
+    "score": 0.5433297553331176,
+    "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+    "page": 11
+   },
+   {
+    "text": "The LLM, given the same state, generates nearly the same proposals every time.   Group B: redirected but bounded. Level 1.5 correctly identifies stalled parameters and redirects search: by cycle 2–3 the outer loop freezes WEIGHT_DECAY and WINDOW_PATTERN and redirects toward LR, UNEMBEDDING_LR, MATRIX_LR, and FINAL_LR_FRAC. Group B explores more parameters than Group A, but achieves similarly sized improvements because it operates within the same structural keep/discard framework.   Group C: Level 2 mechanisms unlock new directions. The decisive event in Group C’s R1 and R3 is the discovery of TOTAL_BATCH_SIZE reduction (from 219 to 217 or 218), which produces improvements of −0.039 to −0.065—roughly 5–8× larger than any single change found by Groups A or B.   Group D: Level 2 without outer loop guidance. Group D’s pattern is more ambiguous: R2 and R3 independently discover TOTAL_BATCH_SIZE reduction (D2 reaches 217, D3 reaches 218), producing improvements of −0.063 and −0.039. However, the per-repeat reports show that Group D’s generated mechanism patches were not successfully applied or validated, so these repeats cannot cleanly establish that successful mechanism injection alone caused the gains.",
+    "score": 0.5186940788696702,
+    "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+    "page": 11
+   },
+   {
+    "text": "However, the per-repeat reports show that Group D’s generated mechanism patches were not successfully applied or validated, so Group D is not a clean test of successful Level 2 injection without Level 1.5. The remaining evidence suggests that Level 1.5 may provide modest robustness by enriching the search trace that Level 2 reads, but a cleaner ablation is needed.   5.2 Why Group C’s R2 Underperformed   Group C’s R2 achieved only −0.011 improvement, comparable to Groups A and B, despite receiving Level 2 mechanisms. The most likely explanation is mechanism quality: R2’s Level 2   12generated the Multi-Scale Bandit Proposer, which—while valid and correctly injected—may be less effective than R1’s Tabu Search Manager or R3’s Orthogonal Exploration at forcing exploration of the batch size dimension. A secondary factor is computational overhead: each Level 2 research session adds approximately 3 minutes of wall time and four additional LLM calls. Because our experimental budget fixes the number of inner iterations rather than total wall-clock time, this overhead does not reduce the number of inner evaluations; it should instead be interpreted as an additional cost of the bilevel architecture.   5.3 Mechanism-Level Interpretation   The main lesson is not that Python code is a privileged self-improvement artifact.",
+    "score": 0.5178845996833218,
+    "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+    "page": 12
+   },
+   {
+    "text": "We provide an initial affirmative demonstration (fig. 1). We present Bilevel Autoresearch, a bilevel framework with two nested loops: the inner loop optimizes the task (proposing hyperparameter changes, training, evaluating, keeping or discarding); the outer loop optimizes how the inner loop searches, by reading its code, identifying bottlenecks, generating new Python mechanisms, and injecting them at runtime. Both loops use the same LLM, although the outer loop consumes additional inference and wall-clock budget; any improvement comes from the bilevel architecture, not from a more capable model.   The central object is the mechanism, not the particular representation used in this im- plementation. We use Python code injection because code is explicit, executable, and easy to validate before activation. More generally, skills, prompts, workflows, scripts, evaluators, curricula, domain principles, world-model assumptions, and memory schemas can also serve as carriers of mechanisms that alter future agent behavior. Bilevel Autoresearch therefore targets mechanism-level self-improvement: improving how an agentic loop generates, evaluates, selects, and revises future changes, not only improving a one-off artifact.   This framing also suggests a recursive bootstrapping path. If Level 2 discovers mechanisms that improve Level 1, the same discovery principle can in principle be applied to the meta-level loop itself.",
+    "score": 0.49065882667692057,
+    "source": "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+   "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+   "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+   "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf",
+   "112 - Bilevel Autoresearch Meta-Autoresearching Itself.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.977,
+   "error": null
+  }
+ ],
+ "ts": 1796159383.158769
+}

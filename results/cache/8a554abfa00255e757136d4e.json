@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In that paper where they automatically search for LLM agents in a modular design space, what new component do the authors add to cut down the huge cost of repeatedly evaluating each generated agent?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.923,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-b89e1b26-b519-4d3e-b091-69db59f18b93",
+  "object": "chat.completion",
+  "created": 1796158675,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The authors introduce a performance predictor as an in-context surrogate model for evaluating novel LLM agents to accelerate the search process. This performance predictor helps to reduce the cost associated with repeatedly evaluating each generated agent by providing a faster, approximate evaluation of the agent's performance."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1651,
+   "completion_tokens": 55,
+   "total_tokens": 1706
+  },
+  "contexts": [
+   {
+    "text": "OPRO (Yang et al., 2024) and Promptbreeder (Fernando et al., 2024) can be considered as using LLMs to optimize LLM agent defined on prompt space. More relevantly, ADAS (Hu et al., 2024) proposes to search the entire agentic system defined on code space, enabling the search for LLM agents with more flexible prompts, tool uses, control flows and more.   6 CONCLUSION   In this work, we introduce a novel modular design space for LLM agents, allowing researchers to build upon successful prior designs and collectively accumulate new insights. Based on this, we pro- pose a novel research problem, Modularized LLM Agent Search (MoLAS), which aims to automat- ically optimize LLM agent designs by leveraging the knowledge gained from previously published or evaluated modules. To address the challenge of vast search spaces, we present AgentSquare, an automatic search framework to optimize LLM agents through module evolution and recombination. We further introduce a performance predictor as an in-context surrogate model for evaluating novel LLM agents to accelerate the search process. Overall, our work offers a transition from studying individual LLM agent designs to studying LLM agents within a modular design space, further con- solidating the collective efforts of the research community.",
+    "score": 0.6630918844914104,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 10
+   },
+   {
+    "text": "More importantly, ADAS introduces the idea of searching the entire agentic system defined in code space, and propose a Meta Agent Search algorithm that discovers LLM agents outperforming state-of-the-art human designs (Hu et al., 2024). Our main difference and contribution lie in introducing a modular design space for LLM agents, which can provide a standard framework to support the convenient reuse of existing successful agent components and fruitful innovative agent module discovery.   A modular design space for LLM agents facilitates the reuse of prior successful designs and sup- ports the exploration of new architectures. At the core of such modularization is the standardization of input-output interfaces, which ensures both extensibility and seamless integration with existing designs. Many experts in the field have proposed building LLM agentic systems with key modular components from engineering (Weng, 2023) and cognitive perspectives (Sumers et al., 2023). How- ever, these proposals remain largely conceptual, lacking implementable solutions to unify existing LLM agents. Besides, current LLM workflow program frameworks (e.g., LangChain and Auto- GPT) only provide operation-level components, which cannot support module-level search that best exploits the potential of prior successful designs.   To address these problems, we perform a comprehensive literature review of publications from NeurIPS, ICML, and ICLR over the past three years.",
+    "score": 0.6593463151005222,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 3
+   },
+   {
+    "text": ".   • We design the AgentSquare framework that efficiently searches for novel and good- performing LLM agents via the novel mechanism of module evolution, module recom- bination, and performance predictor.   • Experiments across six diverse tasks show that our method discovers novel LLM agents that outperform all known human designs. Besides, AgentSqaure can generate human interpretable design insights for these novel agents.   2 A MODULAR DESIGN SPACE OF LLM AGENTS   2.1 BACKGROUND   Using LLMs for automatic optimization has been a widely explored topic, such as applications in code generation (Lehman et al., 2023; Romera-Paredes et al., 2024) and neural architecture search (Nasir et al., 2024; Chen et al., 2024a). There are several recent studies that explore the problem of prompting LLMs to design LLM agentic systems. OPRO (Yang et al., 2024) and Prompt- breeder (Fernando et al., 2024) can be viewed as leveraging the reasoning power of LLMs to improve the prompt of LLM agents. More importantly, ADAS introduces the idea of searching the entire agentic system defined in code space, and propose a Meta Agent Search algorithm that discovers LLM agents outperforming state-of-the-art human designs (Hu et al., 2024).",
+    "score": 0.656063346036405,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 3
+   },
+   {
+    "text": "It is important to note that our goal is not to propose the most comprehensive, one-size- fits-all LLM agent design space, but rather to demonstrate that our modular design space enables researchers and intelligent search algorithms to fully exploit the potential of prior successful designs. MoLAS is a guided and constrained searching problem in the modular design space, which is a subset of the entire code search proposed in ADAS (Hu et al., 2024). However, MoLAS has a nice feature of providing standardized IO interfaces for agent modules, facilitating easy recombination of modules from different agentic systems and hence enabling efficient search for novel agents. Our design space is also highly extensible, allowing new agentic systems to be integrated as plug- in modules. Therefore, it provides a platform to consolidate the collective efforts of the research community on LLM agents. The overview of this work is illustrated in Figure 1.   Building on this modular design space, we propose a novel LLM agent search framework called AgentSquare. Specifically, AgentSquare optimizes LLM agents through the mechanisms of module evolution and recombination. The module evolution mechanism leverages an evolutionary meta- prompt to explore new modules through prompt-level optimization, which jointly models task de- scriptions, existing modules, and the performance of evaluated modules. Besides, the module re- combination mechanism performs module-level optimization by leveraging the reasoning power of LLMs to strategically search for promising module combinations.",
+    "score": 0.6554453615170038,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 2
+   },
+   {
+    "text": "However, these previous approaches are limited in their ability to explicitly recombine the strengths of agentic modules discovered by different researches and located in separate codebases. Another line of research focuses on optimizing the configuration of multi-agent systems (Chen et al., 2023; Yuan et al., 2024; Li et al., 2023; Zhuge et al., 2024; Wang et al., 2023b). These efforts are orthogonal to the optimization of single-agent systems, as they focus more on the role-playing and interaction patterns among multiple agents, rather than the design of agentic modules.   This paper addresses a novel research problem — Modularized LLM Agent Search (MoLAS). The goal is to automatically optimize LLM agent designs by leveraging the experience of published or evaluated modules. Therefore, the core of our work is a modular design space for LLM agents, comprising 4 categories of modules: Planning, Reasoning, Tool Use, and Memory. This design space is abstracted from a thorough literature review of existing agentic systems (details provided in Section 2). It is important to note that our goal is not to propose the most comprehensive, one-size- fits-all LLM agent design space, but rather to demonstrate that our modular design space enables researchers and intelligent search algorithms to fully exploit the potential of prior successful designs.",
+    "score": 0.6405635328748764,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.923,
+   "error": null
+  }
+ ],
+ "ts": 1796158675.117271
+}

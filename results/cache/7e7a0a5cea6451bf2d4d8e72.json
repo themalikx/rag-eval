@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "repeat2",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, quick one—how many prompts did the ShadAR paper say they used for health‑related stuff, and what were the three main things those prompts were for?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.408,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-60a9f7fc-a518-4d15-bdfa-a96380310db1",
+  "object": "chat.completion",
+  "created": 1796159389,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The ShadAR paper mentioned 12 prompts for health-related uses. These prompts were for three main things: visual correction, mental wellbeing, and healthy behavior nudging."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1657,
+   "completion_tokens": 35,
+   "total_tokens": 1692
+  },
+  "contexts": [
+   {
+    "text": "First, ShadAR can be used as a Visual Deficiency Compensation tool. One participant from G2, who has red-green colorblindness,   prompted “Make people with red-green color blindness more easily distinguish between red and green colors.” and ShadAR recolored the red objects toward pink to distinguish from green (Fig.4-C). This ac- tually enabled him to discover a green hoodie of another participant, which he had not discovered before. Second, some prompts aim to modulate emotion for supporting Mental Health. G1 prompted “I want to see the environment like summer.” (Fig.4-D) for dealing with winter depression. Another example is “Make me laugh.” from G1. This triggered ShadAR to create funny face distortion effects. Fi- nally, participants also used ShadAR to Nudge Healthy Behavior (Fig.4-E). G5 mentioned “Highlight all vegetarian products and blur all other products.” for guiding grocery choices. G2 prompted “Make all displays fully black over time.” to limit screen time.   Scenario 3: Personal Productivity. There were 15 prompts using ShadAR to optimize productivity in daily life, such as support- ing concentration (7), visual searching (6), or offering superhuman vision (2). First, ShadAR can be used to remove visual noise [9] for Enhancing Concentration. For instance, G3 prompted “Fo- cus mode on the screen.”",
+    "score": 0.5187729571162074,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 7
+   },
+   {
+    "text": "Next, to understand the application and usage patterns of ShadAR, we conducted an ideation workshop with HCI researchers (N = 21) to identify potential application scenarios and to analyze how users phrase requests for on-demand visual augmentation. Using the- matic analysis of their prompts and shaders, we discovered two prompt-framing patterns: procedural prompts, which specify tar- geted objects and visual transformations (e.g., “Pixelate everything except my screen.” ), and end-goal prompts, which convey a desired visual, mental, or behavioral state (e.g., “Make me laugh.” ). These patterns differ in output determinacy: procedural prompts con- strain LLM interpretation and produce more deterministic results, whereas end-goal prompts leave greater room for LLM interpre- tation, producing more diverse and unpredictable outcomes. This suggests implications for the future design of ShadAR: prompting visual augmentation should support not only direct generation, but also interaction for user clarification, offering alternative results, and enabling iterative co-exploration when user intent is unclear.   We argue that such end-goal prompts could become a key usage pattern for end users to request visual augmentations for every- day uses (e.g., “Remind me to water my plant.” ), as they reduce the effort and skills needed to create step-by-step visual instructions. At the same time, they leave a large interpretation space for LLMs.",
+    "score": 0.5145815132384719,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 2
+   },
+   {
+    "text": "We invited participants to brainstorm prompts for changing visions and their purpose, and write them down in a Miro board. We encouraged participants not to restrict themselves to the current technical ability of ShadAR, regarding the shaders’ visual transformation ability and YOLO de- tection scope.   Step 3: Ideation with Prototype Exploration After the initial ideation, participants selected prompts they thought were feasible with the current prototype, tested them using ShadAR, and added new ideas. They were informed about the graphic manipulation ability of shaders and the detection abilities of the YOLO model.   6.3 Data Analysis We collected two sets of data: (1) the prompts and participants’ explanations of their usages, and (2) the generated shaders. In total, the participants generated 63 prompts, of which 26 were used to create shaders with ShadAR. We conducted a thematic analysis of the generated prompts, together with watching the visual effects of their shaders. Two researchers coded the data and iteratively grouped codes into themes.   6.4 Application Scenarios Through the prompts and participants’ explanations of their usages, we discovered 4 application scenarios of ShadAR.   Scenario 1: Design Toolkit.We discovered 20 prompts using ShadAR as a design tool to support inclusiveness (8), creativity (8) and quick idea realization (4).",
+    "score": 0.5078874108298534,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 7
+   },
+   {
+    "text": "Scenario 1: Design Toolkit.We discovered 20 prompts using ShadAR as a design tool to support inclusiveness (8), creativity (8) and quick idea realization (4). The first usage is as an Empathy Tool for designers to simulate visual impairments (e.g., colorblind- ness, tunnel vision) and support accessible design. For example, G2 proposed “See the world through the eyes of a dog.”, to experience the visual ability of dogs, which are red-green colorblind. The sec- ond usage is as a Creative Lens, offering a novel or artistic filter to inspire creativity. G1 mentioned “I want to see the environment like a Ghibli studio movie.”. G4 prompted an unconventional vision: “Mirror the world left and right and up and down” (Fig.4-A). The last usage is for Rapid Design Idea Externalization, such as recolor- ing (Fig.4-B) or adding graphical patterns on products, as G2 put it “Make the wall turquoise and the sofa in the complementary color.”   Scenario 2: Health Intervention.We discovered 12 prompts using ShadAR as a health intervention tool for visual correction (3), mental wellbeing (6) and healthy behavior nudging (3). First, ShadAR can be used as a Visual Deficiency Compensation tool.",
+    "score": 0.4974936157241186,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 7
+   },
+   {
+    "text": "There were 15 prompts using ShadAR to optimize productivity in daily life, such as support- ing concentration (7), visual searching (6), or offering superhuman vision (2). First, ShadAR can be used to remove visual noise [9] for Enhancing Concentration. For instance, G3 prompted “Fo- cus mode on the screen.” (Fig.4-F). Second, some prompts aimed at speeding up Visual Searching. For example, G4 created prompts “Help me find the phone.” (Fig.4-F) and “Make a green frame around the emergency exits.”. Finally, people expected Superhuman Vi- sion [14] to extend visual ability to approach complex problems. Examples were “While playing sports, help me show where the ball will go or where I need to stand.” (G5) or having “Night Vision.” (G3) in a dark alleyway.   Scenario 4: Social Interaction. We found 12 prompts using ShadAR in social contexts, to fix social pressure (7), support personal expression (3) or enhance privacy (2). First, some prompts used ShadAR to Fix Social Stress. G5 prompted “Blur people I don’t like.” to fix unpleasant social confrontation (Fig.4-H). G1 mentioned augmenting the surrounding people with nude colors for funny effects and to resolve anxiety. Second, some prompts proposed creative AR lenses to support Personal Expression.",
+    "score": 0.4932527816076382,
+    "source": "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+    "page": 7
+   }
+  ],
+  "sources": [
+   "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+   "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+   "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+   "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf",
+   "132 - ShadAR Real-time Prompting On-demand Visual Augmentation in Augmented Reality.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.408,
+   "error": null
+  }
+ ],
+ "ts": 1796159390.1437068
+}

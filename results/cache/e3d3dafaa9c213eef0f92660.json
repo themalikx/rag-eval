@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, quick help—remember that paper about testing LLM agents on realistic command‑line tasks? I’m looking at the part where they list failure causes for cross‑platform tool differences, and they specifically say they’re not counting “shell variant differences.” Why did they leave those out of the checklist?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.725,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-26204d82-affe-41f1-b98f-f419ee89e996",
+  "object": "chat.completion",
+  "created": 1796158672,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1832,
+   "completion_tokens": 7,
+   "total_tokens": 1839
+  },
+  "contexts": [
+   {
+    "text": "We found that many reported accuracy scores were above the maximum of five runs that we performed in our reproduction attempts, and the reported baselines were in some cases lower than the minimum of five runs we performed.   4. Agent evaluation relies on external factors such as interacting with an environment which can lead to subtle errors. LLM benchmarks typically consist of input strings and rely on strings as outputs, whereas agents often involve dynamic interactions with environments such as the web or a command line, which are not easily reducible to static inputs and outputs. This can lead to incorrect assumptions. For example, one common assumption in evaluation is invariance to the order in which tasks in a benchmark are evaluated, as tasks are presumed to be independent. This assumption fails for WebArena [66]. One of the websites included in the benchmark (a clone of Reddit) has rate limits for certain agent actions, such as posting content. As a result, if the tasks involving Reddit posts are evaluated one after another, they are much more likely to fail. This affects the evaluation of the STeP agent [47].   5. The lack of standardized evaluation leads to subtle bugs in agent evaluation and development. Perhaps due to the issues above, we encountered several bugs with agent developers’ implementa- tion of their agents and their evaluations. For example, both LATS [65] and STeP [47] marked some incorrectly completed tasks as correct.",
+    "score": 0.4847424951692509,
+    "source": "005 - AI Agents That Matter.pdf",
+    "page": 11
+   },
+   {
+    "text": "Since agents are often intended to be used by downstream developers, lack of reproducibility also misleads developers adopting agents in real-world applications. Finally, irreproducible results impose a huge time cost on researchers trying to build on claims of state-of-the-art results.   We identified five root causes for the lack of standardized and reproducible agent evaluations, all of which arise from the differences between LLM evaluation and agent evaluation. Since these issues relate to standardization, we view them as primarily the responsibility of benchmark developers rather than agent developers.   1. Evaluation scripts make assumptions about agent design that aren’t satisfied by all agents. Many evaluation shortcomings result from the lack of a clear standard for releasing evaluation scripts alongside benchmarks [3]. Agent developers need to implement their own evaluation for their agents either because the evaluation script does not account for different agent designs or because the script provided by the benchmark developer itself has bugs. This leaves open the possibility for non-standard evaluation scripts leading to incomparable results across agent developers evaluating their agents on the same benchmark.   2. Repurposing LLM evaluation benchmarks for agent evaluation introduces inconsistencies. In some cases, even if benchmark developers provide evaluation scripts, agent developers need to re-implement these scripts. This is because many prominent benchmarks have been designed for language model evaluation. Using these benchmarks to evaluate agents can require changes to the benchmark design and evaluation. For example, HumanEval does not include example test cases for 3 of the 164 problems.",
+    "score": 0.46464019277293156,
+    "source": "005 - AI Agents That Matter.pdf",
+    "page": 10
+   },
+   {
+    "text": "We use an LLM-as-judge (GPT-5, high reasoning effort, 82.0% agreement with 50 annotations provided by an author) to categorize command failures against the taxonomy. 3,800 failures are uniformly sampled and categorized across Terminal-Bench tasks and models; the results are shown in Figure 9. We find that command failures calling executables that are not installed or not in PATH are the most frequent (24.1% of all failures) followed by failures when running executables (9.6%).   24.1%   6.4%   4.5%   8.3%   6.1%4.6% 9.6%   5.8%   11.1%   3.0%   16.3% Command not found   Others in Invocation   Shell syntax error   Module not found   Script syntax errorsOthers in REPL   App failure   Others in Runtime   File not found   Others in Filesystem   Other failures   35.1%   19.1% 15.5%   14.1%   16.3%   Invocation   REPL Runtime   Filesystem   Other   Figure 9: Terminus 2 command failures across all models and tasks mapped to the failure mode taxonomy.",
+    "score": 0.4643357278175782,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 10
+   },
+   {
+    "text": "B.5 Assessment of Terminal-Bench on the Agentic Benchmark Check- list (ABC). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27   C Trace Failure Description and Examples 29   C.1 Terminal Agent Taxonomy . . . . . . . . . . . . . . . . . . . . . . 29   C.2 LLM Judge Prompts . . . . . . . . . . . . . . . . . . . . . . . . . 29   C.3 Failure Taxonomy Examples . . . . . . . . . . . . . . . . . . . . . 34   D Adapters 36   E Errors Analysis - Command Failures 36   E.1 Command Failures Across Models . . . . . . . . . . . . . . . . . . 36   E.2 Command Failure Mode Taxonomy . . . . . . . . . . . . . . . . . 46   E.3 System Prompt for Failure Identification . . . . . . . . . . . . . . . 50   E.4 System Prompt for Taxonomy Classification . . . . . . . . . . . . . 50   F Terminus 2 51   G Model Performance: Output Tokens",
+    "score": 0.4626622806284581,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 19
+   },
+   {
+    "text": "Different providers use incompatible pa- rameter formats for identical functionality.   We updated agents to include LiteLLM support for inference across major model providers. We fixed many bugs in LiteLLM. For example, GPT- 5 initially lacked reasoning support in LiteLLM. We also found that some providers swap model weights behind the same endpoint without notice, and aggregators like OpenRouter could serve different quantizations of a model for the same endpoint name by default.   One- command deployment   Setting up individual benchmarks requires exten- sive engineering effort. Updating leaderboards demands manual intervention at multiple stages. Aggregating results across dimensions requires custom tooling for each benchmark. Model APIs change without warning, breaking existing inte- grations.   Single command triggers entire pipeline from evaluation through to leader- board updates. HAL automatically handles the pipeline from orchestration to result aggregation. HAL produces structured output that integrates directly into the public leaderboard. In the process of conducting evaluations, we fixed breaking API changes (e.g., an update to the OpenAI API broke multi- ple agent scaffolds when they removed the stop keyword argument from o3 and o4-mini.)   Table 2: Requirements for agent evaluation infrastructure and how the HAL harness addresses them.",
+    "score": 0.4604184125036801,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 4
+   }
+  ],
+  "sources": [
+   "005 - AI Agents That Matter.pdf",
+   "005 - AI Agents That Matter.pdf",
+   "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+   "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+   "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.725,
+   "error": null
+  }
+ ],
+ "ts": 1796158672.610282
+}

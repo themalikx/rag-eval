@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# report folder: not pushed (contains the brief with API keys; report is submitted separately)
+report/
+
+# large / derived / local
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+results/judge_cache*/
+results/_to_delete/
+
+# Word lock files
+~$*

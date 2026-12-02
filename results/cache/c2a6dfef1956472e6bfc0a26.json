@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "In that paper where they looked at the optimal compute trade‑offs for large language models and compared Chinchilla to Gopher, how does the number of parameters in Chinchilla stack up against the number in Gopher?"
+ },
+ "status": 200,
+ "latency_s": 0.482,
+ "error": null,
+ "json": {
+  "query": "In that paper where they looked at the optimal compute trade‑offs for large language models and compared Chinchilla to Gopher, how does the number of parameters in Chinchilla stack up against the number in Gopher?",
+  "contexts": [
+   {
+    "text": "15 10 7 5 0   20 40 60 80   100   WikiText103 ppl   Figure 10: Emergence of Chinchilla and Gopher on MMLU. In the four rows, performance is stratified into four supercategories. For both Chinchilla and Gopher, Social Science had the highest level of emergence while STEM was the least emergent.   25Published in Transactions on Machine Learning Research (08/2022)   C All Model Details   Table 2 below summarizes the parameter count, number of training tokens, and the training FLOPs for the models highlighted in our work. The models span from the smallest LaMDA model with 2.1M parameters to the largest PaLM model with 540B parameters and 2.5E+24 training FLOPs—roughly 8x the computational budget of GPT-3.   Table 2: Parameters, training examples, and training FLOPs of large language models.   Model Parameters Train tokens Train FLOPs   GPT-3 125M 300B 2.25E+20 350M 300B 6.41E+20 760M 300B 1.37E+21 1.3B 300B 2.38E+21 2.7B 300B 4.77E+21 6.7B",
+    "score": 0.5691179548517554,
+    "source": "177 - Emergent Abilities of Large Language Models.pdf",
+    "page": 25
+   },
+   {
+    "text": "69B 292B 1.20E+23   137B 674B 5.54E+23   Gopher 417M 300B 7.51E+20 1.4B 300B 2.52E+21 7.1B 300B 1.28E+22 280B 325B 5.46E+23   Chinchilla 417M 314B 7.86E+20 1.4B 314B 2.63E+21 7.1B [sic] 199B 8.47E+21 70B 1.34T 5.63E+23   PaLM 8B 780B 3.74E+22 62B 780B 2.90E+23   540B 780B 2.53E+24   Anthropic LM 800M 850B 4.08E+21 3B 850B 1.53E+22 12B 850B 6.12E+22 52B 850B 2.65E+22   26Published in Transactions on Machine Learning Research (08/2022)   D Scaling with Parameter Count   Figures 11, 12, and 13 shows emergent abilities with an x-axis of number of model parameters.",
+    "score": 0.5315411783707822,
+    "source": "177 - Emergent Abilities of Large Language Models.pdf",
+    "page": 26
+   },
+   {
+    "text": "Using training FLOPs or model parameters as the x-axis produces curves with similar shapes due to the fact that most dense Transformer language model families have scaled training compute roughly proportionally with model parameters (Kaplan et al., 2020).   Training dataset size is also an important factor, but we do not plot capabilities against it because many language model families use a fixed number of training examples for all model sizes (Brown et al., 2020; Rae et al., 2021; Chowdhery et al., 2022). Although we focus on training computation and model size here, there is not a single proxy that adequately captures all aspects of scale. For example, Chinchilla (Hoffmann et al., 2022) has one-fourth as many parameters as Gopher (Rae et al., 2021) but uses similar training compute; and sparse mixture-of-expert models have more parameters per training/inference compute than dense models (Fedus et al., 2021; Du et al., 2021). Overall, it may be wise to view emergence as a function of many correlated variables. For example, later in Figure 4 we will also plot emergence as a function of WikiText103 perplexity (Merity et al., 2016), which happens to closely correlate with training computation for Gopher/ Chinchilla (though this correlation may not hold in the long-run).",
+    "score": 0.524039326963127,
+    "source": "177 - Emergent Abilities of Large Language Models.pdf",
+    "page": 2
+   },
+   {
+    "text": "vs. model size   1020 1022 1024 20 15   10 7 5   Training FLOPs   W ik iT ex t1 03   pp l   WikiText103 ppl vs. training compute   1B 10B 100B 20 15   10 7 5   Model parameters   W ik iT ex t1 03   pp l   WikiText103 ppl vs. model size   1020 1022 1024 0   20 40 60 80   100   Training FLOPs   A cc ur ac y (%   )   MMLU   1B 10B 100B 0   20 40 60 80   100   Model parameters   A cc ur ac y (%   )   MMLU   Chinchilla Gopher Random   20 15 10 7 5 0   20 40 60 80   100   WikiText103 ppl   A cc ur ac y (%   )   MMLU   Figure 4: Top row: the relationships between training FLOPs, model parameters, and perplexity (ppl) on WikiText103 (Merity et al., 2016) for Chinchilla and Gopher.",
+    "score": 0.5197277463387034,
+    "source": "177 - Emergent Abilities of Large Language Models.pdf",
+    "page": 9
+   },
+   {
+    "text": "and Math (STEM)   20 15 10 7 5 0   20 40 60 80   100   WikiText103 ppl   1020 1022 1024 0   20 40 60 80   100   Training FLOPs   A cc ur ac y (%   )   1B 10B 100B 0   20 40 60 80   100   Model parameters   MMLU: Other   20 15 10 7 5 0   20 40 60 80   100   WikiText103 ppl   1020 1022 1024 0   20 40 60 80   100   Training FLOPs   A cc ur ac y (%   )   1B 10B 100B 0   20 40 60 80   100   Model parameters   MMLU: Social Science   20 15 10 7 5 0   20 40 60 80   100   WikiText103 ppl   Figure 10: Emergence of Chinchilla and Gopher on MMLU. In the four rows, performance is stratified into four supercategories.",
+    "score": 0.4920649138388623,
+    "source": "177 - Emergent Abilities of Large Language Models.pdf",
+    "page": 25
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.482,
+   "error": null
+  }
+ ],
+ "ts": 1796158678.4183738
+}

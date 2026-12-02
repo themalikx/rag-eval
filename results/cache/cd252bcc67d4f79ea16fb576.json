@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, quick one—what score does the Claude Sonnet 4.5 model get on that SWE‑Bench‑Pro benchmark in the paper where they built an open‑source AI software engineer for industrial‑scale work (the Confucius Code Agent thing)?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.984,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-7005d946-178e-46f3-8177-813caa6631a9",
+  "object": "chat.completion",
+  "created": 1796158653,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The Resolve@1 rate for the Confucius Code Agent (CCA) with the Claude Sonnet 4.5 model on the SWE-Bench-Pro benchmark is 52.7%. This is mentioned in the context under the section discussing the performance of CCA with different backbone models."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1733,
+   "completion_tokens": 59,
+   "total_tokens": 1792
+  },
+  "contexts": [
+   {
+    "text": "We use SWE-Agent (Yang et al., 2024) as the baseline scaffold. Our CCA agent replaces the SWE-Agent stack with the Confucius Code Agent. We also report results from the Live-SWE-Agent (Xia et al., 2025) as baseline, while keeping the tool environment and repository setup identical.   Benchmark. For main results, we evaluate CCA on the SWE-Bench-Pro (Deng et al., 2025) public split consisting of 731 tasks, following the identical environment configuration and infrastructure used by the SWE-Agent baseline (Yang et al., 2024). We also report results from the SWE-Bench-Verified (Jimenez et al., 2023) consisting of 500 tasks to compare with existing open-sourced coding agents, including SWE-Agent and OpenHands (Wang et al., 2024).   Metrics. We follow the official SWE-Bench-Pro Resolve Rate metric, defined as the percentage of tasks for which the agent’s proposed patch successfully passes all repository-provided tests without human intervention.1 Each trial is repeated with different random seeds for trajectory sampling to account for randomness in tool invocation and LLM responses.",
+    "score": 0.5841144229805767,
+    "source": "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+    "page": 7
+   },
+   {
+    "text": "Under identical environment and tool conditions, CCA consistently surpasses the SWE-Agent baseline across settings with different backbone models. With Claude 4 Sonnet, CCA reaches Resolve@1 at 45.5%. With Claude 4.5 Sonnet, CCA reaches 52.7%, largely surpassing the best research-grade coding agent, Live-SWE-Agent, at 45.8%. With Claude   1https://scale.com/leaderboard/swe_bench_pro_public   7         https://scale.com/leaderboard/swe_bench_pro_publicBackboneModel ContextManagement Tool Use Resolve Rate (Pass@1)   Claude 4 Sonnet No advanced 42.0 Yes advanced 48.6   Claude 4.5 Sonnet No simple 44.0 No advanced 51.0 Yes advanced 51.6   Table 2 Ablation on context management (hierarchichal working memory & context compression) and tool-use sophistication. Results are obtained from evaluating CCA on a 100-example subset of the SWE-Bench-Pro public set.   4.5 Opus, CCA achieves 54.3%, achieving higher performance than results reported by Anthropic. And with GPT-5.2, we achieve 59.0%, surpassing the official result reported by OpenAI and setting new leading performance on SWE-Bench-Pro.",
+    "score": 0.5829145791497437,
+    "source": "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+    "page": 7
+   },
+   {
+    "text": "We also observe that SWE-Bench-Verified is sensitive to Claude’s internal thinking budget; a detailed analysis appears in Appendix D.   3As of Dec 2025, OpenHands remains the strongest open-sourced coding agent on SWE-Bench-Verified, reported from SWE-Bench’s official leaderboard.   10BackboneModel Scaffold Resolve Rate (Pass@1)   Claude 4 Sonnet SWE-Agent 66.6 OpenHands (Wang et al., 2024) 72.8 CCA 74.6   Claude 4.5 Sonnet mini-SWE-Agent 70.6   Table 5 CCA performance on SWE-Bench-Verified. CCA matches the best open-source framework (OpenHands) under the same Claude 4 Sonnet backbone, and outperforms a mini-SWE-Agent variant even when that variant uses a stronger Claude 4.5 Sonnet backbone.   4 RelatedWork on Coding Agents   A range of agent designs have been proposed to improve LLM-based software engineering. SWE-Agent (Yang et al., 2024) is first proposed as a foundational system showing that an LLM paired with a small tool set (file editing, command execution, testing, etc.) can iteratively interact with real repositories to resolve issues. Subsequent work refines this paradigm in different directions.",
+    "score": 0.554085122191915,
+    "source": "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+    "page": 10
+   },
+   {
+    "text": "The SDK supports a unified orchestrator with advanced context management for long-context reasoning, a persistent note-taking system for cross-session continual learning, and a modular extension system for reliable tool use. In addition, we introduce a meta-agent that automates the construction, evaluation, and refinement of agents through a build-test-improve cycle, enabling rapid agent development on new tasks and tool stacks. Instantiated on the Confucius SDK using the meta-agent, CCA demonstrates strong performance on real-world software engineering tasks. On SWE-Bench-Pro, CCA achieves a Resolve@1 of 59%, exceeding prior research baselines as well as commercial results, under identical repositories, model backends, and tool access.   Date: February 4, 2026 Correspondence: Zhenting Qi at zhentingqi@g.harvard.edu GitHub: https://github.com/facebookresearch/cca-swebench   30   35   40   45   50   55   60   Re so   lv e   Ra te   ( %   )   SWE-agent GPT-5   SWE-agent   Claude Haiku 4.5 Casca   de   SWE-1.5   SWE-agent   Claude Sonnet 4.5 II-A   gent GPT-5II-A   gent   Claude Sonnet 4.5   Live-SWE-agent   Claude Sonnet 4.5   SWE-agent   Claude Opus",
+    "score": 0.5495736968773695,
+    "source": "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+    "page": 1
+   },
+   {
+    "text": "(38.80%) Agentless Claude 3.5 Sonnet (20241022) 254 (50.80%)   Similar to SWE-bench Lite-? and inspired by similar concerns in Section 6.1, OpenAI has produced a newly filtered dataset of SWE-bench Verified [Chowdhury et al. 2024] validated by human developers to ensure each issue has sufficient amounts of information to be solved. Table 6 shows   Proc. ACM Softw. Eng., Vol. 2, No. FSE, Article FSE037. Publication date: July 2025.FSE037:20 Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang   the performance of Agentless comparedwith prior agent-based approaches on SWE-benchVerified. We directly select the top performing techniques on the official SWE-bench leaderboard [Jimenez et al. 2024b] as of October 2024. Similar to the results on SWE-bench Lite, Agentless maintains its strong performance and is able to solve 194 out of 500 problems (38.80%). Moreover, we note that Agentless performs the best among all techniques that use GPT-4o. Additionally, Agentless achieves more than 50% solve rate on SWE-bench Verified when using the new Claude 3.5 Sonnet model.   7 Threats to Validity   Internal.",
+    "score": 0.5482778994922849,
+    "source": "045 - Agentless.pdf",
+    "page": 19
+   }
+  ],
+  "sources": [
+   "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+   "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+   "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+   "123 - Confucius Code Agent An Open-sourced AI Software Engineer at Industrial Scale.pdf",
+   "045 - Agentless.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.984,
+   "error": null
+  }
+ ],
+ "ts": 1796158653.968537
+}

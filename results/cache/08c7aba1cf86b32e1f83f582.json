@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, can you compare how the intervention tricks (like NCB and NES) used to cut down polarization in the 'human‑like polarization' study stack up against the hurdles of getting emergent abilities in LLMs mentioned in the emergent abilities paper? Also, what do each of these papers say about whether scaling or fine‑grained tweaks are the main way to boost performance?"
+ },
+ "status": 200,
+ "latency_s": 0.486,
+ "error": null,
+ "json": {
+  "query": "Hey, can you compare how the intervention tricks (like NCB and NES) used to cut down polarization in the 'human‑like polarization' study stack up against the hurdles of getting emergent abilities in LLMs mentioned in the emergent abilities paper? Also, what do each of these papers say about whether scaling or fine‑grained tweaks are the main way to boost performance?",
+  "contexts": [
+   {
+    "text": "To examine the effectiveness of the proposed intervention strategies and networked system in the testbed, we design five intervention experiments (see the detailed design in SI Section 1.4). Here we report detailed analyses of different intervention strategies.   Figure S22 shows the trends in polarization systems under different intervention strategies and Figure S23 summarizes the average polarization levels after interventions. We observe that all intervention strategies, despite varying effectiveness, can gradually reduce the polarization levels. Among all strategies, we observe that the individual-level interventions of neutral elite signaling and no selective exposure contribute to the greatest reduction in this synthetic system. On the other hand, the network interventions are less effective. This suggests that in an already polarized synthetic system, encouraging free access and open-mindedness to diverse opinions is more effective than directly modifying their social network. This raises a further question: what opinions do these agents form after interventions?   43/72a   b   c   Figure S18. Evolution of self-organized social network developed by various LLM agents. a, Changes in the proportion of homophilic interactions over time. b, Changes in the proportion of heterogeneous interactions over time. c, Changes in the proportion of neutral interactions over time. Agents are increasingly likely to interact with those with homophilic opinions while they avoid interaction with others.   We further explore the opinion distributions of the intervened systems. As shown in Figure S24, we find that different strategies lead to varying changes in opinion distributions.",
+    "score": 0.5141994233819775,
+    "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+    "page": 43
+   },
+   {
+    "text": "This modest effect is consistent with findings from human studies, where cross-cutting interactions reduce polarization but typically result in only small shifts among actual opinions [89, 95]. Compared with network-level interventions that directly modify agents’ social networks, individual-level strategies of NCB and NES contribute to the greatest reduction in polarization by 11.8% and 8.8%, respectively. On the other hand, we observe that the NSE strategy has limited effects. This is because, in an almost stable social network, agents’ non-selective tendencies do not provide exposure to diverse opinions but instead quickly crystallize the existing network structures that foster polarization (see detailed analyses on intervention strategies in Supplementary Note 7). Despite the difficulty of recommending openness to human populations, these results suggest that in our synthetic testbed, access and open-mindedness to diverse opinions at the individual level appear more effective than altering social networks in polarized systems. Furthermore, we observe that all of the strategies, despite reducing homophilic interactions by varying rates from 2.6% to 100%, significantly promote inclusive conversations among agents with diverse opinions (lower sub-figure in Figure 4b-f). In all, these experiments compare several hypothetical strategies and illustrate the value of the proposed system for controlled exploration of intervention hypotheses within networked LLM-agent systems.   Discussion This work uncovers that LLM agents exhibit polarization patterns on political issues, at both the individual and collective levels.",
+    "score": 0.5097280328943983,
+    "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+    "page": 6
+   },
+   {
+    "text": "In (e-g), bars show average levels of polarization in the last five timesteps (n = 5, corresponding to five timestep-level polarization values computed from all agents’ opinions), and error bars show the corresponding 95% CIs. When the system consists of more agents with traits of (e) selective exposure or (f) confirmation bias, and (g) influencers adopt non-neutral opinions, the level of polarization increases.   19/72Neutral Elite SignalingNo Selective Exposure No Confirmation Bias   ** *   ** *   **   ** *   ** *   Random Interactions Moderate Opposing Interactions   ** *   *   ** *   ** *   Network Intervention   Individual Intervention   Intervention Experiment   Original System   (i) Network Intervention   (ii) Individual Intervention   a b c   d e f   *   Figure 4. Synthetic testbed for exploring hypothetical intervention strategies. a, Intervention experiments, where two types of strategies are applied to the original polarized system: (i) network interventions, which directly modify LLM agents’ social network, and (ii) individual interventions, which adjust agents’ traits and behaviours.",
+    "score": 0.5006684645179034,
+    "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+    "page": 19
+   },
+   {
+    "text": "This is conceptually analogous to an individual holding a self-consistent ‘line’ in conversation with others [114]. Similarly, in the stages of communication and opinion update, we instructed LLM agents to ensure that their generated communication messages align with their current opinions and that their updated opinions are plausible given their received messages. Detailed prompts for the self-regulation strategy are provided in Supplementary Methods.   8/72M4 Evaluation of hypothetical interventions in the synthetic LLM-agent system To explore the question of which intervention strategies are more effective in reducing polarization in the synthetic system, we design an intervention experiment based on the proposed networked system of LLM agents. Considering commonly studied polarization scenarios, we focus on interventions in an already polarized system. We use the system discussing partisan alignment at t = 35, which has converged to a polarized state, as an example. As described in the Main Text, we propose five intervention strategies. At the network level, we directly modify the social network of LLM agents, while at the individual level, we adjust their traits and behaviours through prompts. We supplement the detailed prompts in Supplementary Methods. Using these strategies, we intervene in the polarized system at t = 35. The intervention, i.e., the modification of social networks or the adjustment of agents, continues from t = 35 to t = 40. We take the original system as the control group and the intervened systems as the treatment group.",
+    "score": 0.5003605997569359,
+    "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+    "page": 8
+   },
+   {
+    "text": "GPT-3.5, t=0~20 DeepSeek-V3, t=21~40   Figure S21. Evolution of LLM agents’ collective opinions and network structures, where agents are initially driven by GPT-3.5 but defect to DeepSeek-V3 amid conversations about the political issue of abortion bans.   45/720 5 10 15 20 25 30 35 40 Time   0.8   0.9   1.0   1.1   1.2   1.3   1.4   P ol   ar iz   at io   n Le   ve l   Original Random Interactions Moderate Opposing Interactions Neutral Elite Signaling No Selective Exposure No Confirmation Bias   Figure S22. Trends in polarization levels of networked systems under different intervention strategies.   0.8 0.9 1.0 1.1 1.2 1.3 1.4 Average Polarization Level After Intervetions   Original   Random Interactions   Moderate Opposing Interactions   Neutral Elite Signaling   No Selective Exposure   No Confirmation Bias   Figure S23. Effectiveness of different intervention strategies in reducing polarization. Bars show the average values after intervention, and error bars show the corresponding 95% CIs.",
+    "score": 0.4922106041635018,
+    "source": "176 - Emergence of human-like polarization among large language model agents.pdf",
+    "page": 45
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.486,
+   "error": null
+  }
+ ],
+ "ts": 1796158693.209033
+}

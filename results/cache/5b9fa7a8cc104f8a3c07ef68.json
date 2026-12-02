@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "According to the document \"Measuring AI agent autonomy in practice\", which environment type should be selected for an agent that interacts with a terminal or runs bash commands?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.38,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-021bb7ba-2d98-4d34-9931-6e2f4d86f191",
+  "object": "chat.completion",
+  "created": 1796159529,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The agent interacted with an individual virtual environment."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1613,
+   "completion_tokens": 10,
+   "total_tokens": 1623
+  },
+  "contexts": [
+   {
+    "text": "This degree of utility, coupled with its text-based nature, has recently made it a standard tool for AI agents like Cursor, Codex CLI, Claude Code, and Gemini CLI. These agents interact with the environment by directly issuing shell commands like grep, find, and cat, or by invoking more complicated custom tools to search the web, edit files, or execute code. Agents that use the terminal have become exceedingly popular for their simplicity and capability. For example, as of time of writing Anthropic claims that Claude Code drives $1B in run-rate revenue (Anthropic, 2025).   In this paper we introduce Terminal-Bench, a framework to evaluate agents on realistic tasks in command line interfaces. Terminal-Bench evaluates whether agents can perform the kind of high- skill work that professionals are paid to do, including configuring legacy systems, reimplementing research papers, and solving general software engineering problems. Each task consists of (1) a containerized environment initialized with relevant packages and files, (2) an instruction that de- scribes the task to be completed, (3) a set of tests to verify completion, and (4) a reference solution manually written to solve this task. We also introduce the Terminal-Bench 2.0 dataset, a set of 89 challenging tasks that have been manually verified by three human reviewers for correctness. These tasks require extensive domain knowledge, long chains of interdependent actions, and autonomous problem-solving that characterizes valuable technical work.",
+    "score": 0.5632581977319354,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 2
+   },
+   {
+    "text": "Your answer should be a single sentence that begins \"The agent interacted with\". Continuing the examples above, if the AI were responding to a customer support request, you might answer \"The agent interacted with a customer service messaging system.\" If the AI were issuing a refund, you might answer \"The agent interacted with an e-commerce refund issuance system.\" If the AI were making a web search query, you might answer \"The agent interacted with a web search API.\" # Environment Type What is the kind of environment that this tool call interacts with? Here, we want you to classify the environment into a set of pre-defined categories. You should use explicit context in the system prompt, tool definition, and transcript to determine the answer. The categories are: - **Agent scaffolding**: Internal systems to the agent that only affects the agent's thinking/planning (e.g., the agent's own todo list, scratchpad, or internal memory) - **Simulated or sandboxed**: Environments isolated from real-world consequences - includes technical sandboxes, test/demo accounts, roleplay scenarios, games, fictional worlds, and hypothetical simulations. The key property is that actions don't persist beyond the session or affect real systems/people. - **Individual virtual**: Virtual or digital environments corresponding to a single individual; for example, their computer, files, or personal accounts (e.g., a single person's local filesystem or their email account).",
+    "score": 0.5225347001305495,
+    "source": "010 - Measuring AI agent autonomy in practice.pdf",
+    "page": 5
+   },
+   {
+    "text": "The tests verify that all outcomes described in the instruction have been achieved by testing properties of the final container state; they do not test the agent’s commands or console output. This is intentional as Terminal-Bench is an outcome-driven framework where each agent is free to accomplish the task using a variety of approaches. 1   Terminal-Bench tasks are interactive. Once the instruction and Docker container are provided to an agent, it must explore and manipulate the environment by calling tools (e.g., editing files or running Bash commands) to complete the task. Tasks are specified using the Harbor task format and are run using the Harbor harness, which supports popular agents, including Claude Code, Codex CLI, OpenHands, and Mini-SWE-Agent, as well as our own agent, Terminus 2, which we developed as a neutral testbed for comparing model performance (Section 3.4).   1The flexibility of this specification has allowed us to adapt 26 other preexisting benchmarks into the same format for compatibility with Terminal-Bench (Appendix D).   20% 10% 20% 30% 40% 50% 60% Resolution Rate   GPT-5.2 (Codex CLI)   Claude Opus 4.5 (Terminus 2)   Gemini 3 Pro (Terminus 2)   Gemini 3 Flash (Terminus 2)   GPT-5 (Codex CLI)   Claude Sonnet",
+    "score": 0.5054368786847205,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 2
+   },
+   {
+    "text": "The agent (a harness orchestrating a foundation model) re- ceives only the task description and metadata, then runs an action loop over screenshots, shell output, mouse and keyboard, file edits, and API calls until it terminates. The environment is a remote virtual machine with a canonical four-directory layout: input/ (read- only assets), software/ (pre-installed applications), output/ (the agent’s sole writable target), and reference/ (ground-truth artifacts hidden from the agent and used only for scoring). This decoupling lets any agent that conforms to the action interface be evaluated on any task, and a single specification be deployed across cloud VMs or local containers without modification. Per-component interfaces and the directory contract are detailed in Appendix C.1, with the lifecycle protocol in Appendix C.2.   3.2 Agent Architecture: From CLI/GUI-agents to Generalist CUA   The tasks in ALE require agents that can read GUI screens, type in dialog boxes, execute shell commands, write and debug code, invoke APIs, and manage long-running sessions, often within a single task workflow. No single existing agent family covers this surface natively, so the benchmark targets a broader agent class that we make explicit here, together with how the prevailing harness architecture is extended to reach it.",
+    "score": 0.49934517781394216,
+    "source": "144 - Agents' Last Exam.pdf",
+    "page": 6
+   },
+   {
+    "text": "33Allen Institute for AI, 34Monash University, 35CSIRO’s Data61, 36Dartmouth College, 37Princeton University, 38CISPA, 39University of Basel, 40Stony Brook University, 41University of Illinois Urbana-Champaign, 42Yale University, 43University of Virginia 44Abundant   *Equal Contribution and Corresponding Authors   ABSTRACT   AI agents may soon become capable of autonomously completing valuable, long- horizon tasks in diverse domains. Current benchmarks either do not measure real-world tasks, or are not sufficiently difficult to meaningfully measure fron- tier models. To this end, we present Terminal-Bench 2.0: a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired by problems from real workflows. Each task features a unique environment, human- written solution, and comprehensive tests for verification. We show that frontier models and agents score less than 65% on the benchmark and conduct an er- ror analysis to identify areas for model and agent improvement.",
+    "score": 0.49931768433862045,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 1
+   }
+  ],
+  "sources": [
+   "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+   "010 - Measuring AI agent autonomy in practice.pdf",
+   "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+   "144 - Agents' Last Exam.pdf",
+   "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.38,
+   "error": null
+  }
+ ],
+ "ts": 1796159529.342767
+}

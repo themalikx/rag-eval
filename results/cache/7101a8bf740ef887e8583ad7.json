@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm studying the survey 'Landscape of Emerging AI Agent Architectures' for my AI engineering project—how does giving a team a designated leader affect agents' communication patterns and task completion speed?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.982,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-9d030895-a957-40e0-8239-2847b27422a6",
+  "object": "chat.completion",
+  "created": 1796158678,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "According to the survey, agent teams with a designated leader complete their tasks nearly 10% faster than teams without a leader. In teams without a designated leader, agents spend most of their time giving orders to one another (~50% of communication), splitting their remaining time between sharing information or requesting guidance. Conversely, in teams with a designated leader, 60% of the leader’s communication involves giving directions, prompting other members to focus more on exchanging and requesting information. This indicates that leadership and dynamic team structures improve the overall team’s ability to reason, plan, and perform tasks effectively."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1710,
+   "completion_tokens": 123,
+   "total_tokens": 1833
+  },
+  "contexts": [
+   {
+    "text": "This architecture contains a vertical component through the leader agent, as well as a horizontal component from the ability for agents to converse with other agents besides the leader. The results of their study demonstrate that agent teams with an organized leader complete their tasks nearly 10% faster than teams without a leader.   Furthermore, they discovered that in teams without a designated leader, agents spent most of their time giving orders to one another (~50% of communication), splitting their remaining time between sharing information, or requesting guidance. Conversely, in teams with a designated leader, 60% of the leader’s communication involved giving directions, prompting other members to focus more on exchanging and requesting information. Their results demonstrate that agent teams are most effective when the leader is a human.   Figure 5: Agent teams with a designated leader achieve superior performance [9] .   Beyond team structure, the paper emphasizes the importance of employing a “criticize-reflect” step for generating plans, evaluating performance, providing feedback, and re-organizing the team [9]. Their results indicate that agents with a dynamic team structure with rotating leadership provide the best results, with both the lowest time to task completion and the lowest communication cost on average. Ultimately, leadership and dynamic team structures improve the overall team’s ability to reason, plan, and perform tasks effectively.   DyLAN.",
+    "score": 0.6277983525828367,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 7
+   },
+   {
+    "text": "Single agent patterns perform well when given a defined persona and set of tools, opportunities for human feedback, and the ability to work iteratively towards their goal. When constructing an agent team that needs to collaborate on complex goals, it is beneficial to deploy agents with at least one of these key elements: clear leader(s), a defined planning phase and opportunities to refine the plan as new information is learned, intelligent message filtering, and dynamic teams whose agents possess specific skills relevant to the current sub-task. If an agent architecture employs at least one of these approaches it is likely to result in increased performance compared to a single agent architecture or a multi-agent architecture without these tactics.   6 Limitations of Current Research and Considerations for Future Research   6.1 Overview   In this section we examine some of the limitations of agent research today and identify potential areas for improving AI agent systems. While agent architectures have significantly enhanced the capability of language models in many ways, there are some major challenges around evaluations, overall reliability, and issues inherited from the language models powering each agent.   6.2 Challenges with Agent Evaluation   While LLMs are evaluated on a standard set of benchmarks designed to gauge their general understanding and reasoning capabilities, the benchmarks for agent evaluation vary greatly.   Many research teams introduce their own unique agent benchmarks alongside their agent implementation which makes comparing multiple agent implementations on the same benchmark challenging.",
+    "score": 0.5118210625582071,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 10
+   },
+   {
+    "text": "Ultimately, leadership and dynamic team structures improve the overall team’s ability to reason, plan, and perform tasks effectively.   DyLAN. The Dynamic LLM-Agent Network (DyLAN) framework creates a dynamic agent structure that focuses on complex tasks like reasoning and code generation [18]. DyLAN has a specific step for determining how much each agent has contributed in the last round of work and only moves top contributors the next round of execution. This method is horizontal in nature since agents can share information with each other and there is no defined leader. DyLAN shows improved performance on a variety of benchmarks which measure arithmetic and general reasoning capabilities. This highlights the impact of dynamic teams and demonstrates that by consistently re-evaluating and ranking agent contributions, we can create agent teams that are better suited to complete a given task.   AgentVerse. Multi-agent architectures like AgentVerse demonstrate how distinct phases for group planning can improve an AI agent’s reasoning and problem-solving capabilities [2]. AgentVerse contains four primary stages for task execution: recruitment, collaborative decision making, independent action execution, and evaluation. This can be repeated until the overall goal is achieved. By strictly defining each phase, AgentVerse helps guide the set of agents to reason, discuss, and execute more effectively.   As an example, the recruitment step allows agents to be removed or added based on the progress towards the goal. This helps ensure that the right agents are participating at any given stage of problem solving.",
+    "score": 0.5090780986510074,
+    "source": "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+    "page": 7
+   },
+   {
+    "text": "Communication serves as cornerstone of coordination, representing medium through which collective reasoning emerges [125], with LLMs enhancing communication, coordination, and decision-making enabling agents to interpret complex instructions [434, 435, 433, 10]. In software engineering contexts, LLM Multi-Agent Systems represent emerging approach where multiple agents are assigned specific roles to collaboratively execute complex development tasks, dividing responsibilities among specialized agents emulating real-world roles [436]. The field has developed several distinct communication architectures including four primary patterns: layered, decentralized, centralized, and shared message pools [119, 436]. Complementing these communication structures, role-based collaboration   21A Survey of Vibe Coding with Large Language Models   Isolated Environment Interactive Environment Distributed Platform   Applications   Docker   Github   Development Environment of Coding Agent   GitOps   Figure 6 Development Environment Architecture for Coding Agents: Isolated Environment, Interactive Environment, and Distributed Platform.   represents prominent strategy with LLM-based agents assuming specialized roles assigned sub-tasks to solve objectives [126, 252, 437], demonstrating considerable success with agents typically assigned roles based on expert knowledge implemented in frameworks like AutoGen and CrewAI using teams with different roles through task decomposition and specialization [120]. This approach categorizes into pipeline approaches where agents sequentially complete task parts, group discussion frameworks where agents communicate to reach agreements, or hybrid combinations [435, 438, 121, 437].",
+    "score": 0.5020266029679303,
+    "source": "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+    "page": 21
+   },
+   {
+    "text": "Second, evaluations focus exclusively on final accuracy metrics without examining process dynamics such as coordination overhead, error propagation, and information flow that determine whether collaboration succeeds or fails. We know from human team performance [30, 31] that team effectiveness depends on composition, coordination mechanisms, and member differentiation. Yet we lack comparable empirical understanding of how these principles translate to artificial agents, leaving practitioners without quantitative guidance for architecture selection. To address these challenges, we present a controlled evaluation establishing the principles for agent   coordination. Our experimental design isolates architectural effects by controlling for implementation confounds which maintains identical task prompts, tools, and computational budgets across all configurations, while systematically varying only coordination structure and model capability. We evaluate five canonical architectures: Single Agent System (SAS) and four Multi-Agent variants (Independent, Centralized, Decentralized, Hybrid) instantiated across three major LLM families (OpenAI, Google, Anthropic) sampling models at varying capability tiers as quantified by an aggregate Intelligence Index (see Appendix A), on six agentic benchmarks: (1) web browsing (BrowseComp- Plus [32]), (2) financial analysis (Finance-Agent [33]), (3) game planning (PlanCraft [21]), (4) realistic workplace tasks (Workbench [34]), (5) software engineering (SWE-bench Verified [20]), and (6) terminal tasks (Terminal-Bench [25]). Across ?",
+    "score": 0.4998939858197244,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 3
+   }
+  ],
+  "sources": [
+   "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+   "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+   "032 - The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling A Survey.pdf",
+   "102 - A Survey of Vibe Coding with Large Language Models.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.982,
+   "error": null
+  }
+ ],
+ "ts": 1796158678.1048331
+}

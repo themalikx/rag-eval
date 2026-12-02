@@ -1,0 +1,38 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:malformed_json",
+ "request": "{\"messages\": [ {\"role\": \"user\", \"content\": ",
+ "status": 502,
+ "latency_s": 0.268,
+ "error": null,
+ "json": null,
+ "text": "Internal Server Error",
+ "attempts": [
+  {
+   "status": 502,
+   "latency_s": 0.384,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.236,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.219,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.189,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.268,
+   "error": null
+  }
+ ],
+ "ts": 1796158800.957771
+}

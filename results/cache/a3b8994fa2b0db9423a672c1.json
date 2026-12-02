@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you remind me how that music AI paper—where the agents generate tracks and then tie each piece back to the creator for royalty payouts—actually does the linking? I think they mentioned something about tracking usage at the level of musical components and using provenance info, but I need the exact description."
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.259,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-b8139339-89ac-4ca4-a8ef-32a3bf65ccd4",
+  "object": "chat.completion",
+  "created": 1796158651,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper describes the process of linking musical components back to their creators for royalty payouts through a system that records block-level usage events. These blocks represent granular musical components such as stems or structural segments. Each time a block is used to generate a new musical layer, it triggers a real-time attribution event, linking the new output to its original creators. The Attribution Layer aggregates these events throughout the session and allocates royalties to the original artists under transparent rules, ensuring that compensation reflects the actual granular use of the work rather than approximations based on market share. This design provides the foundation for a more equitable AI-driven music economy."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1623,
+   "completion_tokens": 127,
+   "total_tokens": 1750
+  },
+  "contexts": [
+   {
+    "text": "This gap collides with the structural limitations of today’s streaming economy. Subscription-based royalty models remain opaque and concentrated among a few artists, while metadata fragmentation and fraudulent practices exacerbate the “black box” of unmatched royalties [5, 7, 8]. As AI dra- matically scales both the volume and diversity of music, these inefficiencies risk being magnified: absent attribution-aware infrastructure, independent artists and cultural communities risk seeing their contributions absorbed into opaque accounting with limited recognition or compensation. In other words, AI could enlarge the very inequities it is often expected to solve.   To overcome these limitations, we argue that AI systems must extend beyond generation to encompass attribution, participation, and monetization. Embedding rights tracking not only into the creative process but also into modes of consumption is essential for building sustainable platforms. This trajectory points toward a post-streaming paradigm: an adaptive, participatory, and collaborative ecosystem where music is no longer a static catalog but a living process of creation and engagement.   In this paper, we propose a Music AI Agent architecture that operationalizes this vision. Built on content-based Retrieval-Augmented Generation (RAG), generative models, and agent-based orchestration, the system embeds attribution directly into the creative workflow. By recording Block- level usage events—where Blocks denote granular musical components such as stems or structural segments—the system directly links creation with transparent provenance.",
+    "score": 0.5628782654621444,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 2
+   },
+   {
+    "text": "These Blocks then serve as context or creative conditions for the diverse generative tools in the agent’s toolset. Crucially, each time a Block is used to generate a new musical layer, it triggers a real-time attribution event, linking the new output to its original creators. The Attribution Layer aggregates these events throughout the session and   3Figure 3: The user interface for a Music AI Agent, showing how a song is built through session-based, interactive layering of musical stems (left), and how a user can then select a specific track to request further modifications (right).   allocates royalties to the original artists under transparent rules, completing the cycle from creation to compensation. By embedding attribution within this iterative RAG pipeline, the architecture ensures that compensation reflects a work’s actual granular use, rather than approximations based on market share. This design provides the foundation for a more equitable AI-driven music economy, which is explored further in the following section.   4 Discussion and Conclusion The introduction of attribution-centered Music AI Agents represents more than a technical innovation. It provides a structural alternative to the existing streaming paradigm and signals the emergence of next-generation AI-driven media platforms.   Transformation of Creative Practice If such an agentic workflow is structured as iterative, session- based stem generation as illustrated in Figure 3, music creation is reframed as a participatory process that lowers barriers to entry and diversifies engagement.",
+    "score": 0.5627535410719262,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 3
+   },
+   {
+    "text": "Our system orchestrates a suite of generative tools grounded in a database of musical components, thereby making attribution an intrinsic part of the creative act rather than a post-hoc process. As detailed in Figure 2, this architecture is composed of three pillars: a BlockDB of artist-contributed media, an interactive Music AI Agent with a versatile toolset, and a real-time Attribution Layer.   Creator Contribution Workflow The process begins with artists submitting original music to the platform, where it is analyzed, separated into Blocks, and indexed in BlockDB with metadata including its musical properties, descriptive embeddings, and a record of its original creator. Blocks are created either by decomposing artist tracks—supporting attribution and distribution—or by incorporating stems and samples from producers, which complement the database to address the existing copyright frameworks not covered by decomposition process alone. This process builds the library of attributable musical assets that powers the ecosystem.   Interactive Generation and Real-time Attribution The creation process unfolds as a session- based, interactive loop, where users collaborate with the Music AI Agent to build a track layer by layer. In each turn of this creative dialogue, the agent executes a RAG workflow by retrieving relevant Blocks from BlockDB in response to user prompts. These Blocks then serve as context or creative conditions for the diverse generative tools in the agent’s toolset.",
+    "score": 0.5442679753238948,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 3
+   },
+   {
+    "text": "From Generation to Attribution: Music AI Agent Architectures for the Post-Streaming Era   Wonil Kim1∗, Hyeongseok Wi1∗, Seungsoon Park1∗, Taejun Kim1∗, Sangeun Keum1∗, Keunhyoung Kim1∗, Taewan Kim1∗, Jongmin Jung1, Taehyoung Kim1, Gaetan Guerrero1,   Mael Le Goff1, Julie Po1, Dongjoo Moon1, Juhan Nam1,2, Jongpil Lee1∗   1MixAudio by Neutune, 2KAIST   Abstract   Generative AI is reshaping music creation, but its rapid growth exposes structural gaps in attribution, rights management, and economic models. Unlike past me- dia shifts—from live performance to recordings, downloads, and streaming—AI transforms the entire lifecycle of music, collapsing boundaries between creation, distribution, and monetization. However, existing streaming systems, with opaque and concentrated royalty flows, are ill-equipped to handle the scale and complexity of AI-driven production. We propose a content-based Music AI Agent architecture that embeds attribution directly into the creative workflow through block-level retrieval and agentic or- chestration.",
+    "score": 0.540827449864906,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 1
+   },
+   {
+    "text": "Such an approach enables explicit reference tracking of samples, facilitating attribution and revenue sharing. Structurally, the mapping aligns with RAG: indexing and parsing correspond to Music Information Retrieval (MIR) [42], while retrieval, language–audio models [43–46], and generative models form the pipeline [19, 47–50].   2.3 AI Agent Architecture containing Media Content Extending content-based RAG with an agent-based orchestration layer and toolsets yields a highly organic user experience in music creation and transformation. Early explorations such as Music AI Agents [51] integrated diverse MIR techniques into toolsets, enabling users not only to generate music but also to isolate and manipulate its components. However, these systems remain algorith- mically toolset-driven [52]. If evolved into agent architectures backed by media-content memory databases—where samples or artist tracks are decomposed into granular musical elements—such systems could further support attribution and enable revenue-sharing mechanisms proportional to original source contributions.   3 Content-based Music AI Agent for Integrated Attribution To address the core challenge of attribution, we introduce an architecture that operationalizes the paradigms of content-based RAG and AI agents. Our system orchestrates a suite of generative tools grounded in a database of musical components, thereby making attribution an intrinsic part of the creative act rather than a post-hoc process.",
+    "score": 0.5371376244646021,
+    "source": "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+    "page": 3
+   }
+  ],
+  "sources": [
+   "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+   "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+   "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+   "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf",
+   "131 - From Generation to Attribution Music AI Agent Architectures for the Post-Streaming Era.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.259,
+   "error": null
+  }
+ ],
+ "ts": 1796158651.6520698
+}

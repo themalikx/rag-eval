@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the DSPy paper, what's the name of the optimizer's first phase (the teleprompter) and what does it actually do?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.924,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-242846df-d3c1-4ddf-8091-f7e00d5bae1d",
+  "object": "chat.completion",
+  "created": 1796158664,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The first phase of the teleprompter in the DSPy paper is called \"Candidate Generation.\" In this phase, the compiler recursively identifies all unique Predict modules (predictors) in the program, including those nested within other modules. This phase is crucial for setting up the optimization process by determining the components that need to be optimized."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1589,
+   "completion_tokens": 67,
+   "total_tokens": 1656
+  },
+  "contexts": [
+   {
+    "text": "to use it. Notice that, if we use a signature \"context, question -> search query\", we get a system that generates search queries rather than answers.   3.3 TELEPROMPTERS CAN AUTOMATE PROMPTING FOR ARBITRARY PIPELINES   When compiling a DSPy program, we generally invoke a teleprompter, which is an optimizer that takes the program, a training set, and a metric—and returns a new optimized program. Different teleprompters (Sec 4) apply different strategies for optimization.   5Preprint   In DSPy, training sets may be small, potentially a handful of examples, though larger data enables more powerful optimization. Training examples may be incomplete, i.e., only input values are nec- essary. Labels for the pipeline steps are not required, unless they need to be used in the metric. In practice, we typically assume labels only for (at most) the program’s final output, not the intermedi- ate steps. This label-efficiency is critical for modularity: building a new pipeline in DSPy requires simply recompiling the new pipeline’s code, not annotating data specific to the new pipeline.   Metrics can be simple notions like exact match (EM) or F1, but they can be entire DSPy programs that balance multiple concerns. For example, we may compile the RAG module above against a dataset of question–answer pairs qa trainset and the metric EM.",
+    "score": 0.5975974022782141,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 5
+   },
+   {
+    "text": "DSPy seeks to generalize this space: it offers a rich framework for optimizing arbitrary pipelines from high-level declarative signatures, by bootstrapping high-quality multi-stage demon- strations with constraints. In this framework, DSPy teleprompters may apply optimization using model selection techniques like cross-validation or, in principle, with sophisticated techniques in- volving RL and LM feedback (Hu et al., 2023; Zhao et al., 2023a; Shinn et al., 2023) or learned or Bayesian hyperparameter optimization methods (Bergstra et al., 2013; Akiba et al., 2019).   The present paper seeks to motivate DSPy as a programming model and to report new empirical findings from applying the DSPy compiler. This is inspired by formative work by Bergstra et al. (2010; 2013), Paszke et al. (2019), and Wolf et al. (2020), who support their respective programming models with a mix of benchmark numbers and some qualitative measures.",
+    "score": 0.5598947703725136,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 3
+   },
+   {
+    "text": "Labels for all steps will be bootstrapped. 2 unlabeled_questions = [dspy.Example(question=\"What is the capital of Germany?\"), ...] 3 4 # As we assumes no answer , we use ‘answer_passage_match ‘ to filter ungrounded answers. 5 finetuning_teleprompter = BootstrapFinetune(metric=dspy.evaluate.answer_passage_match) 6 7 # We set ‘teacher=compiled_rag ‘ to compose. Bootstrapping will now use ‘compiled_rag ‘. 8 compiled_rag_via_finetune = finetuning_teleprompter.compile(RAG(), teacher=compiled_rag ,   trainset=unlabeled_questions , target=’google/flan -t5-large’)   4 THE DSPY COMPILER   A key source of DSPy’s expressive power is its ability to compile—or automatically optimize—any program in this programming model. Compiling relies on a teleprompter, which is an optimizer for DSPy programs that improves the quality (or cost) of modules via prompting or finetuning, which are unified in DSPy. While DSPy does not enforce this when creating new teleprompters, typical teleprompters go through three stages.   Stage 1: Candidate Generation The compiler first (recursively) finds all unique Predict modules (predictors) in a program, including those nested under other modules.",
+    "score": 0.5498976260277548,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 6
+   },
+   {
+    "text": "Overall, this work proposes the first programming model that translates prompting techniques into parameterized declarative modules and introduces an effective compiler with general optimiza- tion strategies (teleprompters) to optimize arbitrary pipelines of these modules. Our main contri- butions are empirical and algorithmic: with DSPy, we have found that we can implement very short programs that can bootstrap self-improving multi-stage NLP systems using LMs as small as llama2-13b-chat and T5-Large (770M parameters). Without hand-crafted prompts and within minutes to tens of minutes of compiling, compositions of DSPy modules can raise the quality of simple programs from 33% to 82% (Sec 6) and from 32% to 46% (Sec 7) for GPT-3.5 and, simi- larly, from 9% to 47% (Sec 6) and from 22% to 41% (Sec 7) for llama2-13b-chat.   1DSPy is pronounced dee-ess-pie. It’s the second iteration of our earlier Demonstrate–Search–Predict framework (DSP; Khattab et al. 2022). This paper introduces the key concepts in DSPy.",
+    "score": 0.5435910718462492,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 2
+   },
+   {
+    "text": "In this way, the compiler automatically maps the declarative modules to high-quality compositions of prompting, finetuning, reasoning, and augmentation.   Programming models like DSPy could be assessed along many dimensions, but we focus on the role of expert-crafted prompts in shaping system performance. We are seeking to reduce or even remove their role through DSPy modules (e.g., versions of popular techniques like Chain of Thought) and teleprompters. We report on two expansive case studies: math word problems (GMS8K; Cobbe et al. 2021) and multi-hop question answering (HotPotQA; Yang et al. 2018) with explorations of chain of thought, multi-chain reflection, multi-hop retrieval, retrieval-augmented question answering, and agent loops. Our evaluations use a number of different compiling strategies effectively and show that straightforward DSPy programs outperform systems using hand-crafted prompts, while also allowing our programs to use much smaller and hence more efficient LMs effectively.   Overall, this work proposes the first programming model that translates prompting techniques into parameterized declarative modules and introduces an effective compiler with general optimiza- tion strategies (teleprompters) to optimize arbitrary pipelines of these modules.",
+    "score": 0.5286945867722173,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+   "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+   "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+   "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+   "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.924,
+   "error": null
+  }
+ ],
+ "ts": 1796158664.881323
+}

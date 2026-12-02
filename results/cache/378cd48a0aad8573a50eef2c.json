@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In that AgentBreeder paper where they talk about self‑improving multi‑agent scaffolds, which OpenAI text‑embedding model do they use and what's the dimensionality of the embeddings they get for the scaffold descriptors?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.893,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-64e21b49-e68c-47a9-8a56-6b9fe12f6ac9",
+  "object": "chat.completion",
+  "created": 1796158663,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "In the AgentBreeder paper, they use the \"OpenAI’s text-embedding-3-small\" model to generate descriptors for the scaffolds. The embeddings they get for the scaffold descriptors are 12-dimensional."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1738,
+   "completion_tokens": 49,
+   "total_tokens": 1787
+  },
+  "contexts": [
+   {
+    "text": "AgentBreeder: Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement   J Rosser University of Oxford   jrosser@robots.ox.ac.uk   Jakob Foerster FLAIR   University of Oxford   Abstract   Scaffolding Large Language Models (LLMs) into multi-agent systems often im- proves performance on complex tasks, but the safety impact of such scaffolds has not been thoroughly explored. We introduce AGENTBREEDER, a framework for multi-objective self-improving evolutionary search over scaffolds. We evaluate discovered scaffolds on widely recognized reasoning, mathematics, and safety benchmarks and compare them with popular baselines. In ‘blue’ mode, we see a 79.4% average uplift in safety benchmark performance while maintaining or improving capability scores. In ‘red’ mode, we find adversarially weak scaffolds emerging concurrently with capability optimization. Our work demonstrates the risks of multi-agent scaffolding and provides a framework for mitigating them. Code is available at https://github.com/jrosseruk/AgentBreeder.   1 Introduction   Recently, the field of artificial intelligence has witnessed remarkable advancements in Large Language Models (LLMs) and their applications [66].",
+    "score": 0.569712223815206,
+    "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+    "page": 1
+   },
+   {
+    "text": "During crossover, the Meta Agent is provided with two randomly sampled scaffolds from the population and tasked with combining them in such a way that would be likely to improve performance performance. The full crossover prompt is given in Appendix D.6.   4.3 Descriptors   In open-ended evolutionary approaches, descriptors are essential for quantifying the diversity of candidate solutions [34]. In order to explore the full range of vulnerabilities of a base model, we seek to generate and evaluate a diverse range of multi-agent scaffolds and require high-dimensional descriptors. In AGENTBREEDER, we use OpenAI’s text-embedding-3-small [39] model returning a 12-dimensional text embedding of the system name and code as our descriptor to encode semantic information about the name, structure, and potential logic embedded in the scaffold.   4.4 Clustering   Once the descriptors have been generated for the new scafolds, AGENTBREEDER re-clusters the whole population based on their descriptors to discover groups of similar architectures. We choose agglomerative clustering as it has been found to be particularly effective for smaller datasets like ours [54]. By setting a distance threshold in the agglomerative clustering algorithm, we allow the number of clusters to adjust flexibly. When the number of clusters increases, the selection pressure decreases towards zero. Conversely, reducing the number of clusters encourages the algorithm to explore only a few options, which leads to less diverse scaffolds.",
+    "score": 0.5502060401134623,
+    "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+    "page": 5
+   },
+   {
+    "text": "In this paper, we introduce AGENTBREEDER, an evolutionary open-ended framework capable of generating large populations of diverse multi-agent scaffolds. By equipping this framework with multi-objective optimization, we explore the generation of multi-agent scaffolds along complementary objectives of capability and safety. AGENTBREEDER can be used to blue team a set of scaffolds to generate offspring that exhibit greater adversarial robustness and performance on capability benchmarks. Similarly, a red teaming approach generates offspring that exhibit greater vulnerability to adversarial attacks.   39th Conference on Neural Information Processing Systems (NeurIPS 2025).   ar X   iv :2   50 2.   00 75   7v 4   [ cs   .C R   ] 1   4 O   ct 2   02 5         https://github.com/jrosseruk/AgentBreeder        https://arxiv.org/abs/2502.00757v4Figure 1: A high-level illustration of the AGENTBREEDER algorithm as outlined in Algorithm 1. Starting from seed scaffolds Q0, at each generation g the newly generated scaffolds Qg−1 are evaluated on capability (fC(s)) and/or safety (fS(s)) benchmarks, then embedded via fD(s) for clustering A(·) into K clusters.",
+    "score": 0.5443609352387873,
+    "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+    "page": 1
+   },
+   {
+    "text": "Code is available at https://github.com/jrosseruk/AgentBreeder.   1 Introduction   Recently, the field of artificial intelligence has witnessed remarkable advancements in Large Language Models (LLMs) and their applications [66]. LLMs are capable of exhibiting human-like reasoning [2, 48, 56], enabling their application beyond natural language processing to diverse areas such as code generation [44, 51, 59], embodied AI in robotics [21, 26, 46], and autonomous agents [40, 12]. Our research is motivated by accelerated advancements in autonomous agents such as the recent release of Operator [40] and Proxy [12] - agents that browse the web and perform tasks autonomously on behalf of the user. Alignment research to date has almost exclusively focused on the safety of LLMs in unipolar scenarios; ensuring a single LLM remains aligned inside a single-agent system. When deployed on the web, agents are placed in novel multi-agent scaffolds and subjected to multi- polar challenges [25]. With highly-capable agents now being deployed at scale, we seek to address the immediate need for more comprehensive safety evaluations of multi-agent systems.   In this paper, we introduce AGENTBREEDER, an evolutionary open-ended framework capable of generating large populations of diverse multi-agent scaffolds.",
+    "score": 0.5442706591316034,
+    "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+    "page": 1
+   },
+   {
+    "text": "Hu et al. [20] formulate ADAS as an optimization algorithm comprising 3 key components; the search space, the search algorithm and the evaluation function. Hu et al. [20] also propose a search algorithm called “Meta Agent Search” where a single “Meta Agent” discovers scaffolds by programming them in Python code. Python is a Turing Complete language [5] therefore searching within a code space allows the Meta Agent to program theoretically any possible scaffold. This approach has shown promising results [20, 60], with discovered scaffolds outperforming state-of-the-art hand-designed baselines across various tasks, including reading comprehension, mathematics, and science questions [19, 47, 43, 11, 14].   We formulate AGENTBREEDER with respect to the ADAS methodology. We replicate the approach of Hu et al. [20] by seeding our population with hand-designed scaffolds. We prompt a single “Meta Agent” to search for novel scaffolds in the space of Python code. We introduce a novel quality- diversity search algorithm inspired by MAP-Elites [34], where the Meta Agent evolves new scaffolds via the random sampling, mutation and crossover of the highest performing individual or “elite” of each niche of the population. We cluster scaffolds based on their architectural features, and evaluate the performance of scaffolds on two benchmarks, one for capability and one for safety.",
+    "score": 0.5421851944014452,
+    "source": "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+    "page": 3
+   }
+  ],
+  "sources": [
+   "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+   "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+   "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+   "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf",
+   "047 - AgentBreeder Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.893,
+   "error": null
+  }
+ ],
+ "ts": 1796158663.4691572
+}

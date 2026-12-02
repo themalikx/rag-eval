@@ -1,0 +1,29 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:empty_content",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": ""
+   }
+  ]
+ },
+ "status": 400,
+ "latency_s": 0.177,
+ "error": null,
+ "json": {
+  "error": {
+   "message": "messages must contain a user message"
+  }
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 400,
+   "latency_s": 0.177,
+   "error": null
+  }
+ ],
+ "ts": 1796158882.541947
+}

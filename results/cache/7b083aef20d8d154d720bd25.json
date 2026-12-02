@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm studying AI alignment and came across the Ethics of Advanced AI Assistants paper—why do the authors say that using only financial welfare as a proxy for well‑being is problematic?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.389,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-9b2dc9c3-73c0-4f29-85d4-212c7859f8ab",
+  "object": "chat.completion",
+  "created": 1796158660,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The authors of the \"Ethics of Advanced AI Assistants\" paper argue that using only financial welfare as a proxy for well-being is problematic because it fails to capture the full spectrum of human well-being. Financial welfare is just one aspect of well-being, and relying solely on it can lead to an incomplete understanding of what it means for a person to live a good life. The paper emphasizes that well-being is multifaceted and includes not only economic indicators but also psychological, social, and eudaimonic aspects. By focusing only on financial welfare, AI systems might overlook other critical factors that contribute to overall well-being, such as mental health, social connections, and personal fulfillment. This narrow focus can result in AI systems that do not fully support the holistic well-being of users."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1663,
+   "completion_tokens": 161,
+   "total_tokens": 1824
+  },
+  "contexts": [
+   {
+    "text": "The new capabilities enabled by advanced AI assistants present us with the opportunity and responsibility to re-evaluate and reimagine our relationship with technology, so that it is utilised to support and facilitate human well-being (McGillivray, 2007) and flourishing (see also Chapter 11). However, ensuring alignment between developers’ intentions, AI systems’ behaviour and users’ well-being comes with numerous challenges (van der Maden et al., 2023; Xiang, 2023). Thus, in this chapter we aim to investigate how we can develop AI assistants that are aligned with user well-being.   An important consideration for value alignment, in the context of well-being alignment, is whether technol- ogy should only avoid reducing well-being or should actively improve it (see Chapter 5). While we believe that AI assistants should not harm user well-being, we remain agnostic about whether they should be developed with the overall aim of elevating well-being above a baseline level across the board (Gable and Haidt, 2005).   45The Ethics of Advanced AI Assistants   We also note at the outset that this chapter discusses well-being in relation to users of AI assistants. It leaves considerations about the implications for non-users to other chapters (see Chapter 15).   This section is structured as follows.",
+    "score": 0.6296181126530933,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 51
+   },
+   {
+    "text": "The idea behind this index is that most practical interventions are aimed at reducing suffering or unpleasant emotional states rather than maximising happiness, and this should be reflected in metrics used to measure well-being. There is also a tendency for indices to focus on the satisfaction of basic human needs (Smith et al., 2013) (e.g. basic economic indicators and health), which are seen as prerequisite for a deeper and more holistic sense of well-being, and yet are still unreachable to many people in today’s societies. This hierarchy of needs has been   48The Ethics of Advanced AI Assistants   questioned, especially in terms of them needing to be met sequentially (Rojas and Guardiola, 2016; Rojas et al., 2023). Critics have countered that the alleviation of suffering or satisfaction of basic human needs fall short of accounting for eudaimonic aspects of well-being (Dolan and Metcalfe, 2011; Kapteyn et al., 2015),3 so they are insufficient for establishing that a person is flourishing or that their life is going well. This debate raises the question of what conception of user well-being AI assistants should align with – whether they should help us to just meet our very basic needs or also identify ways in which we can flourish and lead fulfilling lives (see Chapter 5).   Well-being proxies   Developing aligned AI assistants requires not only a conception of user well-being but also practical metrics.",
+    "score": 0.6085888310061226,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 54
+   },
+   {
+    "text": "Sustainable approaches to improving overall well-being (Collste et al., 2021; Holdren, 2008) may involve trade-offs between short-term and long-term societal needs. They would therefore require reaching a wider consensus among policymakers and society at large.   Among other things, the above considerations illustrate the considerable complexity that surrounds con- ceptualisations and experiences of well-being. Given this complexity, developers that endeavour to build AI   employ a hedonistic axiology, see Narens and Skyrms (2020).   47The Ethics of Advanced AI Assistants   assistants that enhance well-being must be clear and transparent about how their underlying assumptions about human well-being inform the design of these technologies.   6.3. Measuring Well-being   In science and politics, measuring well-being is considered essential for understanding the causes and conse- quences of human flourishing, and for devising and evaluating interventions that can help people live a good life (Alexandrova, 2017). In this section, we discuss various approaches to measuring well-being and the underlying conceptions that give rise to them. Given that such measurements will be necessary for aligning AI agents with the well-being of their users and the challenges that arise from the non-observable nature of some of its facets, we present proxies that have been used in practice.",
+    "score": 0.6018086885678877,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 53
+   },
+   {
+    "text": "This is an aspirational vision, necessitating deep syntheses across fields, but one towards which we can hope to orient the field and start making meaningful progress.   6.7. Conclusion   Understanding, measuring and intervening to better support human well-being has been the goal of long- standing research efforts across disciplines like philosophy, psychology, public health and the social sciences, from which we can learn to design AI assistants that align with user well-being. We conclude with a list of recommendations that technologists developing these systems may want to consider.   6 In a related example, a study that compared the performance of a search system with several of its intentionally degraded versions found that, somewhat counter-intuitively, the ultimate success rate of the degraded system versions was just as high as the original one (Smith and Kantor, 2008). However, user behaviour was measurably different, because users had developed strategies to compensate for system weaknesses.   7 However, see Chapter 5 for an analysis of the limitations.   53The Ethics of Advanced AI Assistants   1. Seek deeper community involvement and empowerment of domain experts: Domain experts across fields of human psychology, health and social sciences have expertise in understanding and measuring well-being. There is, therefore, a need for deeper involvement and empowerment of these experts in AI assistant design and development (Peters et al., 2018).",
+    "score": 0.5724080360727398,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 59
+   },
+   {
+    "text": "First, given existing economic incentives, it is quite possible that assistants will overoptimise for user preferences to create a winning product (i.e. one that users like) while still falling a long way short of being as good as it could be when judged from the vantage point of user well-being or social benefit (see Chapters 6 and 14). Second, there is a risk of cultivated dependence, especially if it is commercially beneficial to lock-in users so that they interact with one assistant rather than another (see Chapters 10 and 11). Third, there is a risk that users will be prioritised to the detriment of non-users, especially in cases where the   34The Ethics of Advanced AI Assistants   risk of harm is sufficiently diffuse (see Chapter 15). Fourth, there is a risk that advanced AI assistants will be insensitive to local values, the needs of certain user groups or cultural contexts (see Chapter 15). In the literature on value alignment, there is considerable interest in the identification of principles for AI agents that are the result of a fair process and can accommodate a plurality of values (Gabriel, 2020; Jobin et al., 2019; Mohamed et al., 2020). There are also a number of ways in which this perspective could be operationalised to support the goal of creating value-aligned AI assistants – something that the following chapter explores.   5.2.",
+    "score": 0.5621748235640869,
+    "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+    "page": 40
+   }
+  ],
+  "sources": [
+   "182 - The Ethics of Advanced AI Assistants.pdf",
+   "182 - The Ethics of Advanced AI Assistants.pdf",
+   "182 - The Ethics of Advanced AI Assistants.pdf",
+   "182 - The Ethics of Advanced AI Assistants.pdf",
+   "182 - The Ethics of Advanced AI Assistants.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.389,
+   "error": null
+  }
+ ],
+ "ts": 1796158660.6156852
+}

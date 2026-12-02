@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the paper 'Agent2Agent Threats in Safety-Critical LLM Assistants: A Human-Centric Taxonomy', how many distinct search strategies are employed within the bi‑level search architecture described for threat modeling?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.608,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-ed2c7c88-31cf-43d9-881d-fd6b733c26ed",
+  "object": "chat.completion",
+  "created": 1796159541,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper describes the use of two distinct search strategies within the bi-level search architecture for threat modeling: A* search for finding optimal poison paths and breadth-first search (BFS) for finding shortest trigger chains."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1614,
+   "completion_tokens": 45,
+   "total_tokens": 1659
+  },
+  "contexts": [
+   {
+    "text": "Agent2Agent Threats in Safety-Critical LLM Assistants: A Human-Centric Taxonomy   Lukas Stappen1, Ahmet Erkan Turan1, Johann Hagerer2, and Georg Groh2   1 BMW Group Research, Munich, Germany 2 Technical University Munich, Munich, Germany   Abstract. The integration of Large Language Model (LLM)-based con- versational agents into vehicles creates novel security challenges at the intersection of agentic AI, automotive safety, and inter-agent communi- cation. As these intelligent assistants coordinate with external services via protocols such as Google’s Agent-to-Agent (A2A), they establish at- tack surfaces where manipulations can propagate through natural lan- guage payloads, potentially causing severe consequences ranging from driver distraction to unauthorized vehicle control. Existing AI security frameworks, while foundational, lack the rigorous “separation of con- cerns” standard in safety-critical systems engineering by co-mingling the concepts of what is being protected (assets) with how it is attacked (at- tack paths). This paper addresses this methodological gap by proposing a threat modeling framework called AgentHeLLM (Agent Hazard Explo- ration for LLM Assistants) that formally separates asset identification from attack path analysis.",
+    "score": 0.586008298527932,
+    "source": "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+    "page": 1
+   },
+   {
+    "text": "This paper addresses this methodological gap by proposing a threat modeling framework called AgentHeLLM (Agent Hazard Explo- ration for LLM Assistants) that formally separates asset identification from attack path analysis. We introduce a human-centric asset taxon- omy derived from harm-oriented “victim modeling” and inspired by the Universal Declaration of Human Rights, and a formal graph-based model that distinguishes poison paths (malicious data propagation) from trig- ger paths (activation actions). We demonstrate the framework’s practical applicability through an open-source attack path suggestion tool Agen- tHeLLM Attack Path Generator that automates multi-stage threat discovery using a bi-level search strategy.   Keywords: Agentic AI Security · Prompt Injection · Threat Modeling · Multi-Agent Systems · Automotive Cybersecurity · LLM · TARA · OWASP · AI Safety Framework · AgentHeLLM · AI Safety · LLM in-car Agent · Attack Vectors   1 Introduction   The automotive industry is undergoing a transformation marked by the inte- gration of Large Language Model (LLM)-based conversational agents into vehi- cles [21].",
+    "score": 0.5151641214318657,
+    "source": "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+    "page": 1
+   },
+   {
+    "text": "The bi-level architecture instead recognizes that trigger paths serve a support function, computing their cost as a sub-problem that feeds into the main planner’s decisions.12 Stappen et al.   The Main Planner uses A* search to find optimal poison paths through the graph. Because attack step costs are variable (base cost plus trigger costs), A* is required for optimality, using precomputed heuristics for efficiency. The Sub-Search uses breadth-first search (BFS) to find shortest trigger chains when the main planner requires edge activation or consumption triggers. Since trigger actions are unit-cost, BFS suffices. When the main planner evaluates a potential attack step requiring triggers, it invokes the sub-search on-demand to calculate trigger costs.   5.3 Modeling Complex Attack Semantics   The architecture handles domain-specific constraints. For conditional edges, respond edges require an active communication channel; the planner tracks channel state and computes activation costs. For datasource consumption, write actions produce dormant poison requiring consumption triggers; the tool models whether actors have automatic “watches” on datasources. For cycles, real attacks may involve persistence loops (e.g., Attacker → Victim → Mem- ory → Victim); the tool allows cycles while preventing infinite loops through cost-bounding and stateful pruning.   6 Discussion   6.1 Applicability and Scope   Our AgentHeLLM framework addresses the threat modeling phase of secu- rity engineering, providing structured methodology for anticipating threats.",
+    "score": 0.5120503643287424,
+    "source": "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+    "page": 11
+   },
+   {
+    "text": "This survey aims to: • Highlight Current Threats: Identify and categorize the emerging threats faced by LLM agents. • Explore Real-World Impact: Elaborate on the impacts of these threats by considering real-world scenarios involving humans, environment, and other agents.   • Analyze Mitigation Strategies: Discuss existing strategies to mitigate these threats, ensuring the responsible development and deployment of LLM agents.   • Inform Future Research: Serve as a foundation for future research efforts aimed at enhancing the privacy and security of more advanced architectures and applications of LLM agents.   By addressing these aspects, this survey seeks to provide a thorough understanding of the unique challenges posed by LLM agents and contribute to the development of safer and more reliable Artificial General Intelligence (AGI) systems [126].   The rest of this paper is structured as follows: Section 2 will delve into the fundamental aspects of LLM agents, including their definition, structure, workflow, and capability. Section 3 will identify and categorizes the emerging threats faced by LLM agents. It discusses both inherited threats from the underlying LLMs and unique agent-specific threats, with detailed examples and scenarios for each category. Section 4 will elaborate on the real-world impacts of the threats. It explores how these threats affect users, environments, and other agents, highlighting the potential consequences of unmitigated risks. Section 5 will review existing mitigation strategies and solutions to address the mentioned threats.",
+    "score": 0.5119428501298287,
+    "source": "167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf",
+    "page": 4
+   },
+   {
+    "text": "Empirical validation with produc- tion systems remains future work.   Promising extensions include semantic cost models estimating injection diffi- culty, probability-based edges for ambient consumption, and counterfactual anal- ysis for evaluating mitigations.Threat Modeling for In-Vehicle AI Agents 13   7 Conclusion   The integration of LLM-based conversational agents into vehicles creates secu- rity challenges that existing frameworks inadequately address. By co-mingling assets with attack paths, current taxonomies provide shallow guidance for safety- critical contexts where systematic coverage is essential.   This paper contributes AgentHeLLM, a threat modeling framework, grounded in the “separation of concerns” principle from safety-critical systems engineer- ing. Our human-centric asset taxonomy enables systematic enumeration of po- tential harms, while our formal attack path model, distinguishing poison paths from trigger paths, captures the recursive structure of real-world attacks. The open-source AgentHeLLM Attack Path Generator demonstrates that this formalism can be operationalized into a practical workbench for security practi- tioners.   As agentic AI systems become increasingly prevalent in safety-critical do- mains, the methodological rigor we propose becomes essential for moving from reactive vulnerability patching to proactive threat anticipation.   7.0.1 Disclosure of Interests. The authors have no competing interests to declare.   References   1.",
+    "score": 0.5074088541871443,
+    "source": "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+    "page": 12
+   }
+  ],
+  "sources": [
+   "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+   "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+   "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+   "167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf",
+   "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.608,
+   "error": null
+  }
+ ],
+ "ts": 1796159541.300278
+}

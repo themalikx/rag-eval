@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, can you remind me what the three main components are in that Voyager paper where they built an open‑ended embodied agent with LLMs? I’m trying to recall the three key modules they describe."
+ },
+ "status": 200,
+ "latency_s": 0.445,
+ "error": null,
+ "json": {
+  "query": "Hey, can you remind me what the three main components are in that Voyager paper where they built an open‑ended embodied agent with LLMs? I’m trying to recall the three key modules they describe.",
+  "contexts": [
+   {
+    "text": "X-axis denotes the number of prompting iterations.   1   ar X   iv :2   30 5.   16 29   1v 2   [ cs   .A I]   1 9   O ct   2 02   3         https://voyager.minedojo.orgMine Wood Log   Make Crafting Table   Craft Stone Sword   Craft Shield   Make Furnace   Cook Steak   Combat Zombie Mine Wood Log   Make Crafting Table   Combat Zombie   Mine Diamond   New Task   Code as Actions   Refine ProgramEnv Feedback Execution Errors   Update Exploration Progress   Skill Retrieval   Add New Skill   Automatic Curriculum Iterative Prompting Mechanism Skill Library   Environment Self-Verification   Figure 2: VOYAGER consists of three key components: an automatic curriculum for open-ended exploration, a skill library for increasingly complex behaviors, and an iterative prompting mechanism that uses code as action space.   1 Introduction   Building generally capable embodied agents that continuously explore, plan, and develop new skills in open-ended worlds is a grand challenge for the AI community [1–5]. Classical approaches employ reinforcement learning (RL) [6, 7] and imitation learning [8–10] that operate on primitive actions, which could be challenging for systematic exploration [11–15], interpretability [16–18], and generalization [19–21].",
+    "score": 0.5330835283822415,
+    "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+    "page": 1
+   },
+   {
+    "text": "These components advance LLMs from passive text generators to active, semi-autonomous LLM agents. As illustrated in Figure 3, an LLM agent comprises several components, with the LLM engine serving as   the core. Other components are utilized by the LLM engine to perform various tasks. A basic agent capable of understanding instructions, demonstrating skills, and collaborating with humans can be constructed with three main components: LLM Engine, Instruction, and Interface. When additional optional components are integrated, the system can evolve into a more advanced task-oriented agent or a conversational agent [103].   • LLM Engine is the core component of an LLM agent, responsible for natural language processing and generation tasks. It is a sophisticated neural network that has been extensively trained on large datasets, equipping it with powerful text generation and comprehension capabilities. The scale and architecture of the LLM determine the foundational abilities of the agent to learn and perform language tasks [96].   • Instruction serves as explicit directives, specifying the steps to complete specific tasks. This includes the characteristics of expected output, such as formatting, content requirements, and any content limitations. Essentially, instruction functions as a principle that guides the operational approach of LLM agents, facilitating task decomposition, generating chain of thought, and reflecting on past action [125].   Proc. ACM Meas. Anal. Comput. Syst., Vol. 37, No. 4, Article 111.",
+    "score": 0.5315516870251795,
+    "source": "167 - The Emerged Security and Privacy of LLM Agent A Survey with Case Studies.pdf",
+    "page": 5
+   },
+   {
+    "text": "Before committing to building an agent, validate that your use case can meet these criteria clearly. Otherwise, a deterministic solution may suffice.   6 A practical guide to building agentsAgent design foundations In its most fundamental form, an agent consists of three core components:   01 Model The LLM powering the agent’s reasoning and decision-making   02 Tools External functions or APIs the agent can use to take action   03 Instructions Explicit guidelines and guardrails defining how the   agent behaves   Here’s what this looks like in code when using OpenAI’s Agents SDK. You can also implement the same concepts using your preferred library or building directly from scratch.   Python   1   2   3   4   5   6   weather_agent = Agent(      name=   instructions=       tools=[get_weather],   )     , \"Weather agent\"   \"You are a helpful agent who can talk to users about the   weather.\",   7 A practical guide to building agents         https://openai.github.io/openai-agents-python/Selecting your models   Different models have different strengths and tradeoffs related to task complexity, latency, and cost. As we’ll see in the next section on Orchestration, you might want to consider using a variety   of models for different tasks in the workflow.",
+    "score": 0.5165246824470104,
+    "source": "033 - A practical guide to building agents.pdf",
+    "page": 6
+   },
+   {
+    "text": "VOYAGER: An Open-Ended Embodied Agent with Large Language Models   Guanzhi Wang1 2#, Yuqi Xie3, Yunfan Jiang4∗, Ajay Mandlekar1∗, Chaowei Xiao1 5, Yuke Zhu1 3, Linxi “Jim” Fan1†#, Anima Anandkumar1 2†   1NVIDIA, 2Caltech, 3UT Austin, 4Stanford, 5UW Madison ∗Equal contribution †Equal advising # Corresponding authors   https://voyager.minedojo.org   Abstract   We introduce VOYAGER, the first LLM-powered embodied lifelong learning agent in Minecraft that continuously explores the world, acquires diverse skills, and makes novel discoveries without human intervention. VOYAGER consists of three key components: 1) an automatic curriculum that maximizes exploration, 2) an ever-growing skill library of executable code for storing and retrieving complex behaviors, and 3) a new iterative prompting mechanism that incorporates environ- ment feedback, execution errors, and self-verification for program improvement. VOYAGER interacts with GPT-4 via blackbox queries, which bypasses the need for model parameter fine-tuning. The skills developed by VOYAGER are temporally extended, interpretable, and compositional, which compounds the agent’s abilities rapidly and alleviates catastrophic forgetting.",
+    "score": 0.5144073914273121,
+    "source": "128 - Voyager An Open-Ended Embodied Agent with Large Language Models.pdf",
+    "page": 1
+   },
+   {
+    "text": "More importantly, ADAS introduces the idea of searching the entire agentic system defined in code space, and propose a Meta Agent Search algorithm that discovers LLM agents outperforming state-of-the-art human designs (Hu et al., 2024). Our main difference and contribution lie in introducing a modular design space for LLM agents, which can provide a standard framework to support the convenient reuse of existing successful agent components and fruitful innovative agent module discovery.   A modular design space for LLM agents facilitates the reuse of prior successful designs and sup- ports the exploration of new architectures. At the core of such modularization is the standardization of input-output interfaces, which ensures both extensibility and seamless integration with existing designs. Many experts in the field have proposed building LLM agentic systems with key modular components from engineering (Weng, 2023) and cognitive perspectives (Sumers et al., 2023). How- ever, these proposals remain largely conceptual, lacking implementable solutions to unify existing LLM agents. Besides, current LLM workflow program frameworks (e.g., LangChain and Auto- GPT) only provide operation-level components, which cannot support module-level search that best exploits the potential of prior successful designs.   To address these problems, we perform a comprehensive literature review of publications from NeurIPS, ICML, and ICLR over the past three years.",
+    "score": 0.5078236894688282,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 3
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.445,
+   "error": null
+  }
+ ],
+ "ts": 1796158648.735313
+}

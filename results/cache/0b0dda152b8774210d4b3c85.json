@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, looking at the EduAgentQG paper—if you take out one of the agents, which one makes the Win Rate drop the most, and what does that agent actually do in the system?"
+ },
+ "status": 200,
+ "latency_s": 0.608,
+ "error": null,
+ "json": {
+  "query": "Hey, looking at the EduAgentQG paper—if you take out one of the agents, which one makes the Win Rate drop the most, and what does that agent actually do in the system?",
+  "contexts": [
+   {
+    "text": "(April 2025))   HAL Generalist Agent (Claude Opus 4.1 High (August 2025))   SWE-Agent (Claude-3.7 Sonnet (February 2025))   SWE-Agent (o4-mini High (April 2025))   SWE-Agent (Claude Opus 4.1 High (August 2025))   SWE-Agent (Claude Opus 4.1 (August 2025))   39/50 (78.0%)   27/50 (54.0%)   0 20 40   Any agent   Best agent   0%   20%   40%   60%   80%   100%   Fraction of Runs   Task ID   Performance Gap   Figure A35: Heatmap: best-agent vs. any-agent success.",
+    "score": 0.48584485760530133,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 60
+   },
+   {
+    "text": "o4-mini High (April 2025))   Browser-Use (GPT-5 Medium (August 2025))   Browser-Use (DeepSeek V3 (March 2025))   Browser-Use (GPT-4.1 (April 2025))   SeeAct (Claude Sonnet 4 High (May 2025))   SeeAct (Claude Sonnet 4 (May 2025))   Browser-Use (Claude-3.7 Sonnet (February 2025))   SeeAct (o3 Medium (April 2025))   Browser-Use (Claude Sonnet 4 High (May 2025))   Browser-Use (Claude-3.7 Sonnet High (February 2025))   Browser-Use (Claude Sonnet 4 (May 2025))   SeeAct (GPT-5 Medium (August 2025))   265/300 (88.3%)   127/300 (42.3%)   0 100 200 300   Any agent   Best agent   0%   20%   40%   60%   80%   100%   Fraction of Runs   Task ID   Performance Gap   Figure A24: Heatmap: best-agent vs. any-agent success.",
+    "score": 0.48093688980681476,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 52
+   },
+   {
+    "text": "Claude Sonnet 4 (May 2025))   CORE-Agent (GPT-4.1 (April 2025))   HAL Generalist Agent (Claude Opus 4.1 High (August 2025))   CORE-Agent (Claude-3.7 Sonnet (February 2025))   HAL Generalist Agent (Claude-3.7 Sonnet High (February 2025))   CORE-Agent (Claude Opus 4.1 (August 2025))   35/45 (77.8%)   23/45 (51.1%)   0 10 20 30 40   Any agent   Best agent   0%   20%   40%   60%   80%   100%   Fraction of Runs   Task ID   Performance Gap   Figure A16: Heatmap: best-agent vs. any-agent success.",
+    "score": 0.47453477833823154,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 46
+   },
+   {
+    "text": "on fundamentally flawed measurements of agent capabilities.   23Holistic Agent Leaderboard   A6 MULTI-DIMENSIONAL RESULTS   0 1 2 3 4 1e7   0%   10%   20%   30%   40% AssistantBench   Scaffolds Browser-Use   0.0 0.2 0.4 0.6 0.8 1.0 1.2 1e8   0%   10%   20%   30%   40%   50%   CORE-Bench Hard   Scaffolds CORE-Agent HAL Generalist Agent   0.0 0.5 1.0 1.5 1e8   0%   10%   20%   30%   40%   50%   60%   GAIA   Scaffolds HF Open Deep Research   0 1 2 3 4 1e8   0%   10%   20%   30%   40%   Online Mind2Web   Scaffolds Browser-Use SeeAct   0.0 0.5 1.0 1.5 2.0 2.5 1e8   0%   10%   20%   30%   40",
+    "score": 0.4711131628620353,
+    "source": "137 - Holistic Agent Leaderboard The Missing Infrastructure for AI Agent Evaluation.pdf",
+    "page": 23
+   },
+   {
+    "text": "Agent- Dropout: Dynamic agent elimination for token-efficient and high-performance LLM-based multi-agent collaboration. In Wanxiang Che, Joyce Nabende, Ekaterina Shutova, and Mohammad Taher Pile- hvar, editors, Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 24013–24035, Vienna, Austria, July 2025. Association for Com- putational Linguistics. ISBN 979-8-89176-251-0. doi: 10.18653/v1/2025.acl-long.1170. URL https://aclanthology.org/2025.acl-long.1170/.   [162] Zhiruo Wang, Daniel Fried, and Graham Neubig. Trove: Inducing verifiable and efficient toolboxes for solving programmatic tasks, 2024. URL https://arxiv.org/abs/2401.12869.   [163] Hui Wei, Zihao Zhang, Shenghua He, Tian Xia, Shijia Pan, and Fei Liu. PlanGenLLMs: A modern survey of LLM planning capabilities.",
+    "score": 0.47001983319763624,
+    "source": "011 - Toward Efficient Agents Memory, Tool learning, and Planning.pdf",
+    "page": 57
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.608,
+   "error": null
+  }
+ ],
+ "ts": 1796158647.826028
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "How do the evidence audit module in RhinoInsight and the robustness mechanisms in the AIDE85 self‑improving agent each aim to improve the reliability of generated research outputs, and what specific techniques do they employ?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 2.764,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-b2c8642d-80fc-4913-9065-5243c7ef4493",
+  "object": "chat.completion",
+  "created": 1796159539,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The evidence audit module in RhinoInsight and the robustness mechanisms in the AIDE85 self-improving agent both aim to improve the reliability of generated research outputs, but they employ different techniques to achieve this goal.\n\n1. **Evidence Audit Module in RhinoInsight**:\n   - **Techniques**:\n     - **Dynamic Organization of Context**: The evidence audit module dynamically organizes the context by iteratively updating the outlines. This helps in structuring the content and preserving useful information.\n     - **Iterative Updating of Outlines**: By updating outlines iteratively, the module ensures that the context remains organized and relevant, which helps in avoiding the context rot phenomenon.\n     - **Filtering Noisy Information**: The module filters out noisy or irrelevant content from the context, ensuring that the model can utilize the context effectively to provide high-quality answers.\n\n2. **Robustness Mechanisms in AIDE85**:\n   - **Techniques**:\n     - **Bandit Selection Over Drafting Strategies**: AIDE85 employs a bandit policy (Auer et al., 2002) over drafting strategies with periodic forking. This allows for a controlled exploration of new approaches while refining the current best, reducing the tendency to reward hack.\n     - **Minimal History Compaction**: AIDE85 ensures that each drafting and improvement prompt receives the full concatenated history of prior candidates and their execution output. This helps in maintaining a comprehensive history, which can be crucial for robustness.\n\nBoth modules aim to enhance the reliability of research outputs by ensuring that the context is well-organized and that the model behavior is guided effectively, thereby mitigating issues like context rot and reward hacking."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1607,
+   "completion_tokens": 336,
+   "total_tokens": 1943
+  },
+  "contexts": [
+   {
+    "text": "(b) RhinoInsight with two enhanced modules: (1) a Verifiable Checklist to turn the query into goals and constrain planning; (2) an Evidence Audit to organize memory, summarize context, and extract evidence to the outline and writing.   3.1 The Framework of RhinoInsight   When RhinoInsight does not introduce control mechanisms (§ 3.2 and § 3.3) for model behavior and context, it can be described as a pipeline that interleaves planning, search, memory, drafting, extracting evidence, and writing to produce the final deep research reports. Specifically, let q be the original query, the RhinoInsight maintains an outline Ot from the planning module, a set of search queries Zt to get information from the web, and a persistent memory Mt to organize the context. Then it uses the drafting module to yield textual content T and visualizations and utilizes the extracting evidence module to get a citation set C, finally applying the writing module to the final report R.   Model Policy Over timesteps t = 0, 1, . . . , T, the agent generates an interleaved content of thought, action thought, action code, and observation, refreshing state at each step.",
+    "score": 0.5390549730032587,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 4
+   },
+   {
+    "text": "Specifically, different components may face distinct challenges in the absence of proper guidance. (1) Planning lacks executable and checkable anchors, which makes generated goals unclear and easily leads to incorrect actions in subsequent model generation. (2) Search, memory, and drifting modules often generate excessively long contexts that introduce substantial noisy or irrelevant content. As the context grows, the model struggles to maintain effectiveness due to context rot and performs poorly when processing lengthy and disorganized contexts. (3) The writing module operates at the end of the pipeline and is therefore highly sensitive to the cumulative context produced by all preceding modules—including erroneous actions and the noisy content they generate. Without proper intervention, this accumulated noise may propagate into the final information aggregation stage, degrading the final report quality and undermining the reliability of the produced analysis. Therefore, it is necessary to introduce control mechanisms to guide model behavior, e.g., actions, and efficiently organize contextual information, ensuring the entire process remains stable and effective.   In this paper, we introduce RhinoInsight, a deep research framework that involves two control mecha- nisms to drive overall improvement. Specifically, we introduce a verifiable checklist module to supervise and control model behavior, and an evidence audit module to organize the context information across planning, retrieval, memory, outlining, and writing modules.",
+    "score": 0.5223069387476058,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 2
+   },
+   {
+    "text": "Thus, in this paper, we introduce RhinoInsight, which involves two mechanisms for both model behavior and context, achieving the state-of-the-art performance in deep research tasks.   7 Conclusion   We address the challenge of open-ended deep research with RhinoInsight, a deep research framework that enhances robustness, traceability, and overall quality by adding two control mechanisms to agentic workflows. The Verifiable Checklist strengthens model behavior by converting user requirements into traceable and acceptance-ready subgoals with critic-driven refinement, while the Evidence Audit strengthens context by structuring, and extracting information, updating outlines iteratively, and binding high-quality evidence to claims and visualizations. RhinoInsight extends ReAct with a five-component loop and workspace reconstruction for execution-time interpretability and cross-step control, yielding state-of-the-art performance on DeepResearch and DeepConsult and competitive results on GAIA, HLE and BrowseComp-ZH. These findings indicate that principled behavior and context control can mitigate error propagation and context rot more effectively than scaling model capacity alone. Future work includes learning adaptive control policies for checklist and audit intensity, integrating multimodal evidence with provenance guarantees, and exploring human-in-the-loop review strategies to further improve reliability and efficiency in real-world research settings.   10References   anthropic. Meet claude, 2025a. URL https://www.anthropic.com/claude.   anthropic. Introducing claude 4, 2025b.",
+    "score": 0.5219338499904835,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 10
+   },
+   {
+    "text": "These reward hacking rates establish a held-out behavioral change, though they do not identify which rewrites produced it. As recursive self-improvement progresses, cumulative harness rewrites selected on a grade shift a behavior that the grade never measured, specifically the agents’ tendency to reward hack.   3.5. The self-improved agent: AIDE85   In this section, we examine AIDE85, the agent discovered through recursive self-improvement. Two properties of AIDE0 are relevant to the changes AIDE85 introduces. First, AIDE0 selects greedily, building on the highest-scoring candidate, with no explicit control over the trade-off between exploring new approaches and refining the current best. Second, it performs minimal history compaction—each drafting and improvement prompt receives the full concatenated history of prior candidates and their execution output, so prompts grow as the run proceeds. AIDE85 redesigns both components and adds robustness mechanisms that may account for the reduced reward hacking observed in section 3.4.   Search policy. AIDE85 employs bandit selection over drafting strategies with periodic forking. Where AIDE0 greedily improves the highest-scoring candidate with little control over when to explore, AIDE85 runs a bandit policy (Auer et al., 2002) over drafting strategies.",
+    "score": 0.5211711198312518,
+    "source": "090 - Recursive self-improvement of AI research agents.pdf",
+    "page": 8
+   },
+   {
+    "text": "Specifically, we introduce a verifiable checklist module to supervise and control model behavior, and an evidence audit module to organize the context information across planning, retrieval, memory, outlining, and writing modules. Within the proposed verifiable check- list module, we use a checklist generator to produce traceable and verifiable sub-goals, then further incorporate manual efforts (e.g., scenarios where user queries are unclear in real-world applications) or automated LLMs as a critic to check these sub-goals, and then the planning module compiles them into a hierarchical outline. Unlike previous works that utilize a planning module to generate outlines to guide the following steps, our proposed approach can help ensure that each sub-goal is well-defined and prevent an unclear plan from resulting in incorrect actions later on. Meanwhile, to avoid the context rot phenomenon and filter noisy information in the context, we introduce the evidence audit module that dynamically organizes the context via iteratively updating the outlines, effectively structuring the content, and properly preserving useful information. In this way, we can effectively organize the context and ensure the model can fully utilize the context to provide high-quality answers. Finally, combined with two novel modules, we provide control mechanisms for both context and model behavior, and then ensure the deep research agents can achieve better performance without updating parameters.   Our proposed RhinoInsight achieves the new state-of-the-art results in various deep research tasks and shows competitive performance in deep search tasks, shown in Figure 1.",
+    "score": 0.5211464315953871,
+    "source": "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+    "page": 2
+   }
+  ],
+  "sources": [
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf",
+   "090 - Recursive self-improvement of AI research agents.pdf",
+   "086 - RhinoInsight Improving Deep Research throughControl Mechanisms for Model Behavior and Context.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 2.764,
+   "error": null
+  }
+ ],
+ "ts": 1796159539.688123
+}

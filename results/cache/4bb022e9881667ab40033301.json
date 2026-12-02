@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, can you break down how the DSPy paper and OctoTools handle plugging in external tools and setting up prompts for multi‑stage LM pipelines? Like, what's the main difference in their tool integration and prompt param‑setup?"
+ },
+ "status": 200,
+ "latency_s": 0.452,
+ "error": null,
+ "json": {
+  "query": "Hey, can you break down how the DSPy paper and OctoTools handle plugging in external tools and setting up prompts for multi‑stage LM pipelines? Like, what's the main difference in their tool integration and prompt param‑setup?",
+  "contexts": [
+   {
+    "text": "In-context learning methods now routinely invoke tools, leading to LM pipelines that use retrieval models (Chen et al., 2017; Lewis et al., 2020; Guu et al., 2020; Lazaridou et al., 2022; Izacard et al., 2022), multimodal foundation models, and more traditional tools like APIs (Nakano et al., 2021) and calculators. A number of toolkits have been developed to facilitate this, including LangChain (Chase, 2022), Semantic Kernel (Microsoft, 2023), LlamaIndex (Liu, 2022), and many other re- trieval and agent libraries. These toolkits provide pre-packaged chains and agents that connect LMs with numerous accessible tools. However, they suffer from the pervasive prompt engineering challenges we address in DSPy: they express task-specific behavior through hand-written prompt templates (for detailed discussion, see Appendix B).   Researchers are starting to apply discrete optimization and RL to find effective prompts, generally for a single logical LM call (Guo et al., 2023; Pryzant et al., 2023; Huang et al., 2022; Yang et al., 2023). DSPy seeks to generalize this space: it offers a rich framework for optimizing arbitrary pipelines from high-level declarative signatures, by bootstrapping high-quality multi-stage demon- strations with constraints.",
+    "score": 0.5727474649756137,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 3
+   },
+   {
+    "text": "Most of these tech- niques are explored in isolation, but interest has been growing in building multi-stage pipelines and agents that decompose complex tasks into more manageable calls to LMs in an effort to improve performance (Qi et al., 2019; Khattab et al., 2021a; Karpas et al., 2022; Dohan et al., 2022; Khot et al., 2022; Khattab et al., 2022; Chen et al., 2022; Pourreza & Rafiei, 2023; Shinn et al., 2023).   Unfortunately, LMs are known to be sensitive to how they are prompted for each task, and this is exacerbated in pipelines where multiple LM calls have to interact effectively. As a result, the LM   1   ar X   iv :2   31 0.   03 71   4v 1   [ cs   .C L   ] 5   O ct   2 02   3         https://github.com/stanfordnlp/dspyPreprint   calls in existing LM pipelines and in popular developer frameworks are generally implemented using hard-coded ‘prompt templates’, that is, long strings of instructions and demonstrations that are hand crafted through manual trial and error.",
+    "score": 0.5628921271405193,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 1
+   },
+   {
+    "text": "Existing prompting meth- ods often fail to orchestrate these varied processes into a coherent chain of reasoning (Yao et al., 2022).   A promising direction to address these challenges is   GPT-4o   GPT-4o (CoT) AutoGen   GPT-Fu nctio   ns   LangChain OctoTools   40   45   50   55   60   Av er   ag e   Ac cu   ra cy   o n   16 Ta   sk s (   % )   49.2 50.8   47.9   51.0 51.2   58.5   Figure 1: Performance comparison across 16 benchmarks. Our OctoTools framework achieves an average accuracy gain of 9.3% over GPT-4o without function plugins and 7.3% over LangChain, under the same configuration.   to augment LLMs with external tools. By offloading specialized subtasks (e.g., web queries, Python-based calculations, and specialized scientific tools) to dedi- cated modules, LLMs can focus on higher-level plan- ning and synthesis.",
+    "score": 0.5384667378707572,
+    "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+    "page": 1
+   },
+   {
+    "text": "To understand this parameterization, observe that any LM call seeking to implement a particular signature needs to specify parameters that include: (1) the specific LM to call (Chen et al., 2023), (2) the prompt in- structions (Yang et al., 2023) and the string prefix of each signature field and, most importantly, (3) the demonstrations used as few-shot prompts (for frozen LMs) or as training data (for finetuning). We focus primarily on automatically generating and selecting useful demonstrations. In our case studies, we find that bootstrapping good demonstrations gives us a powerful way to teach sophisti- cated pipelines of LMs new behaviors systematically.   Tools DSPy programs may use tools, which are modules that execute computation. We support re- trieval models through a dspy.Retrieve module. At the time of writing, DSPy has built-in support for ColBERTv2, Pyserini, and Pinecone retrievers, and we have explored experimental dspy.SQL for executing SQL queries and dspy.PythonInterpreter for executing Python code in a sandbox.   Programs DSPy modules can be composed in arbitrary pipelines in a define-by-run interface.",
+    "score": 0.5282223153533835,
+    "source": "065 - DSPy Compiling Declarative Language Model Calls into Self-Improving Pipelines.pdf",
+    "page": 5
+   },
+   {
+    "text": "When faced with multi- step problems, a common strategy is to break down a question into simpler sub-questions and solve them step by step. Early work approached decomposition with unsupervised or weakly supervised models (Perez et al., 2020; Khot et al., 2022), and more recent re- search has explored prompting techniques for step- by-step reasoning, including Chain-of-Thought (Wei et al., 2022), Least-to-Most (Zhou et al., 2022), ReAct (Yao et al., 2022), Pearl (Sun et al., 2023), Forest- of-Thought (Bi et al., 2024), and rStar-Math(Guan et al., 2025). While these methods significantly im- prove LLMs’ single-model reasoning capabilities, they primarily rely on the latent capacity of an LLM with- out external validation or targeted tool usage. In con- trast, OctoTools systematically combines multi-step decomposition (via an iterative planner) with special- ized tools (encapsulated by tool cards) and an execu- tor for reliable, context-aware function calling. This design makes it easy to incorporate domain-specific functionalities and check intermediate steps with ex- ternal modules, thus improving both correctness and versatility in tackling challenging tasks.",
+    "score": 0.5235580782329935,
+    "source": "066 - OctoTools An Agentic Framework with Extensible Tools for Complex Reasoning.pdf",
+    "page": 15
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.452,
+   "error": null
+  }
+ ],
+ "ts": 1796158682.1314728
+}

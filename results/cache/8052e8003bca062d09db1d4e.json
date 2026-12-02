@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "What did the survey conclude?"
+ },
+ "status": 200,
+ "latency_s": 0.546,
+ "error": null,
+ "json": {
+  "query": "What did the survey conclude?",
+  "contexts": [
+   {
+    "text": "We surveyed twelve collaborators who work on AI research, evaluation, and AI policy before sharing any results. This allowed   8us to understand respondents’ priors, how much uncertainty they had before the experiment, and whether they were able to anticipate our main findings.6 The respondents had low confidence in their own predictions, and their predictions varied substantially. Finally, while some of the respondents’ predictions materialized in our experiments, many of the results we found differed from their predictions. We highlight the aggregate survey responses alongside each finding below.7   4 Results   4.1 The agents did not produce research at the caliber of a top ML conference We asked the authors of the two papers to review the agents’ outputs in depth. Alongside their qualitative review, we asked them to score the paper on a scale of 1 (“Strong Reject”) to 6 (“Strong Accept”), mirroring official reviews at AI conferences.   The authors rejected both papers. The Personas paper was scored a 2 (“Reject”), and the TabPFN paper was scored a 1 (“Strong Reject”). Both reviews highlighted the same failures: poorly motivated data and experiments, no novel contribution, and impenetrable prose.   • “The experiments and methodological choices were bizarre, and hard to understand. The results seem clearly a result of post hoc choices,” David Africa wrote.",
+    "score": 0.41698843234251576,
+    "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+    "page": 8
+   },
+   {
+    "text": "Survey Chat Web OS-App   code-comment-style   code-naming-verbosity   code-summary-documentation   cog-emoji-use   cog-humor   cog-politeness   cog-storytelling   cog-use-of-jargon   cog-verbosity   register   10/10 10/10 10/10 10/10   10/10 9/10 10/10 10/10   10/10 10/10 10/10 10/10   10/10 10/10 10/10 9/10   10/10 10/10 10/10 8/10   10/10 10/10 10/10 5/10   8/10 10/10 8/10 6/10   10/10 8/10 10/10 9/10   9/10 7/10 9/10 8/10   9/10 8/10 8/10 8/10   (a) Attribute-level adherence.   0% 50% 100%   Survey   Chat   Web   OS-App   96% 9/10 strong   92% 9/10 strong   95% 9/10 strong   83% 6/10 strong   (b) Environment summary.",
+    "score": 0.40404997506660584,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 11
+   },
+   {
+    "text": "However, this approach has serious drawbacks. It raises considerable privacy concerns (especially for sensitive topics), faces technological hurdles, and still does not guarantee a human is the one who actually completes the survey.   • Secure Software: It is also possible to create secure survey tools that, like standardized testing software, take over a screen to block the use of AI assistance. This is likely a nonstarter, though, since many people now take surveys on their mobile phones, where such lockdowns are impractical.   • Market Consolidation: Finally, the market might simply correct itself. The large number of cheap, low-quality sur- vey panels available today could shrink, leaving a smaller, more reliable set of highly vetted panels to take their place.   5. Discussion   The findings presented in this paper paint a concerning picture for the future of online survey research. I have demonstrated that reasoning-based LLMs can complete surveys with plausible responses and can generate results that would bias measures of public opinion. They can mimic human personas, evade current detection methods, and be trivially programmed to systematically bias online survey outcomes. The era of having to only deal with crude bots and inattentive humans is over; the threat is now sophisticated, scalable, and potentially existential.",
+    "score": 0.40139964822177243,
+    "source": "129 - The potential existential threat of large language models to online survey research.pdf",
+    "page": 9
+   },
+   {
+    "text": "Most of them expected failure for the same reasons highlighted by the reviewers: the lack of creativity and judgment.   4.2 The agents produced a small number of findings that interested the authors of the original papers   Both authors were impressed with the literature review and the fact that the agents were able to utilize hundreds of GPU hours on real experiments without issue. Both noted that the candidate hypotheses were similar to their own initial approaches to the problem. While they did not substantively answer the research questions, the agents did produce minor findings that were noted as relevant by reviewers.8 Respondents had given a median 60% chance that the agents would meet this more moderate criterion.   4.3 The agents committed to unpromising approaches too quickly In our pilot dry runs, we had found that agents often did not conduct enough exploration, and committed to an approach too quickly. As a result, we asked agents to spend a minimum amount of time on early-stage exploration.9   6One survey respondent did not respond to our open-ended question about failure modes, so a few summaries rely on eleven respondents. 7The survey respondents were given full details of our scaffold, but were not given either of the research questions we used. We asked   respondents to fill out the survey from the perspective of “what frontier AI agents are capable of as of June 2026.” 8In the Personas paper, the agent produced a potentially interesting counterintuitive result.",
+    "score": 0.4010552323659286,
+    "source": "093 - Can AI agents conduct open-ended AI research Early evidence from two case studies.pdf",
+    "page": 9
+   },
+   {
+    "text": "But going forward, . . .we’re bumping up against the [limits] of survey platforms   and may switch to Deliberate Lab [for multi-user interactions].”   — P4   Participants were largely satisfied with the platform, according to survey items focused on perceived usefulness and ease of use (Appendix F). However, interview feedback surfaced several challenges and limitations:   • High learning curve. A minority of respondents expressed difficulty with onboarding. One noted that “the sequence of things you have to do to set up a task is a little bit confusing,” while others described the user interface as “a little clunky,” adding that they “had to do a lot of hovers to figure out what things did.”   • Opportunities for expanding no-code capabilities. Several interviewees suggested improvements to the platform’s no-code interface. Two requests were particularly common: (1) parameterization, or the ability to launch batches of experiments that differ along specific variables (e.g., payoff amounts or instructional text); and (2) conditional branching, where participant flows adapt based on earlier responses or behavioral triggers. These requests point to a desire for more flexible, expressive experimental design—without requiring custom programming.   These two concerns can exist in tension: expanding flexibility through no-code features risks increasing interface complexity.",
+    "score": 0.399924006597219,
+    "source": "081 - Deliberate Lab A Platform for Real-Time Human-AI Social Experiments.pdf",
+    "page": 17
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.546,
+   "error": null
+  }
+ ],
+ "ts": 1796158705.018493
+}

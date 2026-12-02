@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm studying the bi‑level search architecture in the Agent2Agent Threats paper—how many distinct search strategies does it use, and which algorithms are applied in the Main Planner and the Sub‑Search?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.106,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-9730cb60-3476-435b-8302-35667d9bc6e8",
+  "object": "chat.completion",
+  "created": 1796158671,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The bi-level search architecture in the Agent2Agent Threats paper uses two distinct search strategies. The Main Planner employs A* search to find optimal poison paths through the graph, considering variable attack step costs. The Sub-Search uses breadth-first search (BFS) to find the shortest trigger chains when the main planner requires edge activation or consumption triggers, as trigger actions are unit-cost."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1695,
+   "completion_tokens": 80,
+   "total_tokens": 1775
+  },
+  "contexts": [
+   {
+    "text": "The bi-level architecture instead recognizes that trigger paths serve a support function, computing their cost as a sub-problem that feeds into the main planner’s decisions.12 Stappen et al.   The Main Planner uses A* search to find optimal poison paths through the graph. Because attack step costs are variable (base cost plus trigger costs), A* is required for optimality, using precomputed heuristics for efficiency. The Sub-Search uses breadth-first search (BFS) to find shortest trigger chains when the main planner requires edge activation or consumption triggers. Since trigger actions are unit-cost, BFS suffices. When the main planner evaluates a potential attack step requiring triggers, it invokes the sub-search on-demand to calculate trigger costs.   5.3 Modeling Complex Attack Semantics   The architecture handles domain-specific constraints. For conditional edges, respond edges require an active communication channel; the planner tracks channel state and computes activation costs. For datasource consumption, write actions produce dormant poison requiring consumption triggers; the tool models whether actors have automatic “watches” on datasources. For cycles, real attacks may involve persistence loops (e.g., Attacker → Victim → Mem- ory → Victim); the tool allows cycles while preventing infinite loops through cost-bounding and stateful pruning.   6 Discussion   6.1 Applicability and Scope   Our AgentHeLLM framework addresses the threat modeling phase of secu- rity engineering, providing structured methodology for anticipating threats.",
+    "score": 0.5270819957743503,
+    "source": "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+    "page": 11
+   },
+   {
+    "text": "To further demonstrate the effectiveness of the search of AgentSquare, we compare three types of searching methods including module search, prompt search and agent search. Compared with the best agent crafted from these searching methods, AgentSquare achieves an average 8.4% per- formance improvement on Webshop, 8.1% improvement on ALFWorld, 11.0% improvement on SciWorld, 12.8% improvement on M3Tool, 2.5% improvement on Travelplanner, 1.4% improve- ment on PDDL. The comparison of search-based methods is conducted with a fixed LLM token budget to ensure fairness by maintaining the same number of search iterations. While in princi- ple ADAS has the potential to discover more sophisticated agents by searching in the entire code space, it may require more iterations (and thus higher LLM token usage) to achieve this.   Search trajectory in AgentSquare. We present the search trajectory under 15 iterations using AgentSquare based on GPT-4o and other searching methods on ALFWorld and Webhop tasks in Figure 4. Results on other tasks are presented in Figure A.13 and A.14. AgentSquare demonstrates a steady convergence trajectory, where more advanced agents are continually emerging during search. In contrast, module-level searching methods including random and Bayesian search lack a clear and insightful search direction.",
+    "score": 0.5179904501660978,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 8
+   },
+   {
+    "text": "Details of the framework codes and examples of the agents defined with this framework can be found in Appendix C.   As shown in Figure 1, the core idea of Meta Agent Search is to have a meta agent iteratively program new agents in code. The algorithm proceeds as follows: (1) The archive is (optionally) initialized with baseline agents such as Chain-of-Thought (Wei et al., 2022) and Self-Refine (Madaan et al., 2024; Shinn et al., 2023). (2) Conditioned on the archive, the meta agent designs a new agent by generating a high-level description of the new idea for an agentic system and then implementing it in code. The design then undergoes two self-reflection (Madaan et al., 2024; Shinn et al., 2023) steps by the meta agent to ensure it is novel. (3) The generated agent is evaluated using validation data from the target domain. If errors occur during evaluation, the meta agent performs a self-reflection step to   4Published as a conference paper at ICLR 2025   refine the design, repeating this process up to five times if necessary. (4) Finally, the agent is added to the archive along with its evaluation metrics, and the process continues with the updated archive until the maximum number of iterations is reached. A pseudocode of the algorithm is provided in Appendix H.",
+    "score": 0.49527477285167554,
+    "source": "046 - Automated Design of Agentic Systems.pdf",
+    "page": 4
+   },
+   {
+    "text": "Explorers will experiment with one new idea and return a summary.   - *Optimizer*: Use to optimize best solutions. Only one optimizer from a given parent solution should be alive at a time. Optimizers experiment with a few successive edits and tweaks to improve a solution.   - How they work: - All search agents frequently commit their recent solutions to their assigned branch.   Their commit messages include evaluated scores. - *Serial search agents* (search agents spawned one after another as each other’s   parent solution) remember work done by their ancestors, so they will try new ways to make progress along a similar direction.   ### Adapting search agent patterns You should constantly think and reflect on current progress to select the right search   agent pattern. Adapt the type of search agent, size of fan-outs, amount of serialization, etc. to current progress. Some examples of patterns:   - *Explorer Fan-out*: Multiple explorers from one parent. Use on plateaus to explore multiple promising parents. More concurrent explorers increases diversity. However, emphasize serializing explorer agents which strategically build on top of sucesses and failures while concurrent explorers are unaware of each other.   - *Serial Explorers*: Select promising explorer parents from prior wave. Launch more explorers using them as parents. Actuate the number of explorers in each fan-out. 1 can be enough. You can add more after they’re complete if not enough.",
+    "score": 0.49271448618913555,
+    "source": "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf",
+    "page": 16
+   },
+   {
+    "text": "• Search Algorithm: The search algorithm defines how ADAS algorithms explore the search space. Since the search space is often very large or even unbounded, the exploration-exploitation trade- off (Sutton & Barto, 2018) should be considered. Ideally, the algorithm can both quickly discover high-performance agentic systems and avoid remaining stuck in a local optimum. Existing ap- proaches include using Reinforcement Learning (Zhuge et al., 2024) or an FM iteratively gener- ating new solutions (Fernando et al., 2024) as search algorithms.   • Evaluation Function: Depending on the application of the ADAS algorithm, we may consider different objectives to optimize, such as performance, cost, latency, or safety of agents. An eval- uation function defines how to evaluate a candidate agent on those objectives. For example, to assess the agent’s performance on unseen future data, a simple method is to calculate the accuracy rate on the validation data for a task, which is commonly adopted in existing works (Zhuge et al., 2024; Fernando et al., 2024).   Although many search space designs are possible and some have already been explored (Section 5), there is an unexplored yet promising approach where we can define the entire agentic system in code and new agents can be automatically discovered by a meta agent programming ever better ones in code.",
+    "score": 0.4884206750930788,
+    "source": "046 - Automated Design of Agentic Systems.pdf",
+    "page": 4
+   }
+  ],
+  "sources": [
+   "163 - Agent2Agent Threats in Safety-Critical LLM Assistants A Human-Centric Taxonomy.pdf",
+   "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+   "046 - Automated Design of Agentic Systems.pdf",
+   "089 - SwarmResearch Orchestrating Coding Agents for Open-Ended Discovery.pdf",
+   "046 - Automated Design of Agentic Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.106,
+   "error": null
+  }
+ ],
+ "ts": 1796158671.383819
+}

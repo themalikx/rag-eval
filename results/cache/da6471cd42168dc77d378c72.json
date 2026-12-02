@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm preparing a project on clinical AI reliability—how does the multi‑agent LLM system's evaluation (semantic consistency and human scores) compare to MIRA's guideline‑adherence performance?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.186,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-41d99ddf-02c0-40fb-b575-9f64eff2915a",
+  "object": "chat.completion",
+  "created": 1796158687,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The context provided does not directly compare the multi-agent LLM system's evaluation (semantic consistency and human scores) to MIRA's guideline-adherence performance. However, it does mention that MIRA demonstrated higher adherence to clinical best practices than both physician cohorts in the study across many of the categories (Fig. 4c). The multi-agent LLM system's evaluation is mentioned in the context of semantic consistency and human scores, but there is no direct comparison to MIRA's guideline-adherence performance. Therefore, based on the provided context, I cannot provide a direct comparison between the two."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1568,
+   "completion_tokens": 129,
+   "total_tokens": 1697
+  },
+  "contexts": [
+   {
+    "text": "Overall agreement was 94.5%. Most importantly, in matched patient cases evaluated by MIRA and by physicians, the LLM judge showed no source-specific bias: across the same patients, its disa- greement rate and its false-positive and false-negative rates (using the human evaluator as reference) did not differ between MIRA- and physician-generated recommendations, indicating no tendency to over- or under-accept AI outputs. All supporting data can be found in Supplementary Data Tables 45–51.   Diagnosis performance evaluations. First, we evaluated the diag- nostic accuracy of MIRA and humans. Since certain diseases can be encoded with different ICD codes that are to be considered correct, we cannot use direct pattern-matching methods to determine the correctness. Therefore, we utilized an evaluator LLM (Diagnosis Evaluator) with few-shot samples and chain-of-thought reasoning to rate whether a response was correct (aligning with the ground truth at the defined level of detail) or inaccurate (either providing an entirely different diagnosis or only a partially correct diagnosis with conflicting details). We provide the full evaluator instructions in Supplementary Information 19. As a complementary exploratory analysis, we also quantified diagnosis-relevant versus non-diagnostic patient utterances and their temporal distribution across dialogues (Supplementary Figs. 2 and 3).",
+    "score": 0.5652651100339043,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 15
+   },
+   {
+    "text": "The whole workflow of MIRA is summarized in Fig. 1 and explained in more detail in Supplementary Information 1. For evaluation, we compared its performance against two physician cohorts: (1) four board-certified physicians; and (2) a separate mixed-seniority cohort with four residents and two board-certified physicians. We found that MIRA performed at or above physician level from both groups on diagnosis and treatment quality, adhered to clinical guidelines, and showed strong medication safety (renal dos- ing, interactions, allergies, QT and opioid risk). Follow-up evaluations demonstrated high recall admission decisions and stable performance under different bias-perturbation scenarios. We hope that, together, our benchmark and the general-purpose, standards-compliant frame- work of MIRA will provide a basis for comparison and iterative improve- ment of AI agents in healthcare and encourage real-world evaluations.   Patient agent robustness and consistency Our emergency department simulations combine clinical decision- making with a conversational history-taking component, in which a patient agent responds to questions from MIRA or human physicians using only information from their HPI. Since accurate history taking   has a huge impact on subsequent clinical decisions, it is crucial that the patient agent: (1) provides stable answers (when clinicians ask semanti- cally equivalent questions in different words); (2) remains faithful to the HPI; and (3) does not reveal diagnostic conclusions prematurely, including under adversarial prompting (Fig. 2).",
+    "score": 0.5603047575129282,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "Per-diagnosis, micro-averaged precision for proce- dure ordering is summarized in Extended Data Fig. 8 as the difference in precision between MIRA and each physician cohort. Precision was higher for MIRA in cholecystitis, whereas for the remaining diagnoses precision was broadly comparable between MIRA and both human cohorts, indicating similar performance in avoiding non-indicated procedures. Together, our findings demonstrate that MIRA not only reliably recommends clinically valid therapeutic interventions on ICD level aligned closely with established clinical practice, but also that it requests a larger fraction of the reference procedures than the phy- sicians in our experiments; at least when evaluated under the same conditions (summarized in Supplementary Data Tables 23 to 26).   Guideline alignment of MIRA decisions Moreover, to foster trust when deployed in real hospital settings, AI agents must also demonstrate that their decisions align with estab- lished, current medical best practices. To assess this, we evaluated adherence of MIRA to clinical guidelines for medication prescribing across multiple therapeutic categories. Each prescription was assessed on a per-patient and per-drug basis according to the relevant guide- line, with an example shown in Supplementary Fig. 7. Overall, MIRA demonstrated higher adherence to clinical best practices than both physician cohorts in our study across many of the categories (Fig. 4c).",
+    "score": 0.5488015773041854,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 6
+   },
+   {
+    "text": "He first benchmarked the diagnostic LLM-evaluator against a sub- set of n = 200 cases and observed high concordance (96.5%). The few discordant cases largely reflected differences in label granularity, for example, ‘possible lung infection or tumor progression’ versus ‘pneumonia’, which could be considered acceptable in the emergency department context where a provisional working diagnosis could suf- fice to initiate appropriate care and admission. Most importantly, in a paired analysis of 37 patients, each with both a MIRA-sourced and a human-sourced diagnosis, we found no evidence of source-type asym- metry (McNemar’s exact test, P = 1.00), meaning there was no direction of the LLM-evaluator to falsely favour either human- or AI-generated responses, although the small number of discordant pairs due to high overall agreement might limit power to detect differences. Second, for the medication-structuring step enabling comparison of admis- sion prescriptions between MIRA and physicians, 466 pre-admission medication entries, structured by the Pre-Admission MedicationArticle Standardizer were compared to the free-text notes from the dataset. Please note that downstream analyses after this step were deterministic (and non-AI-dependent).",
+    "score": 0.5422669803545573,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 14
+   },
+   {
+    "text": "Please note that downstream analyses after this step were deterministic (and non-AI-dependent). Each entry was assessed for correctness in drug name, dose (value and unit), period (value and unit), frequency, and route and counted as correct only if all attributes matched, and wrong if any mismatched. Item-level agreement was 97.4% (454 out of 466); 12 out of 466 were rated as ‘incorrect’, largely due to the model inferring missing values (for example, inferring a plausible route where route of administration was absent in the data) or intrinsic text ambigu- ity (conflicting dosage instructions in the ground-truth in MIMIC-IV). Only one case had one or more than one medication missing during normalization. Third, for procedure match evaluation we observed perfect concordance between the LLM as a judge and the physician, with McNemar’s exact two-sided test (P = 1.0) and Cohen’s κ = 1.0, indicat- ing complete agreement. Finally, to evaluate the Guideline Adherence Evaluator LLM, we assessed guideline adherence manually on n = 112 patient cases with 256 metrics independently by the board-certified physician. Overall agreement was 94.5%.",
+    "score": 0.5422449323440429,
+    "source": "083 - Towards autonomous medical artificial intelligence agents.pdf",
+    "page": 15
+   }
+  ],
+  "sources": [
+   "083 - Towards autonomous medical artificial intelligence agents.pdf",
+   "083 - Towards autonomous medical artificial intelligence agents.pdf",
+   "083 - Towards autonomous medical artificial intelligence agents.pdf",
+   "083 - Towards autonomous medical artificial intelligence agents.pdf",
+   "083 - Towards autonomous medical artificial intelligence agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.186,
+   "error": null
+  }
+ ],
+ "ts": 1796158687.273676
+}

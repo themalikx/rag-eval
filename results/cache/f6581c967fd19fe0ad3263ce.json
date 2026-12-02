@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "How many persona agents does MatrAIx simulate?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.71,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-cd114484-28c3-4429-bf3f-bec347ea523c",
+  "object": "chat.completion",
+  "created": 1796158720,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "MatrAIx simulates 8.3 billion persona agents."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1683,
+   "completion_tokens": 15,
+   "total_tokens": 1698
+  },
+  "contexts": [
+   {
+    "text": "https://huggingface.co/datasets/MatrAIx2026/MatrAIx_Persona_1M        https://huggingface.co/datasets/MatrAIx2026/MatrAIx_Persona_1MMatrAIx: Simulating the World with 8.3 Billion Persona Agents 3   Real-Human Persona   Synthetic Generation   Shared Persona Schema   Background Psychology Capability   Behavior Lifestyle Preference   1290 Dimentions   Persona 8B   Build the Persona Population Simulated-user Evaluation Infrastructure   Application Tasks and Products   Sample from Persona Cohort   Playground   1 Survey   “$12.99 to $16.24, would you still buy?”   2 Chatbot   “I am seeking for help in nutrition.”   3 Web App4   “Help me find a good laptop”   “Buy Stocks, search for news”   ...   Task  Reports   Personal and Population Level Findings   Telemetry   Figure 1: Overview of the MatrAIx simulated-user evaluation framework. Evaluators describe the target audience, and MatrAIx retrieves matching personas from Persona 8B to form an evaluation cohort. The four environments define how these persona agents interact, while MatrAIx Applications provides the task specifications they execute. Shared telemetry and task-owned verification preserve the evidence needed for subgroup and population-level reporting.",
+    "score": 0.6961414191612606,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "A separate line of work uses agents as simulated participants rather than as the systems under test. Generative Agents (Park et al., 2023), SOTOPIA (Zhou et al., 2024b), Concordia (Vezhnevets et al., 2023), OASIS (Yang et al., 2024), and AgentSociety (Piao et al., 2025) give agents persistent identities, memories, and relationships to support social interaction. MatrAIx adopts this participant role for simulated users and uses them to evaluate a fixed target. Unlike an agent benchmark, the target need not be an agent: it may be a website, application, survey, or other digital product. MatrAIx varies the simulated-user population under a declared sampling design while holding that target fixed.   3 Persona 8B: A Population-Scale Persona Dataset   3.1 Representation and Schema   Persona 8B is the population-scale persona dataset that powers the MatrAIx simulated-user evaluation infrastructure. It is not designed to reconstruct identifiable people. Instead, it provides a shared schema for describing human variation, querying records, and sampling evaluation cohorts. Persona 8B contains 8.3 billion persona records. A record becomes a persona agent when it is paired with a model. Evaluations then assign sampled persona agents to an agent interface and task.",
+    "score": 0.6286672313869569,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 5
+   },
+   {
+    "text": "Offline evaluations are more scalable but often abstract away human diversity and interactive behavior. We there- fore introduce MatrAIx, a population-scale simulated-user evaluation infrastructure for testing AI systems and digital products with heterogeneous users. MatrAIx has three core components: First, Persona 8B contains 8.3 billion persona records represented through a schema of 1,290 categorical dimensions. Records are either sam- pled from a dependency graph that preserves correlated attributes or derived from human-authored profiles. We release a quality-filtered coreset of approximately 1 million personas, comprising 599,847 human-grounded and 400,000 synthetic records. Second, the MatrAIx Playground provides four environments in which diverse users evaluate and interact with digital products: Survey, AI Chatbot, Web, and App. Third, MatrAIx provides 1,010 application tasks spanning more than 25 domains, including Commerce, Software, Finance, and Healthcare. We conducted 18,189 evaluation trials across eight representative tasks. Persona agents were powered by three large language models: Claude Opus 4.8, GPT 5.5, and Claude Haiku 4.5. The resulting feedback captures how deci- sions and preferences vary across persona backgrounds, including hesitation after a price increase, willingness to continue after an AI assistant fails, and latency tolerance.",
+    "score": 0.6222663675237292,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 1
+   },
+   {
+    "text": "Interpretation. The persona-agent model is part of the evaluation configuration and should be reported with each result. Important findings should be checked with more than one model before they guide product decisions. The present studies validate execution, persona adherence, and source-grounded extraction quality; Appendix M discusses the remaining validation scope.   7 Conclusion   AI systems and digital products serve people with different goals, capabilities, preferences, and constraints, yet many evaluations represent only a generic user. MatrAIx provides an end-to-end infrastructure built from three components: Persona 8B, with approximately 8.3 billion records under a shared schema; theMatrAIx Playground, which runs persona agents in Survey, AI Chatbot, Web, and App environments; and MatrAIx Applications, a library of 1,010 versioned tasks across more than 25 domains. In this paper, we completed 18,189 trials over eight representative application tasks using three persona-agent models. In the controlled adherence study, assigned behaviors were expressed or correctly suppressed in 366 of 400 trials (91.5%). The extraction study also found strong support for human-grounded persona records: six human raters assigned a mean quality score of 4.135 out of 5 on the source-matched subset. These results support using MatrAIx for pre-deployment screening, subgroup analysis, stress testing, and comparison across product versions.",
+    "score": 0.6201922870764637,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 11
+   },
+   {
+    "text": "MatrAIx: Simulating the World with 8.3 Billion Persona Agents   Organizers Xiaomin Li1† & Yuexing Hao2†   Contributors Jianheng Hou3, Jintao Huang4, Qianfeng Wen5, Shirley Huang1,6, Yifan Liu5, Xiaoyi Liu7, Yilan Fan8, Yijun Wang1, Koutian Wu9, Ruoqi Gao11, Muhammad Ahmed Mohsin11, Jing Tang12, Brihi Joshi3, Heming Liu13, Zheyuan Deng7,   Zonglin Di10, Sankalp Jajee14, Jiuyao Lu36, Zhiwei Zhang15, Saksham Kapoor16, Ishan Gupta17, Yunhan Zhao18, Chanwoo Park2, Yucheng Lu1,39, Bing Hu19, Weihang Xiao20, Aravind Mohan22, Hanwen Xing3, Runyu Zhang2, Mihir Kulshreshtha20, Yuanda Xu23, Qianyu Zhu2, Dianzhuo Wang1, Yuxin Xiao2, Bowen Jiang24, Yongye Su25, Wenhao Chai23, Zuxin Liu26, Lawrence Yunliang Chen21, Xuandong Zhao21, Ethan Ye26, Shivam Patel26, Jason Xie10, Alex Martin Richmond2, Weixiang",
+    "score": 0.6185764937764492,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 1
+   }
+  ],
+  "sources": [
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.71,
+   "error": null
+  }
+ ],
+ "ts": 1796158720.633873
+}

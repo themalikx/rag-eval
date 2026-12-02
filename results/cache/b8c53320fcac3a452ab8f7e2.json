@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, quick one—why does the 'Emergent Abilities' paper go with BERTScore instead of BLEURT when they’re checking non‑instruction‑tuned models?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.177,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-e21baa97-7b6c-415b-a899-636d51bc5174",
+  "object": "chat.completion",
+  "created": 1796158672,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper chooses BERTScore over BLEURT because BLEURT is trained to assess the fluency of the output text, which is not the focus of their study. Additionally, BLEURT is computationally resource-intensive. The paper's focus is on evaluating the models' performance on specific tasks, and BERTScore is more suitable for this purpose as it directly measures the semantic similarity between the model's output and the correct response."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1620,
+   "completion_tokens": 90,
+   "total_tokens": 1710
+  },
+  "contexts": [
+   {
+    "text": "Our focus was identifying instances where BERTScore accuracy failed to recognise correct responses (false negatives). Notice that false posi- tives would not lead to an underestimation of model performance, and so have a lesser impact on our ability to identify emergence. A comprehensive description of the analysis is included in Appendix B.3. Our findings reinforce the notion that limita- tions – inherent to all automatic evaluation – do not detract from the overall validity of our results.   Similarly, we perform other checks for potential aspects of our experimental setup that could lead to confounding effects in our results. These include manual analysis of model outputs to ensure the our prompts were interpreted correctly (Appendix B.3), and the use of shortened outputs to enable easier evaluation (Appendix B.2).   Finally, to ensure generalisability of our results, we extend our analysis to the LLaMA, Falcon, and T5 model families. Across each of these cases, a consistent pattern emerges: either task perfor-   5102Figure 1: Performance of non-instruction-tuned GPT models in the zero-shot setting. Grey background indicates tasks that are not previously identified as emergent. Tasks that require the output of a number or a coded string are evaluated using exact match accuracy. Note the consistent lack of “emergence”, see text for details.",
+    "score": 0.5104424246947387,
+    "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+    "page": 5
+   },
+   {
+    "text": "We opt for BERTScore over alternatives like BLEURT (Sellam et al., 2020) because the latter are additionally trained to assess the fluency of the output text, a factor which is not our focus, and one that renders them computationally resource- intensive. For tasks that require the output of a number or a coded string (i.e., Modified arithmetic, GSM8K, and Codenames), we limit our evaluation to exact matching, as measuring semantic simi- larity between numbers or coded strings does not accurately reflect their proximity.   Additionally, given that recent work has indi- cated that emergence might be a result of discrete evaluation metrics (Schaeffer et al., 2023), we also include string edit distance. Our investigation re- veals that the the lack of emergence is consistent across the metrics we use, and thus we do not use continuous metrics in our analysis. Overall, we evaluate using exact match accuracy, BERTScore accuracy, and string edit distance.   2.5 Control for Bias and Manual Evaluation In order to ensure that our evaluation is fair, we identify potential biases that could influence our findings and design our experiments to mitigate such biases.",
+    "score": 0.5047948423671501,
+    "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+    "page": 4
+   },
+   {
+    "text": "As such, we find no func- tional linguistic abilities emergent in davinci, the non-instruction-tuned 175B GPT model in the ab- sence of ICL.   3.1 Experimental Integrity and Generalisability   To validate our experimental framework, partic- ularly the use of BERTScore accuracy and our modifications to prompts, we conduct validity tests. These involve the evaluation of instruction-tuned models with in-context examples included in the prompts, referred to as the few-shot setting, thereby enabling ICL in line with the experimental designs of prior work. The results of these tests replicated previous findings, confirming that our experimental framework does not hinder the potential for detect- ing emergent abilities.   Since our findings rely on the use of LLMs that have not been instruction-tuned, we verify that the observed lower performance on tasks does not stem from the automatic metric (BERTScore) failing to evaluate model responses adequately. Specifically, if the model generates an answer that is correct, but does not align with the correct target option, BERTScore accuracy might fail to provide a reli- able assessment. To this end, we conducted a post- hoc analysis by manually examining a subset of 50 outputs of non-instruction-tuned models from each task. Our focus was identifying instances where BERTScore accuracy failed to recognise correct responses (false negatives).",
+    "score": 0.5035588277570346,
+    "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+    "page": 5
+   },
+   {
+    "text": "We utilise the previously-introduced BERTScore accu- racy for all scenarios and evaluate models across the same 22 selected tasks previously outlined in Table 2. In this setup, unlike the previous one, we only make use of non-instruction-tuned models in the setting wherein we provide examples in-context (few-shot), thereby eliminating concerns about the models’ comprehension of task requirements.   4.1 Comparative Analysis of Initial Tasks   In discerning the more plausible explanation under- lying the performance of instruction-tuned LLMs, our experiments are designed to yield differing out- comes based on whether models exhibit functional linguistic abilities or rely predominantly on ICL.   Specifically, we draw a comparison between the tasks that GPT-J (non-instruction-tuned, 6.7B) can successfully address in the few-shot setting, and those that can be solved by Flan-T5-large (instruction-tuned, 770M) in the zero-shot setting. The choice of these models is also based on the observation that there is no change in the model’s performance between the zero-shot and few-shot settings for Flan-T5-large, indicating that it is too   small for explicit ICL. On the other hand, we ob- serve that there is a boost in performance across tasks in the few-shot setting for GPT-J, which indicates that it is capable of ICL.",
+    "score": 0.49297804032512565,
+    "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+    "page": 7
+   },
+   {
+    "text": "The first 8 tasks are not previously identified to be emergent. For each task, we manually determine how many of 50 examples can be solved through memorisation (Memorisable). For a task to be Emergent, models must perform above the baseline (> Random Baseline) and the performance of the larger models must not be predictable based on that of smaller models (Predictable). This table is based on the zero-shot performance of the non-instruction-tuned 175B GPT-3 model davinci. * indicates that the increase above the random baseline is less than 5%.   mance is predictable based on smaller model per- formance, or the performance is below the baseline. Overall, our analysis indicates that our experimen-   tal settings do not adversely affect our capacity to identify emergent abilities and our findings are generalisable across various model families.   51034 Instruction-Tuning as Implicit In-Context Learning   The remarkable performance of instruction-tuned models cannot be solely attributed to their pre- training objective, which is to predict the next most probable token. This observation has led to the conjecture that models gain emergent functional linguistic abilities, such as reasoning (Wei et al., 2022c). Nevertheless, LLMs exhibit several limita- tions that are at odds with this view: namely, their known sensitivity to minor prompt variations and their tendency to hallucinate.",
+    "score": 0.48757806466927595,
+    "source": "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+    "page": 6
+   }
+  ],
+  "sources": [
+   "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+   "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+   "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+   "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf",
+   "179 - Are Emergent Abilities in Large Language Models just In-Context Learning.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.177,
+   "error": null
+  }
+ ],
+ "ts": 1796158672.356802
+}

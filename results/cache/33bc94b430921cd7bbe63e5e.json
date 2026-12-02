@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "In the LMNMC paper, why do the authors say a simple linear embedding works for climate and material science numbers but need something more complex for astronomy data?"
+ },
+ "status": 200,
+ "latency_s": 0.518,
+ "error": null,
+ "json": {
+  "query": "In the LMNMC paper, why do the authors say a simple linear embedding works for climate and material science numbers but need something more complex for astronomy data?",
+  "contexts": [
+   {
+    "text": "Bottom: In astronomy, a negatively signed value may not indicate it is semantically opposite to its positive counterpart, such as in measuring velocities within galactic disks.   ilar, despite the physical equivalency on opposite sides of the galactic disk, as the magnitude is opposite.   The behaviours these models exhibit in embedding nu- merical values is therefore crucial before application. A model which embeds strictly linearly is useful in the climate and material science examples, but would require more com- plex treatment where magnitude does not necessarily imply dis-similarity.   Since other recent works have highlighted representa- tional space as critical for arithmetic (Maltoni and Ferrara 2024; Zhu, Dai, and Sui 2024), a plethora of methods have attempted to understand the semantics of the LLM embed- ding space. The current literature is heavily focused on the representation and processing of integers within specific arithmetic or reasoning tasks (Levy and Geva 2024; Kan- tamneni and Tegmark 2025). Some studies have attempted to reframe numerical representations to improve LLM per- formance (Schwartz et al. 2024; Zhang-Li et al. 2024), while others have brought attention to the connections to human cognition (Shah et al. 2023; AlquBoj et al. 2025).",
+    "score": 0.4759455014949098,
+    "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+    "page": 2
+   },
+   {
+    "text": "It is commonly un- derstood that LLMs perform better which shorter prompts, or focus on a specific parts of the prompt when it is too long   Copyright © 2025, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved.   (Hengle et al. 2024). That said, when inserting decimal num- bers in LLM prompts, users tend to include arbitrary num- ber of decimal places, thereby prolonging the size of length of the prompt. Knowing how well LLMs represent numbers based on their precision stands to empower both users and practitioners.   The same models are also applied in scientific domains. In some works embedding models are used as-is; Peikos, Kasela, and Pasi (2024) and Amugongo et al. (2025) use multiple models for medical document retrieval, both appli- cations that require a complex understanding of numerical values. Other works fine-tune over domain-specific data be- fore using a model’s embeddings, such as Lin et al. (2024) for geoscience applications and Choudhary (2024) for mate- rial property prediction and retrieval. Again, these works as- sume that LLMs are capable of usefully understanding con- tinuous numerical values, despite significant differences in properties or semantic meaning across a range of numerical values.",
+    "score": 0.470368247308293,
+    "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+    "page": 1
+   },
+   {
+    "text": "The key finding is that embedding models exhibit a fun- damental trade-off between preserving numerical informa- tion and introducing extraneous variation. While the primary component of variation in embeddings does correlate with numerical values, the majority of the embedding space en- codes information unrelated to the numerical content. This suggests that current embedding models, despite their suc- cess in many natural language processing tasks, may not be optimal for applications requiring precise numerical under- standing.   Future work should focus on developing embedding ar- chitectures specifically designed for numerical data, poten- tially through specialized pretraining objectives or architec- tural modifications that better isolate numerical information from other sources of variation. Additionally, investigating techniques for denoising numerical embeddings or identify- ing the most relevant dimensions for numerical tasks could improve the practical utility of existing models for quantita- tive applications.   References AlquBoj, H.; AlQuabeh, H.; Bojkovic, V.; Hiraoka, T.; El- Shangiti, A. O.; Nwadike, M.; and Inui, K. 2025. Number Representations in LLMs: A Computational Parallel to Hu- man Perception. arXiv:2502.16147. Amugongo, L. M.; Mascheroni, P.; Brooks, S.; Doering, S.; and Seidel, J. 2025.",
+    "score": 0.45665924839705874,
+    "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+    "page": 7
+   },
+   {
+    "text": "Figure 6). The introduction of negative values consistently degrades performance metrics, indicating that models strug- gle with the concept of negative numbers more than might be expected. This limitation suggests caution when using em- beddings for datasets containing both positive and negative values.   Third, embedding models introduce systematic noise into numerical representations, with those based on large lan- guage models being particularly prone to this issue. The low explained variance ratios demonstrate that much of the em- bedding space is devoted to capturing information orthog- onal to the numerical content itself. This noise may inter- fere with applications requiring precise numerical relation- ships, such as mathematical reasoning or quantitative analy- sis tasks.   Conclusion We have conducted a comprehensive evaluation of numer- ical precision in LLM embedding models, examining how well these systems encode scalar values across different ranges and precisions. Our analysis reveals that while em- bedding models can preserve numerical information suffi- ciently for linear reconstruction, they introduce substantial noise that limits their effectiveness for precise numerical ap- plications.   The key finding is that embedding models exhibit a fun- damental trade-off between preserving numerical informa- tion and introducing extraneous variation. While the primary component of variation in embeddings does correlate with numerical values, the majority of the embedding space en- codes information unrelated to the numerical content.",
+    "score": 0.45663682611416234,
+    "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+    "page": 7
+   },
+   {
+    "text": "The high-dimensional embedding spaces capture not only the intended numerical information but also artifacts from the models’ pretraining on diverse text corpora. These artifacts manifest as spurious dimensions of variation that obscure the underlying numerical structure.   Implications Our findings have several practical implications for applica- tions utilizing LLM embeddings for numerical data. First, numerical understanding appears to degrade significantly with increasing precision, suggesting that simply rounding numbers to fewer decimal places may improve performance in downstream tasks. This finding is particularly relevant for applications requiring numerical reasoning or similarity computation over quantitative data.   Second, the signs of numbers have substantial impact on embedding quality across all tested models. The principal component of variation for all models, with mixed sign val-Table 3: Metrics for linear models and principal components over a dataset of numbers of varying integer places with mixed signs.   Model Provider Linear R2 PCA R2 PCA Variance Min Max Min Max Min Max   gemini-embedding-001 Google 0.48 ± 0.08 0.99 ± 0.01 -0.03 ± 0.02 0.72 ± 0.02 0.02 ± 0.00 0.10 ± 0.00 text-embedding-3-large OpenAI 0.91 ± 0.02 1.00 ± 0.00 0.69 ± 0.03 0.84 ± 0.02 0.10",
+    "score": 0.45541669887867464,
+    "source": "030 - Language Models Do Not Embed Numbers Continuously.pdf",
+    "page": 6
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.518,
+   "error": null
+  }
+ ],
+ "ts": 1796158662.06999
+}

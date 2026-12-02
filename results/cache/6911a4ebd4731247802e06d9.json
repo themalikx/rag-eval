@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "I'm preparing a project on memory decay in game AI—what symbol does LARP use to denote the importance level in its forgetting decay formula?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.771,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-af17b5eb-3120-4c9b-b309-52e616f74bf7",
+  "object": "chat.completion",
+  "created": 1796158649,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The symbol λ represents the importance level in LARP's forgetting decay formula."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1650,
+   "completion_tokens": 17,
+   "total_tokens": 1667
+  },
+  "contexts": [
+   {
+    "text": "In this work, the two concepts are implemented as the same module, collectively referred to as working memory. In our architecture, it exists as a data cache from which information is extracted and dropped into the prompt’s context. Its extraction process is further explained in more detail in the memory processing and decision-making sections.   3.3 Memory Processing   The memory processing module primarily handles the processing of memories that have been stored and are about to be stored. The three main stages of memory are encoding, storage, and recall [Melton, 1963]. Specifically, perceived input information is encoded and transformed into content in long-term memory, enabling it to be recalled in the space of long-term memory. In LARP, we simulate this procedure by processing all structured observational information provided in the game, combining it with retrieved content, and storing it in the working memory. This information serves as an input for a series of logic processing units in the decision-making module, continuously updating the content in the working memory. Once the length of working memory reaches a cer- tain threshold, reflection is triggered, during which ineffective memories are filtered out, and the processed natural language memories and symbolic language memories are separately stored as episodic memory and semantic memory.   The core of memory encoding is the language transformation system.",
+    "score": 0.47566204971101994,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 5
+   },
+   {
+    "text": "The calculation formula is as follows:   σ = αλN(1 + βt)−ψ (1)   Here, λ represents the importance level, given by a scoring model. N stands for the number of retrievals of this memory, and t is the elapsed time after the last retrieval. ψ is the rate of forgetting for each character. α and β are   5Figure 3: Detail control flow of recall psychological process. First conduct self-asking about the observation to get self-ask questions. Using the self-ask questions as queries, different methods of retrieval are undertaken. 1. Generate predicate logic statements in logic programming language and probabilistic programming language based on queries. 2. Conducting a vector similarity search after extracting keywords from the queries. 3. Searching for question-answer pairs based on sentence similarity between queries and the questions of question-answer pairs. Qself−ask means the self-ask questions which were used as queries,Qlogic stands for predicate logic query statements,Qkey is the extracted keywords, Q′A stands for the question-answer pairs.   the scaling parameters for importance and time, respectively. Through multiple rounds of memory reconstruction and forgetting processes, our cognitive architecture can ultimately simulate instances of memory distortion.   3.4 Decision Making   The decision-making module produces final decisions under the joint effect of observation and working memory. The core section of the decision-making module is an ordered cluster of programmable units.",
+    "score": 0.4682449082754726,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 5
+   },
+   {
+    "text": "Working memory acts as a temporary cache with limited space for memory. The memory processing module is the most important unit of the cognitive architecture. The decision-making module then derives agents’ subsequent actions based on the retrieved information.   3.1 Long-Term Memory   In cognitive science, long-term memory (LTM) is comprised of two types of memory: declarative memory and procedural memory. Declarative memory is further divided into semantic memory and episodic memory [Laird,   3Figure 2: Cognitive Workflow of LARP. This represents a cycle: Information from long-term memory and observation is processed in the memory processing module and transmitted to the working memory module. The information in the working memory module, together with the observed information, is inputted into the decision-making assistant, which finally generates a decision or dialogue. Memory processing has three main stages: encoding, storage, and recall. Encoding is the process of transforming information into a form that can be stored in memory. Storage is the process of maintaining information in memory. Recall is the process of retrieving information from memory.   2019, Tulving et al., 1972]. Semantic memory refers to general knowledge memories acquired through conceptual and factual knowledge about the world. In the context of the open-world game, it can be considered the part that encapsulates the game rules and memories consistent with the relevant worldview. We divided semantic memory into two parts in the system.",
+    "score": 0.461389279493965,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 3
+   },
+   {
+    "text": "Usually, there are three commonly used criteria for information extraction, that is, the recency, relevance, and importance [20]. Memories that are more recent, relevant, and important are more likely to be extracted. Formally, we conclude the following equation from existing literature for memory information extraction:   m∗ = arg max m∈M   ( αsrec(q,m) + βsrel(q,m) + γsimp(m)   ) ,   (1) where q is the query, for example, the task that the agent should address or the context in which the agent is situated. M is the set of all memories. srec(·), srel(·) and simp(·) are the scoring functions for measuring the recency, relevance, and importance of the memory m, with higher scores indicating more recent, more relevant, and more important memo- ries respectively. These scoring functions can be implemented using various methods, for example, srel(q,m) can be calculated using vector similarity measures between query and memory embeddings. It should be noted that simp only reflects the charac- ters of the memory itself, thus it is unrelated to the query q. α, β and γ are balancing parameters. By assigning them with different values, one can obtain various memory reading strategies.",
+    "score": 0.4343939240627988,
+    "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+    "page": 8
+   },
+   {
+    "text": "By assigning them with different values, one can obtain various memory reading strategies. For example, by setting α = γ = 0, many studies [16,30,38,41] only consider the relevance score srel for memory read- ing. By assigning α = β = γ = 1.0, [20] equally weights all the above three metrics to extract infor- mation from memory. • Memory Writing. The purpose of memoryLei Wang et al. A Survey on Large Language Model based Autonomous Agents 9   writing is to store information about the perceived environment in memory. Storing valuable informa- tion in memory provides a foundation for retrieving informative memories in the future, enabling the agent to act more efficiently and rationally. During the memory writing process, there are two poten- tial problems that should be carefully addressed. On one hand, it is crucial to address how to store information that is similar to existing memories (i.e., memory duplicated). On the other hand, it is important to consider how to remove informa- tion when the memory reaches its storage limit (i.e., memory overflow). In the following, we discuss these problems more in detail. (1) Memory Dupli- cated. To incorporate similar information, people have developed various methods for integrating new and previous records. For instance, in [16], the successful action sequences related to the same sub- goal are stored in a list.",
+    "score": 0.4341337279240783,
+    "source": "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+    "page": 8
+   }
+  ],
+  "sources": [
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "008 - A Survey on Large Language Model based Autonomous Agents.pdf",
+   "008 - A Survey on Large Language Model based Autonomous Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.771,
+   "error": null
+  }
+ ],
+ "ts": 1796158649.8394089
+}

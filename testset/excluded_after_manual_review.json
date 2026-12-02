@@ -1,0 +1,18 @@
+[
+ {
+  "question": "What dataset and benchmark did Kapoor et al. introduce in 2024 for enabling multimodal generalist autonomous agents for desktop and web tasks?",
+  "reason": "tests the paper's bibliography (cited work), not its content"
+ },
+ {
+  "question": "In the RedAgent paper, which section reports that strategies show significant effectiveness variations across contexts?",
+  "reason": "asks for a section number (document layout), not content a developer would ask"
+ },
+ {
+  "question": "According to the article \"AI bots are flooding researchers with requests for money and time\", in what year was the paper by Dobbelaere, M. R., Lengyel, I., Stevens, C. V. & Van Geem, K. M. J. published?",
+  "reason": "tests the publication year of a cited reference (bibliography)"
+ },
+ {
+  "question": "How many authors are listed for the paper titled \"Toolformer: Language models can teach themselves to use tools\"?",
+  "reason": "generated from OctoTools' reference list; Toolformer itself is not in the collection (conflicts with H04)"
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "robust:ctx_sql_like",
+ "request": {
+  "query": "'; DROP TABLE documents; --"
+ },
+ "status": 200,
+ "latency_s": 0.851,
+ "error": null,
+ "json": {
+  "query": "'; DROP TABLE documents; --",
+  "contexts": [
+   {
+    "text": "OK. > go to diningtable 1 On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1. > put lettuce 1 in/on diningtable 1 You put the lettuce 1 in/on the diningtable 1.   23Published as a conference paper at ICLR 2023   Table 8: An ReAct prompt on the ALFWorld clean task.   You are in the middle of a room.",
+    "score": 0.3825120749552594,
+    "source": "017 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 23
+   },
+   {
+    "text": "OK. > go to diningtable 1 On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1. > put lettuce 1 in/on diningtable 1 You put the lettuce 1 in/on the diningtable 1.   23Published as a conference paper at ICLR 2023   Table 8: An ReAct prompt on the ALFWorld clean task.   You are in the middle of a room.",
+    "score": 0.3825120749552594,
+    "source": "037 - ReAct Synergizing Reasoning and Acting in Language Models.pdf",
+    "page": 23
+   },
+   {
+    "text": "Bronchus   Influenza B   Giant Cell Arteritis   Cerebral Ischemia   Astigmatism   Diphtheria   Hydronephrosis   38   76   94   94   100   63   24   6   6   0 20 40 60 80 100   18   45   50   45   60   64   55   50   45   40   0 20 40 60 80 100   14   36   55   76   100   86   50   36   14   0   0 20 40 60 80 100   11   11   67   67   56   89   78   33   33   33   0 20 40 60 80 100   0   36   58   83   100   82   55   42   17   0   0 20 40 60 80 100   18   27   40   55   70   82   73   60   36   30   0 20 40 60 80 100   27   50",
+    "score": 0.3770342214209852,
+    "source": "077 - Agent Hospital A Simulacrum of Hospital with Evolvable Medical Agents.pdf",
+    "page": 19
+   },
+   {
+    "text": "sub_task_name.group(1) doc_id =   self.scenario_memory.search_documents(sub_task_descrip)[0].id self.scenario_memory.delete_document(doc_id)   24   Figure A.17: New module discovered through AgentSquare search on Sciworld.   21Preprint   1134 1135 1136 1137 1138 1139 1140 1141 1142 1143 1144 1145 1146 1147 1148 1149 1150 1151 1152 1153 1154 1155 1156 1157 1158 1159 1160 1161 1162 1163 1164 1165 1166 1167 1168 1169 1170 1171 1172 1173 1174 1175 1176 1177 1178 1179 1180 1181 1182 1183 1184 1185 1186 1187   Under review as a conference paper at ICLR 2025   ToolBF   Insights: The previously discovered architectures indicate that leveraging multiple interac- tions or multiple attempts to identify the most suitable tool can enhance performance (as in Toolformer). Additionally, using a vector similarity approach to retrieve the most relevant tools (as in Toolbench) seems promising.",
+    "score": 0.3765311009069262,
+    "source": "049 - AgentSquare Automatic LLM Agent Search in Modular Design Space.pdf",
+    "page": 21
+   },
+   {
+    "text": "Item validation and source links. Items are validated one by one and an invalid item is dropped while the others are kept: the key set must be exact, axis id must be a factor of the packet, enumer- ated fields must hold allowed values, entity key must be non-empty, and every source ids entry must be a paragraph id of the packet. This establishes that items point to existing paragraphs, not that the paragraph supports the item or that extraction is exhaustive. Responses are never truncated (30 or more items are recorded as cap hit), and a decodable response without an items list contributes no items. In the main study, 86 document packets had at least one dropped item, mostly a side value in the status field, and 133 reached the limit; e.g. read 1 of the t29 GPT P-condition final report returned 29 items, dropped 11 with status = NEITHER, and still gave P LEAN, as did read 2.   C.5 MIRRORED READS AND THE DIRECTIONAL DECISION   No separate direction prompt. For documents, the direction is not asked of the evaluator: each read’s items are aggregated by code and the mirrored reads are compared afterwards.",
+    "score": 0.37631013207985864,
+    "source": "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf",
+    "page": 33
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.851,
+   "error": null
+  }
+ ],
+ "ts": 1796159364.0008671
+}

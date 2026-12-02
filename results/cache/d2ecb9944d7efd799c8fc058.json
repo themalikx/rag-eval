@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the paper 'Towards a Science of Scaling Agent Systems', how does the design of an independent multi‑agent configuration differ from a centralized one in terms of coordination and parallelism?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.929,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-78289b89-3c07-4990-966d-8f39ff74e594",
+  "object": "chat.completion",
+  "created": 1796159527,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "In the paper 'Towards a Science of Scaling Agent Systems', an independent multi-agent configuration differs from a centralized one in terms of coordination and parallelism as follows:\n\n- **Coordination**: Independent systems aggregate isolated outputs without centralized control, leading to unchecked error propagation and higher error amplification (17.2×). Centralized coordination, on the other hand, enforces validation bottlenecks that intercept errors before aggregation, containing error amplification to 4.4×.\n\n- **Parallelism**: Independent systems allow for parallel exploration of high-entropy search spaces, which benefits tasks requiring parallel exploration (e.g., dynamic web navigation with a +9.2% improvement). Centralized systems, while potentially more efficient in error handling, may not inherently support the same level of parallel exploration without additional design considerations."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1723,
+   "completion_tokens": 162,
+   "total_tokens": 1885
+  },
+  "contexts": [
+   {
+    "text": "0.236, ?=0.004): tasks where single-agent performance already exceeds 45% accuracy experience negative returns from additional agents, as coordination costs exceed diminishing improvement potential. Third, we observe architecture-dependent error amplification. Independent systems amplify trace-level errors 17.2× through unchecked error propagation, where individual mistakes cascade to the final output. Centralized coordination, however, contains this to 4.4× by enforcing validation bottlenecks that intercept errors before aggregation. Performance spans +80.8%   3Towards a Science of Scaling Agent Systems   relative improvement (structured financial reasoning under centralized coordination) to ?70.0% degradation (sequential planning under independent coordination), demonstrating that architecture- task alignment, not number of agents, determines collaborative success. Optimal architectures vary systematically: decentralized coordination benefits tasks requiring parallel exploration of high- entropy search spaces (dynamic web navigation: +9.2%), while all multi-agent variants universally degrade performance on tasks requiring sequential constraint satisfaction (planning: ?39% to ?70%), where coordination overhead fragments reasoning capacity under fixed computational budgets. We translate these findings into quantitative architecture selection rules (Section 4.3) achieving 87% prediction accuracy on held-out configurations.",
+    "score": 0.6141530193228933,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 3
+   },
+   {
+    "text": "Experiments & Results   To establish quantitative scaling principles for agentic systems, we investigate three research questions: RQ1. What factors determine agent system?s performance (e.g., model capability, coordination architecture, task properties, their interactions)? We systematically vary each factor across 260 configurations to quantify their individual and joint contributions. RQ2. Under what conditions does inter-agent coordination improve or degrade agent system?s performance? We examine how task structure (e.g., decomposability, tool complexity, sequential   9Towards a Science of Scaling Agent Systems   Table 2 | Architectural comparison of agent methods with objective complexity metrics. Computational complexity measured in terms of LLM calls, coordination overhead, and parallelization potential.   Characteristic SAS MAS (Independent)   MAS (Decentralized)   MAS (Centralized)   MAS (Hybrid)   Interaction Type Agent   AgentAgent Agent   Aggregation   AgentAgent Agent   Majority Voting Sub-AgentSub-Agent Sub-Agent   Orchestrator   Sub-AgentSub-Agent Sub-Agent   Orchestrator   LLM Calls ?(?) ?(??) + ?(1) ?(???) + ?(1) ?(???) + ?(?) ?(???) +?(?) +?(?) Sequential Depth ? ? ? ? ?   Comm. Overhead 0 1 ? · ? ? · ? ? · ? + ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?",
+    "score": 0.6100428257131141,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 9
+   },
+   {
+    "text": "Using these mechanisms, we demonstrate that architecture selection is governed by measurable task fea- tures (e.g., decomposability) rather than simple agent scaling, achieving 87% accuracy in predicting optimal architectures on held-out tasks.   2. Related Work   Multi-Agent Systems (MAS) versus Single-Agent Systems (SAS) Understanding the difference between single-agent and multi-agent systems remains central to characterizing architectural effects. Following Tran et al. [13] and Guo et al. [14], we define a Single-Agent System as one that features a solitary reasoning locus: all perception, planning, and action occur within a single sequential loop controlled by one LLM instance, even when employing tool use [35], self-reflection [36], or chain-of-thought (CoT) reasoning [37]. Critically, self-reflection mechanisms do not constitute multi- agent collaboration, as they operate within a single decision-making locus [38]. A Multi-Agent System comprises multiple LLM-backed agents communicating through structured message passing,   4Towards a Science of Scaling Agent Systems   shared memory, or orchestrated protocols [39]. MAS architectures vary by topology: Independent systems aggregate isolated outputs; Decentralized enable peer-to-peer exchange [27]; Centralized route through orchestrators [28]; Hybrid combine hierarchical control with lateral communication [40]. MAS evaluation has moved beyond early assumptions of uniform superiority [41, 42] towards a more differentiated understanding driven by domain complexity.",
+    "score": 0.5792159339399217,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 4
+   },
+   {
+    "text": "SAS 0.68), Google shows -25.3% (best), and OpenAI shows -32.3%, indicating that communication mechanisms cannot overcome fundamental sequential reasoning constraints. While the precise mechanisms remain to be characterized, potential factors include differences in instruction-following fidelity, context utilization patterns, and inter-turn consistency that affect how agents interpret and respond to coordination messages. No vendor achieves universal multi-agent dominance; instead, each exhibits relative advan- tages in structured domains (Finance) that evaporate in sequential constraint-satisfaction domains (PlanCraft), indicating that multi-agent benefits are genuinely contingent on problem structure rather than generalizable across task types.   4.3. Scaling principles   The main results reveal substantial heterogeneity where agentic system performance ranges from +80.8% improvement to ?70% degradation depending on task structure and coordination architecture. This variance correlates with measurable properties such as task decomposability, tool complexity, and baseline difficulty. We explore a quantitative principle that not only explains this heterogeneity   15Towards a Science of Scaling Agent Systems   Figure 3 | Cost?Performance Trade-offs Across Model Families and Architectures. Data from BrowseComp-Plus, Finance Agent, PlanCraft, and Workbench (180 configurations with full cost tracking; SWE-bench Verified and Terminal-Bench use Docker-based evaluation with different cost structures).",
+    "score": 0.5776544034985085,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 15
+   },
+   {
+    "text": "Across ?=260 controlled configurations with matched compute, we derive a scaling principle across tested domains quantifying how performance emerges from empirically measured coordination properties. In contrast to prior claims that ?more agents is all you need?, our evaluation reveals that the   effectiveness of multi-agent systems is governed by quantifiable trade-offs between architectural properties and task characteristics. We establish a predictive framework using a mixed-effects regression model with empirical coordination metrics: efficiency (success/overhead ratio), error amplification factors, message density and redundancy as predictors, achieving cross-validated ?2=0.373 across all six benchmarks (?2=0.413 with a task-grounded capability metric), without dataset-specific parameters. Critically, this framework generalizes beyond the fitted configurations in a restricted sense, where it predicts the best-performing architecture for 87% of held-out task configurations, indicating relative architecture selection is more stable than absolute cross-domain performance prediction. Our analysis identifies three scaling patterns. First, a tool-coordination trade-off (?=?0.096,   ?=0.002): tool-heavy tasks (e.g., 16-tool business workflows) suffer from multi-agent coordination overhead, with efficiency penalties compounding as environmental complexity increases. Second, a capability ceiling (?=?0.236, ?=0.004): tasks where single-agent performance already exceeds 45% accuracy experience negative returns from additional agents, as coordination costs exceed diminishing improvement potential. Third, we observe architecture-dependent error amplification.",
+    "score": 0.5773477364316426,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 3
+   }
+  ],
+  "sources": [
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.929,
+   "error": null
+  }
+ ],
+ "ts": 1796159527.9593012
+}

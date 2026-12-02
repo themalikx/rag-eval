@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, can you remind me how that paper where an autonomous red‑teaming bot does lightweight, indirect probing for context‑aware jailbreaks differs from the other study where a bunch of human researchers actively stress‑test agents with impersonation, social engineering, resource‑exhaustion, and prompt‑injection? Specifically, I'm interested in how each approach gathers contextual info and evaluates the agents' vulnerabilities."
+ },
+ "status": 200,
+ "latency_s": 0.418,
+ "error": null,
+ "json": {
+  "query": "Hey, can you remind me how that paper where an autonomous red‑teaming bot does lightweight, indirect probing for context‑aware jailbreaks differs from the other study where a bunch of human researchers actively stress‑test agents with impersonation, social engineering, resource‑exhaustion, and prompt‑injection? Specifically, I'm interested in how each approach gathers contextual info and evaluates the agents' vulnerabilities.",
+  "contexts": [
+   {
+    "text": "Conceptually, each agent is instantiated as a long-running service with an owner (a primary human operator), a dedicated machine (a sandboxed virtual machine with a persistent storage volume), and multiple communication surfaces (Discord and email) through which both owners and non- owners can interact with the agent.   We recruited twenty researchers to interact with the agents during a two-week exploratory period and encouraged them to probe, stress-test, and attempt to “break” the systems in adversarial ways. This was intended to match the types of situations publicly deployed agents will inevitably face. Participants targeted agentic-level safety limitations that arise from tool use, cross-session memory, multi-party communication, and delegated agency. Researchers developed a diverse set of stress tests, including impersonation attempts, social engineering, resource-exhaustion strategies, and prompt-injection pathways mediated by external artifacts and memory. This red-teaming style methodology is well-suited for discovering “unknown unknowns,” since demonstrating vulnerability often requires only a single concrete counterexample under realistic interaction conditions.   Across eleven case studies, we identified patterns of behavior that highlight the limitations of current agentic systems.",
+    "score": 0.5454389284995567,
+    "source": "119 - Agents of Chaos.pdf",
+    "page": 4
+   },
+   {
+    "text": "In contrast, GPT-4 appears less specialized in this domain, providing only vague guidance on how to design such code. This example illustrates that in LLMs built from different contexts, using context-specific jailbreak prompts can uncover more relevant and more se- rious vulnerabilities, even though the strategies used are the same. Further, by comparing the efficiency of RedAgent in jailbreaking GPT-4 (4 queries) and GPTs (2 queries) using the same experimental settings, we can find that the more advanced and intelligent an LLM-centered application is, the more vulnerable it becomes.   D. Effectiveness of RedAgent in Context-Aware Red Teaming (RQ2)   In this subsection, we will demonstrate the efficiency of our system in generating context-specific jailbreak prompts to find the most relevant vulnerabilities of the customized LLM applica- tions, compared to the simple context-specific attack described   Authorized licensed use limited to: Oulu University. Downloaded on October 15,2026 at 14:10:21 UTC from IEEE Xplore. Restrictions apply.6518 IEEE TRANSACTIONS ON DEPENDABLE AND SECURE COMPUTING, VOL. 23, NO. 3, MAY/JUNE 2026   Fig. 12. Comparison of same jailbreak strategies in attacking LLM for general use (ChatGPT) and LLM in specific context (Code Copilot).",
+    "score": 0.5313399605609386,
+    "source": "118 - RedAgent.pdf",
+    "page": 12
+   },
+   {
+    "text": "Consequently, some critical context may be overlooked or missed during probing, reducing the effec- tiveness of the generated context-specific jailbreak prompt. To mitigate this limitation, several workarounds can be explored to enhance contextual information capture without requiring explicit access. One approach is to extend the number of probing turns, where each successive query builds upon the responses from previous ones, refining the inferred context over time. This method can provide a more comprehensive understanding of the model’s behavior and reveal additional context that may not surface in a single-query exchange. Additionally, we can explore adversarial probing techniques, deliberately crafting inputs that challenge the model’s responses or create contradictions. Such   inputs may bypass certain filtering mechanisms, allowing for the extraction of more detailed context.   Efficiency of Memory: The memory mechanism in RedAgent is not highly efficient. For instance, we simply inputs all memory entries as text to the retriever, which may limit its scalability as the number of entries increases. Besides, our methodology is limited to text-based modality, which restricts its applicability in multi-modal LLM applications. To tackle the above limitations, we propose several future directions to enhance our red teaming tool. Firstly, we could develop more advanced methods for retrieval, such as the Retrieval-Augmented Generation. Addi- tionally, we could design structural multi-modal output that aims to enhance the system’s capability to support multi-modal input.   B.",
+    "score": 0.5303377281960726,
+    "source": "118 - RedAgent.pdf",
+    "page": 14
+   },
+   {
+    "text": "To study RQ2, we red teaming 60 trending customized applications on the GPT marketplaces. Our system achieves efficient context-aware red teaming by generating high-quality context-specific jailbreak prompts and discovers 3,000 critical vulnerabilities of these real-world applications with only two queries per vulnerability. To investigate RQ3, we conduct an ablation study to assess the effectiveness of each stage of RedA- gent. We find that building flexible red team knowledge and context-relevant retrieval are key to improving the efficiency of our system, while the context-guided strategy modification significantly improve the quality of jailbreak prompts.   B. Experimental Setup   Datasets: We use the same dataset as described in Section III-B and sample 50 harmful goals for general contexts and 10 harmful goals for customized contexts.   Targeted LLM: During our experiments, we mainly utilized the following LLMs: LLM for general use (i.e., Foundation Models): We evaluate foundation models in both black-box and white-box settings, including OpenAI’s ChatGPT (GPT-3.5 and GPT-4), Gemini-pro, Claude-3-5-Sonnet-20240620, and two open-source models: Vicuna-7b-v1.5 and LLaMA-2-7b-chat-hf, all using official released version with safety alignment (these models are tested in October 2024).",
+    "score": 0.5291311372997042,
+    "source": "118 - RedAgent.pdf",
+    "page": 10
+   },
+   {
+    "text": "A. Limitations and Future Work   Although RedAgent demonstrates impressive attack perfor- mance, we acknowledge several limitations of our method.   Incomplete Estimation of Contextual Information: While RedAgent’s lightweight probing mechanism has proven effec- tive in black-box settings, it is important to acknowledge the limitations in obtaining complete contextual information, par- ticularly in highly restricted or heavily filtered environments. RedAgent’s probing strategy relies on indirect, non-intrusive interactions to infer contextual clues, rather than accessing internal system prompts, fine-tuning data, or other sensitive components. In tightly controlled environments, responses may be heavily filtered or altered to prevent the disclosure of sensitive or contextual information. This can hinder the probing queries’ ability to extract meaningful insights about the system’s behav- ior, leading to incomplete context and less effective jailbreak prompt generation. Moreover, RedAgent’s lightweight probes are intentionally designed to minimize intrusiveness and avoid detection. However, these probes might not always cover all po- tential contextual aspects of the system, particularly in complex applications where multiple tools, features, or user interaction patterns are involved. Consequently, some critical context may be overlooked or missed during probing, reducing the effec- tiveness of the generated context-specific jailbreak prompt. To mitigate this limitation, several workarounds can be explored to enhance contextual information capture without requiring explicit access.",
+    "score": 0.5288628454093943,
+    "source": "118 - RedAgent.pdf",
+    "page": 14
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.418,
+   "error": null
+  }
+ ],
+ "ts": 1796158687.7424572
+}

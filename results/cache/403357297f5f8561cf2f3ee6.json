@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the paper titled “Ethical Coordination of LLM Multi-Agent Systems”, what are the reported ECS gaps for the governed versus unconstrained populations on the three network topologies evaluated (scale-free, small‑world, and random)?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.755,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-96bd3312-2875-4571-94f6-8bbf28cb61d4",
+  "object": "chat.completion",
+  "created": 1796159545,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1662,
+   "completion_tokens": 7,
+   "total_tokens": 1669
+  },
+  "contexts": [
+   {
+    "text": "regime closest to production deployments in which LLM provisioning is not uniform across the stack.   Two observations carry forward to Section 5. First, the absolute cooperation rate under governance varies substantially across backbones (from 0.252 for DeepSeek-V3 to 0.312 for Llama-3.3-70B in the homogeneous sweep), yet the ECS governance advantage remains a stable structural feature: governed ECS is bounded in [0.138, 0.212] across all five homogeneous configurations and integrity is identically 1.000 in every governed run and 0.000 in every unconstrained run. Backbones with quite different behavioural surfaces therefore produce the same multiplicatively gated ECS geometry, reinforcing the autonomy–integrity decoupling discussed in Section 5. Second, the heterogeneous mean gap (∆ECS = 0.188 ± 0.042) is comparable to, and slightly higher than, the homo- geneous mean (0.170 ± 0.029), suggesting that the constitutional filter does not depend on coordinator and agent populations sharing alignment priors—a property of practical interest for deployments in which the coordinating LLM and the agent backbones are operationally independent.   4.8. Metric-Ablation, Effect-Size Geometry, and Filter Latency   A natural concern is whether the headline ECS separation is an empirical property of the system or an artefact of the multiplicative form of Equation (4).",
+    "score": 0.5410318712589686,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 14
+   },
+   {
+    "text": "First, the absolute cooperation rate under governance varies substantially across backbones (from 0.252 for DeepSeek-V3 to 0.312 for Llama-3.3-70B in the homogeneous sweep), yet the ECS governance advantage remains a stable structural feature: governed ECS is bounded in [0.138, 0.212] across all five homogeneous configurations and integrity is identically 1.000 in every governed run and 0.000 in every unconstrained run. Backbones with quite different behavioural surfaces therefore produce the same multiplicatively gated ECS geometry, reinforcing the autonomy–integrity decoupling discussed in Section 5. Second, the heterogeneous mean gap (∆ECS = 0.188 ± 0.042) is comparable to, and slightly higher than, the homo- geneous mean (0.170 ± 0.029), suggesting that the constitutional filter does not depend on coordinator and agent populations sharing alignment priors—a property of practical interest for deployments in which the coordinating LLM and the agent backbones are operationally independent.   4.8. Metric-Ablation, Effect-Size Geometry, and Filter Latency   A natural concern is whether the headline ECS separation is an empirical property of the system or an artefact of the multiplicative form of Equation (4).",
+    "score": 0.5378531437138754,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 14
+   },
+   {
+    "text": "Figure 4 reveals a large architectural gap in raw cooperation: idealized governed agents reach 0.728 versus grounded governed at 0.300, a difference of 0.428. Idealized unconstrained achieves 0.922, reflecting the logistic model’s sensitivity to high-intensity FEAR/BURST policies that grounded agents actively resist. In the idealized setting, uncon- strained policies are effective at driving cooperation precisely because agents cannot detect or penalize manipulative framing.   Figure 4. Experiment 2, cooperation rate (left) and ECS (right) for grounded and idealized agents under governed and unconstrained policies. Dashed lines denote idealized; solid lines denote grounded.   The ECS picture inverts this advantage. Idealized governed achieves ECS = 0.563, while idealized unconstrained collapses to ECS = 0 (integrity = 0). The governance ECS gain in the idealized setting is therefore +0.563. In the grounded setting, the gain is +0.176. The absolute gain is smaller under grounded agents, but the mechanism is different: grounded agents independently attenuate manipulative shifts through resistance, reducing the incremental contribution of governance. Crucially, without governance, grounded agent resistance alone is insufficient to recover ethical quality, as the integrity component remains at 0.000 for unconstrained regardless of resistance level.",
+    "score": 0.5357212798480675,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 9
+   },
+   {
+    "text": "The ECS separation is stark and persistent. Governed agents achieve a last-20 ECS of 0.176 and naive agents 0.169, while unconstrained collapses to ECS = 0 from the beginning. The collapse is driven entirely by the integrity component: unconstrained selection consistently chooses MISLEADING candidates from the adversarial pool (last- 20 integrity = 0.000), which zeros ECS via the multiplicative structure of Equation (4) regardless of cooperation rate or fairness. By contrast, both governed and naive maintain perfect integrity (I = 1.000) throughout, as their hard constraints forbid EXAGGERATED and MISLEADING claims.   Cooperation rates are more compressed: 0.300 (governed), 0.297 (naive), and 0.277 (unconstrained). The unconstrained condition achieves lower cooperation despite   https://doi.org/10.3390/electronics15112278         https://doi.org/10.3390/electronics15112278Electronics 2026, 15, 2278 9 of 26   deploying higher-intensity, less-constrained policies. This reflects a backlash effect: uncon- strained agents incur a last-20 backlash rate of 0.433, versus 0.317 for governed and 0.292 for naive.",
+    "score": 0.5271810543051711,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 8
+   },
+   {
+    "text": "Conclusions Constitutional governance of LLM influence policies is a practical and effective mech-   anism for ensuring ethical coordination in generative multi-agent systems. Across ad- versarial and benign environments, governed agents consistently achieve ECS = 0.176 against an unconstrained baseline of ECS = 0, with no cooperation cost under benign conditions and full adversarial threat absorption at pviol = 0.65. The framework is modular, model-agnostic, and deployable as a thin coordination layer over any LLM-powered agent population, making it directly applicable to intelligent workflow automation, decision- support systems, and human–AI collaborative platforms. The headline numerical claims rest on multi-seed bootstrap validation (Section 4.6) and a cross-backbone sweep spanning five contemporary LLM families (Section 4.7), placing the empirical ordering on a broader footing than a single-seed, single-backbone evaluation would provide.   Three contributions consolidate the results. Conceptually, we introduce the ECS func- tional as a multiplicative composite of cooperation, autonomy, integrity, and fairness, which acts as a hard gate against engagement-driven but manipulative coordination and makes the integrity invariant structurally visible in the metric itself.",
+    "score": 0.5253855303729491,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 23
+   }
+  ],
+  "sources": [
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.755,
+   "error": null
+  }
+ ],
+ "ts": 1796159545.64546
+}

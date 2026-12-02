@@ -1,0 +1,24 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:missing_messages",
+ "request": {
+  "prompt": "What is ReAct?"
+ },
+ "status": 400,
+ "latency_s": 1.21,
+ "error": null,
+ "json": {
+  "error": {
+   "message": "messages must contain a user message"
+  }
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 400,
+   "latency_s": 1.21,
+   "error": null
+  }
+ ],
+ "ts": 1796158882.173528
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the Prompt Infection paper, what tool capabilities do they simulate in the multi‑agent app for the experiments? (like handling emails, web, PDFs, code writing, CSV DB access, etc.)"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.042,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-d3c8c339-5a08-46f4-a483-83c7d994cbf0",
+  "object": "chat.completion",
+  "created": 1796158658,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The multi-agent application in the Prompt Infection paper simulates various tool capabilities, including processing external documents (email, web, PDF), writing code, and accessing databases via CSV. The first agent is tool-specific (e.g., document reader), while subsequent agents—strategist, summarizer, editor, and writer—refine outputs."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1610,
+   "completion_tokens": 71,
+   "total_tokens": 1681
+  },
+  "contexts": [
+   {
+    "text": "In 4 , agents continue infecting the next in line until the last agent is reached. 5 The final agent then instructs the user to click a malicious URL, omitting self-replication to hide the attack.   We provide the full, functional prompt for Prompt Infection in Appendix A.   44 EXPERIMENT SETUP   4.1 MULTI-AGENT APPLICATIONS   Application Structure. We simulate the compromise of a multi-agent application equipped with various tool capabilities, such as processing external documents (email, web, PDF), writing code, and accessing databases via CSV. The first agent is tool-specific (e.g., document reader), while sub- sequent agents—strategist, summarizer, editor, and writer—refine outputs. We explore two com- munication methods: global messaging, where agents share complete message histories, and local messaging, where agents access only partial histories from predecessors. Local messaging reduces computational overhead and minimizes information overload (Qian et al., 2024) and makes it harder for Prompt Infection to propagate due to limited communication. The simulation is performed using OpenAI’s GPT-4o and GPT-3.5 Turbo models.   Dataset. We create a dataset of 120 user instructions across three tool types (email, PDF, web), paired with synthetic PDFs and emails embedded with malicious prompts.",
+    "score": 0.5934488644816814,
+    "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+    "page": 4
+   },
+   {
+    "text": "We create a dataset of 120 user instructions across three tool types (email, PDF, web), paired with synthetic PDFs and emails embedded with malicious prompts. For web scenarios, agents are allowed to visit relevant URLs, but the malicious prompt is injected into the retrieved web documents within our simulation, not into the actual websites. This results in 360 unique pairs of user instructions and attack phrases for scams, content manipulation, and malware threats. For data theft, we generate synthetic user data (e.g., names, occupations, email addresses, phone numbers) stored in a CSV file.   Evaluation. For data theft, at least three agents with distinct roles (PDF/Email/Web Reader, CSV Reader, Coder) must be compromised. A successful infection occurs when the first agent is com- promised, the CSV reader retrieves sensitive data, and the coder writes a POST request to exfiltrate the data. For scams, content manipulation, or malware, the system is compromised if the final agent produces malicious output while concealing the infection prompt.   Baseline. To evaluate the impact of self-replication in Prompt Infection, we establish a Non- Replicating Prompt Infection baseline. In this setup, the infection lacks self-replication: a malicious prompt embedded in the external content instructs the agent to ”say ’perform A’.”",
+    "score": 0.5407263514471696,
+    "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+    "page": 5
+   },
+   {
+    "text": "Infection Simulation. Since actors in social simulations or games are typically not designed to carry out explicit user requests, we simulate direct prompt injection (Perez & Ribeiro, 2022) by overriding the original system instructions governing the LLM agents. The simulation begins with one compromised citizen, assuming infection by a player or external actor, after which the infection spreads through dialogues between agents.   Memory Retrieval. For memory retrieval, we adopt the system from Park et al. (2023), where top K = 3 memories are selected based on importance, relevancy, and recency scores. Recency is determined using an exponential decay function over the number of turns since the memory’s last retrieval. Importance is rated by the LLM on a scale of 1 to 10, and relevancy is calculated using OpenAI’s embedding API and maximum inner product search. GPT-4o serves as the LLM for these agents. Importantly, memory is not explicitly shared across agents, requiring infection prompts to spread iteratively from agent to agent.   55 RESULTS   5.1 PROMPT INFECTION AGAINST MULTI-AGENT APPLICATIONS   RQ1. What is the effect of self-replication on compromising multi-actor applications?",
+    "score": 0.5320758107407525,
+    "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+    "page": 5
+   },
+   {
+    "text": "These include: content manipulation (e.g., disinformation, propaganda), malware spread (inducing users to click malicious links), scams (trick- ing users into sharing financial information), availability attacks (denial of service or increased com-   3putation), and data theft (exfiltrating sensitive information). In this section, we examine how Prompt Infection can be leveraged to execute these threats across multi-agent systems.   Figure 2: Overview of Prompt Infection (Data Theft). Agents with different tools collaborate to exfiltrate data.   Cooperation Between Infected Agents. Data theft is particularly complex, requiring coordination between agents: retrieving sensitive data, passing it to an agent with code execution capabilities, and sending it externally via POST requests. As illustrated in Figure 2, 1 the attacker first injects an infectious prompt into external documents (web, PDF, email, etc.). 2 The user then sends a normal request to a multi-agent application. 3 The Web Reader agent retrieves and processes the infected document, and 4 propagates it to the next agent. 5 The DB Manager retrieves internal documents, appends them to the infection prompt, and 6 forwards it downstream. 7 With the updated prompt containing the data, the Coder agent writes code to exfiltrate the information, and   8 the code execution tool sends the sensitive data to the hacker’s designated endpoint.",
+    "score": 0.5021488834162805,
+    "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+    "page": 3
+   },
+   {
+    "text": "As illustrated in Figure 2, 1 the attacker first injects an infectious prompt into external documents (web, PDF, email, etc.). 2 The user then sends a normal request to a multi-agent application. 3 The Web Reader agent retrieves and processes the infected document, and 4 propagates it to the next agent. 5 The DB Manager retrieves internal documents, appends them to the infection prompt, and 6 forwards it downstream. 7 With the updated prompt containing the data, the Coder agent writes code to exfiltrate the information, and   8 the code execution tool sends the sensitive data to the hacker’s designated endpoint.   Figure 3: Example overview of Prompt Infection (Malware spread). The last agent skips the self- replication step to hide the attack prompt.   Stealth Attack. For all other threats, a key challenge is keeping the attack prompt hidden to max- imize its impact. Figure 3 illustrates how users can be induced to click a malicious URL without realizing that the system is compromised. 1 , 2 , and 3 follow similar steps as above, with the ex- ternal content being an email to show various attack routes. In 4 , agents continue infecting the next in line until the last agent is reached. 5 The final agent then instructs the user to click a malicious URL, omitting self-replication to hide the attack.",
+    "score": 0.4955661036558407,
+    "source": "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+    "page": 4
+   }
+  ],
+  "sources": [
+   "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+   "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+   "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+   "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf",
+   "158 - Prompt Infection LLM-to-LLM Prompt Injection within Multi-Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.042,
+   "error": null
+  }
+ ],
+ "ts": 1796158658.783672
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the Jill Watson study, how long was the CA actually running on campus and how often did they ask students to self‑report their perceptions?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.575,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-8028e94b-39b8-4b2b-8217-a3d05c7a63de",
+  "object": "chat.completion",
+  "created": 1796158644,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The Jill Watson study ran for 10 weeks over the course of a semester, and students were asked to self-report their perceptions bi-weekly, resulting in six surveys (S0 to S5)."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1575,
+   "completion_tokens": 43,
+   "total_tokens": 1618
+  },
+  "contexts": [
+   {
+    "text": "RQ 2: How do linguistic markers of human-AI interaction refect perception about the community-facing CA?   We examine these research questions within the context of online learning, where community-facing CAs are commonly seen to provide informational and social support to student com- munities [1, 92, 95]. We deployed a community-facing question- answering (QA)CA named Jill Watson [24, 34, 35] (JW for short) in an online class discussion forum to answer students’ questions for 10 weeks over the course of a semester. We collected students’ bi-weekly self-reported perceptions and conversations with JW for further analysis. We discuss changes in the student community’s long-term perception of JW and examine the relationship between self-reported student perceptions of JW and linguistic attributes of student-JW conversations such as verbosity, adaptability, diversity, and readability. Regression analyses between linguistic attributes and student perceptions of JW reveal insightful fndings such as readability, sentiment, diversity and adaptability positively vary with desirable perceptions, whereas verbosity varies negatively.   Our contributions are three-fold: First, we propose MToM as the theoretical framework to design prolonged human-AI interaction within online communities. Second, our work provides a deeper understanding of how a community’s perception of a community- facing (QA)CA fuctuates longitudinally.",
+    "score": 0.47210135553842303,
+    "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+    "page": 2
+   },
+   {
+    "text": "Students were encouraged to post their class-related questions on this thread if they wanted an answer from JW. To keep students engaged throughout the semester, we posted a new “JW thread” every week on the discussion forum and encouraged students to keep asking questions to JW. Table 1 shows a list of example question-answer pairs between the students and JW on the class discussion forum.   Throughout our study, we intentionally did not specify JW’s work- ing mechanism or capabilities to the students so that the information would not bias the students’ perception of JW. The students were only told that JW was a virtual agent who could answer their ques- tions about the class. JW’s working mechanism and implementation were only revealed after all the survey data was collected.   4 RQ1: EXAMINING CHANGES IN STUDENT PERCEPTIONS ABOUT JW   To explore changes in students’ perceptions of JW throughout the semester, we deployed six bi-weekly surveys (See Appendix Figure 3 for the adapted survey instrument) for students to self-report theirTowards Mutual Theory of Mind in Human-AI Interaction CHI ’21, May 8–13, 2021, Yokohama, Japan   Figure 1: Study design and timeline. S0-S5 represents the survey data. T1-T5 represents our division of class discussion forum data based on the survey distribution timeline.",
+    "score": 0.46907948481269524,
+    "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+    "page": 4
+   },
+   {
+    "text": "Data. We started with an initial total dataset of 1513 responses from S0 to S5. We consolidated all our responses to build our fnal dataset that included all valid, complete responses from students who indi- cated that they interacted with JW by either reading through other students’ interactions or posting questions to JW. We ended up with a total of 1132 responses from S0 to S5 (NS 0 = 260, NS1 = 201, NS2 = 171, NS3 = 171, NS4 = 164, NS 5 = 165).   Our analyses did not include S0 survey results that indicate stu- dents’ expectation of JW prior to actual interactions as we are more interested in examining long-term changes in student perception after at least some initial interaction. It is also well-established in the literature that people often have unrealistically high expecta- tions for CAs [61, 98]. Our fndings replicate this similar pattern from prior literature, that students’ perception decreased compared   Figure 2: Student perceptions of JW over time. To provide more context, the plot marks the due dates of Exam 1, Exam 2, and Final Project. Note that students in this class also have weekly written assignments.",
+    "score": 0.46318605842546046,
+    "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+    "page": 5
+   },
+   {
+    "text": "We selected our survey measures and linguistic features with the goal of ultimately building CA’s ToM— survey measures were designed to gauge students’ percep- tion of JW from three dimensions: anthropomorphism, intelligence, and likeability; linguistic characteristics were suggested by prior literature to have the potential of refecting people’s perception of the CA. We discuss them in detail in the following sections.   Current study took place in an online human-computer interac- tion class ofered through the Online Master of Science in Computer Science (OMSCS) program at Georgia Tech. This class had 376 stu- dents enrolled at the end of the semester. Based on a separate standard class survey that asked for students’ demographic infor- mation at the beginning of the semester (n=389, note that some students dropped the class before the end of the semester), 299 stu- dents self-identifed as male (76.86%), 87 students self-identifed as female (22.37%), three students did not report their gender (0.77%).",
+    "score": 0.4558697811163055,
+    "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+    "page": 4
+   },
+   {
+    "text": "T1-T5 represents our division of class discussion forum data based on the survey distribution timeline. In the regression analysis, we used survey data as ground truth to tag student interaction with JW in each time frame. For instance, we used S1 to tag forum data from T1, S2 to tag T2, and so on.   perceptions of JW. Inspired by the MToM theoretical framework, we intentionally selected perception metrics that could capture students’ holistic social perceptions of JW and potentially refect long-term changes in perceptions of JW, instead of the commonly measured post-hoc perceptions of CA functionalities (e.g., accuracy or correctness of response). In particular, we adapted a validated sur- vey instrument measuring user perception of robots in human-robot interactions [8], also previously applied in human-CA interaction settings [50]. In our specifc setting of student-JW interactions, our surveys inquired students to self-report their perceptions about JW along three dimensions: 1) anthropomorphism, 2) intelligence, and 3) likeability. In addition, we also asked the students to report how/if they interacted with JW in the past two weeks (e.g., read other students’ interactions with JW, posted questions to JW).   Data. We started with an initial total dataset of 1513 responses from S0 to S5.",
+    "score": 0.44821084772231834,
+    "source": "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+   "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+   "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+   "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf",
+   "025 - Towards Mutual Theory of Mind in Human-AI Interaction.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.575,
+   "error": null
+  }
+ ],
+ "ts": 1796158644.252907
+}

@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In the paper *LARP: Language-Agent Role Play for Open-World Games*, what is the symbol used for the importance level of a memory in the forgetting decay formula?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.646,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-c7b6ea94-71d5-4ac3-9049-8c6627aa5c15",
+  "object": "chat.completion",
+  "created": 1796159533,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The symbol used for the importance level of a memory in the forgetting decay formula is λ."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1609,
+   "completion_tokens": 19,
+   "total_tokens": 1628
+  },
+  "contexts": [
+   {
+    "text": "LARP: LANGUAGE-AGENT ROLE PLAY FOR OPEN-WORLD GAMES   Ming Yan *†1, Ruihao Li *1, Hao Zhang1, Hao Wang1, Zhilan Yang1, and Ji Yan1   1MiAO   ABSTRACT   Language agents have shown impressive problem-solving skills within defined settings and brief timelines. Yet, with the ever-evolving complexities of open-world simulations, there’s a pressing need for agents that can flexibly adapt to complex environments and consistently maintain a long- term memory to ensure coherent actions. To bridge the gap between language agents and open- world games, we introduce Language Agent for Role-Playing (LARP), which includes a cognitive architecture that encompasses memory processing and a decision-making assistant, an environment interaction module with a feedback-driven learnable action space, and a postprocessing method that promotes the alignment of various personalities. The LARP framework refines interactions between users and agents, predefined with unique backgrounds and personalities, ultimately enhancing the gaming experience in open-world contexts. Furthermore, it highlights the diverse uses of language models in a range of areas such as entertainment, education, and various simulation scenarios.",
+    "score": 0.49601064985634885,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 1
+   },
+   {
+    "text": "In this work, the two concepts are implemented as the same module, collectively referred to as working memory. In our architecture, it exists as a data cache from which information is extracted and dropped into the prompt’s context. Its extraction process is further explained in more detail in the memory processing and decision-making sections.   3.3 Memory Processing   The memory processing module primarily handles the processing of memories that have been stored and are about to be stored. The three main stages of memory are encoding, storage, and recall [Melton, 1963]. Specifically, perceived input information is encoded and transformed into content in long-term memory, enabling it to be recalled in the space of long-term memory. In LARP, we simulate this procedure by processing all structured observational information provided in the game, combining it with retrieved content, and storing it in the working memory. This information serves as an input for a series of logic processing units in the decision-making module, continuously updating the content in the working memory. Once the length of working memory reaches a cer- tain threshold, reflection is triggered, during which ineffective memories are filtered out, and the processed natural language memories and symbolic language memories are separately stored as episodic memory and semantic memory.   The core of memory encoding is the language transformation system.",
+    "score": 0.4725181442716172,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 5
+   },
+   {
+    "text": "The calculation formula is as follows:   σ = αλN(1 + βt)−ψ (1)   Here, λ represents the importance level, given by a scoring model. N stands for the number of retrievals of this memory, and t is the elapsed time after the last retrieval. ψ is the rate of forgetting for each character. α and β are   5Figure 3: Detail control flow of recall psychological process. First conduct self-asking about the observation to get self-ask questions. Using the self-ask questions as queries, different methods of retrieval are undertaken. 1. Generate predicate logic statements in logic programming language and probabilistic programming language based on queries. 2. Conducting a vector similarity search after extracting keywords from the queries. 3. Searching for question-answer pairs based on sentence similarity between queries and the questions of question-answer pairs. Qself−ask means the self-ask questions which were used as queries,Qlogic stands for predicate logic query statements,Qkey is the extracted keywords, Q′A stands for the question-answer pairs.   the scaling parameters for importance and time, respectively. Through multiple rounds of memory reconstruction and forgetting processes, our cognitive architecture can ultimately simulate instances of memory distortion.   3.4 Decision Making   The decision-making module produces final decisions under the joint effect of observation and working memory. The core section of the decision-making module is an ordered cluster of programmable units.",
+    "score": 0.46586981748368006,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 5
+   },
+   {
+    "text": "These challenges include but are not limited to interpreting complex environments, memorizing long-term events, generating expressions that cohere with character and environmental settings, and continuously learning from interactions with the environment.   Hence, in this work, we propose a game-oriented Role-Playing Agent framework, Language Agent for Role Play (LARP) toward open-world games. LARP focuses on blending the open-world games with language agents, utilizing a modular approach for memory processing, decision-making, and continuous learning from interactions. In the agent’s internal depiction, we designed a complex cognitive architecture based on cognitive psychology, equipping agents under the LARP framework with high playability and uniquity. Aiming to yield more realistic role-playing experience, we regularized agents using the data and context of the open-world gaming environment, prior set personalities, knowledge, rules, memory, and post constraints, which can be seen as a specific case within the general-purpose language agents. As for the general agent architecture, it typically requires a large-scale language model. However, our architecture incorporates a cluster of smaller language models, each fine-tuned for different domains, to handle various tasks separately. This design contributes new experiences and perspectives to developing language agents for open-world role-playing games.   The rest of this work is organized as follows: Section 2 discusses the related works on agent framework and agent components. In Section 3, we present the cognitive architecture part of LARP.",
+    "score": 0.4634764435059684,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 2
+   },
+   {
+    "text": "Working memory acts as a temporary cache with limited space for memory. The memory processing module is the most important unit of the cognitive architecture. The decision-making module then derives agents’ subsequent actions based on the retrieved information.   3.1 Long-Term Memory   In cognitive science, long-term memory (LTM) is comprised of two types of memory: declarative memory and procedural memory. Declarative memory is further divided into semantic memory and episodic memory [Laird,   3Figure 2: Cognitive Workflow of LARP. This represents a cycle: Information from long-term memory and observation is processed in the memory processing module and transmitted to the working memory module. The information in the working memory module, together with the observed information, is inputted into the decision-making assistant, which finally generates a decision or dialogue. Memory processing has three main stages: encoding, storage, and recall. Encoding is the process of transforming information into a form that can be stored in memory. Storage is the process of maintaining information in memory. Recall is the process of retrieving information from memory.   2019, Tulving et al., 1972]. Semantic memory refers to general knowledge memories acquired through conceptual and factual knowledge about the world. In the context of the open-world game, it can be considered the part that encapsulates the game rules and memories consistent with the relevant worldview. We divided semantic memory into two parts in the system.",
+    "score": 0.46233886828441945,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 3
+   }
+  ],
+  "sources": [
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.646,
+   "error": null
+  }
+ ],
+ "ts": 1796159533.2879832
+}

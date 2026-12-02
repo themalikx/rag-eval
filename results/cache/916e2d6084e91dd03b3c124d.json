@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, do you remember that paper about a design space for intelligent agents in mixed-initiative visual analytics? I'm trying to recall how many different adaptation codes they defined for describing how an agent adapts in the system. Can you tell me the exact number?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.961,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-bd744e79-b5fc-44dc-bb83-68bf1e9b07d2",
+  "object": "chat.completion",
+  "created": 1796158666,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper defines four different adaptation codes for describing how an agent adapts within the system: Internal Adaptation, External Observations, External Communication, and None."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1599,
+   "completion_tokens": 31,
+   "total_tokens": 1630
+  },
+  "contexts": [
+   {
+    "text": "Additionally, the software   agents need to execute tasks that are more than one-step calculations (e.g., data projections, dimensionality reduction).   Papers that did not include examples of a system, like frameworks, surveys, design spaces, taxonomies, and typologies,   were excluded.   3.3 Design Space Creation & Iteration   After filtering, the authors collaboratively developed an initial design space draft through meetings, utilizing their   experience, discussions, and several trial iterations to code intelligent agents across multiple dimensions. Each dimension   consists of several categories that hold codes – category values – by which the individual agents differ. We did not   strictly enforce the codes to be mutually exclusive, as multiple codes applied to some agents in the examined systems. In   addition, an agent could hypothetically assume any permutation of codes. When coding the individual agents, patterns   emerge from the trends in the design of the agents that are based on a common code combination in the design space.A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics 7   Design Space Iterations. The initial design space consisted of five dimensions and 32 categories. Using a mixed-   methods approach, the design space was iteratively refined in subsequent coding iterations. To this end, each article   contained in the corpus was analyzed by at least two authors, and each agent identified in the respective system was   coded based on the most recent iteration of the design space.",
+    "score": 0.5884735038805359,
+    "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+    "page": 6
+   },
+   {
+    "text": "Focusing on the agent, the design space characterizes how agents interact with the environment and other agents, given the five dimensions of the agent (Dim 1–5) – Configuration and Logic, World Model, Observations, Communication, and Actions – and the description of the Infrastructure (Dim 6).   Mixed-initiative visual analytics (VA) systems, where human and artificial intelligence (AI) agents collaborate as equal partners during   analysis, represented a paradigm shift in human-computer interaction. With recent advances in AI, these systems have seen an increase   in sophisticated software agents that have improved task planning, reasoning, and completion capabilities. However, while existing   work characterizes agent interplay and communication strategies, there is a limited understanding of the overarching design principles   for intelligent agents. Through a systematic review of 90 systems (and 207 unique agents), we propose a design space of intelligent   agents comprising six dimensions that collectively characterize an agent’s perception, environmental understanding, action capability,   and communication strategies. We contribute a novel framework for researchers and designers to explore various design choices for   new systems and to situate a system in the current landscape. We conclude with future research opportunities for intelligent agents in   mixed-initiative VA systems.   CCS Concepts: • Human-centered computing→ Interactive systems and tools.",
+    "score": 0.5573421331375115,
+    "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+    "page": 1
+   },
+   {
+    "text": "Jia et al. make use of the Internal Spontaneous autonomy in an active-learning agent   to identify uncertain regions in the learnable space, which enables the agent to query the human agent based on these   findings [51]. In high-stakes domains like finance, software agents lack autonomy, and the initiative is entirely with the   human agent [5]. Furthermore, while others refer to an ongoing shift that increases the degree of autonomy of the   software agents [47], most agents within the mixed-initiative VA systems only become active once they are triggered   externally, e.g., [15, 46, 111, 112].   Adaptation   Description: In what way is the agent adapting within the system?   Codes: Internal Adaptation, External Observations, External Communication, None   While interacting with the environment and other agents, agents might learn to optimize their performance on   specific tasks through Internal Adaptation, learn the preferences of different agents, e.g., through communication, i.e.,   External Communication, learn to mimic the behavior of other agents, adapt based on changes in the environmentA Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics 11   (e.g., External Observations), or adjust in a way that uses available tools and resources to exert actions within the   environment. While some agents use these strategies to adapt to the current situation or excel in their primary task,   others will maintain similar behavior throughout the entire session.",
+    "score": 0.5558046416726201,
+    "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+    "page": 10
+   },
+   {
+    "text": ")   (a)   Fig. 12. Correlations between the Model Types and other design space categories: (a) Autonomy, (b) Adaptation, (c) Persistence, (d) Data Awareness, (e) Agent Awareness, (f) Goal Awareness, (g) Communication Type Outgoing, (h) Status Sharing. (i) Shows the correlation of Agent Interplay and Internal Sharing.A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics 23   Findings in Infrastructure Dimension. While almost all modules are always initialized at the start of each system   session (in case of no communication, this module is not initialized), there is only one system that adapts a subpart of   modules dynamically [133]. We did not observe any systems that make use of fully dynamical modules.   Summary. Comparing human agents and software agents in general, human agents demonstrate stronger awareness,   persistence, adaptability, and autonomy than software agents, which at the moment makes human agents the dominant   force in mixed-initiative VA systems, holding more power and responsibility. Software agents’ contributions are more   structured and less flexible, but they hold substantial potential for growth – particularly through reinforcement learning,   semi-supervised learning, and generative AI methods.",
+    "score": 0.5521047269652348,
+    "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+    "page": 22
+   },
+   {
+    "text": "Definition of Scope Intelligent Agents in Mixed-Initiative   Visual Analytic Systems   Definition of Keywords Snowballing & Abstract Scans   Final Paper Querying ACM DL, IEEE DL, Computer Graphics DL   Full Text Search: 479 Papers   Initial Paper Querying ACM DL, IEEE DL, Computer Graphics DL   Full Text Search: 322 Papers   Filtering   Initial Design Space 5 Dimensions, 32 Categories   120 papers   Coding   Updated Design Space 6 Dimensions, 32 Categories   90 papers   Reconciliation 120 Papers   Final Design Space 6 Dimensions, 29 Categories    90 papers   Filtering   Discussion   Statistical Analysis   Interpretation   Refinement of Search Query   Pilot Phase Design Space Iterations   Discussion   Coding   Discussion   Fig. 2. Methodology: The design space creation consists of three phases – definition of scope, pilot phase, and design space iterations. First, the scope is defined to be able to identify intelligent agents in a mixed-initiative VA system. Three of the authors review and filter existing works.",
+    "score": 0.5461000731368216,
+    "source": "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+    "page": 4
+   }
+  ],
+  "sources": [
+   "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+   "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+   "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+   "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf",
+   "120 - A Design Space for Intelligent Agents in Mixed-Initiative Visual Analytics.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.961,
+   "error": null
+  }
+ ],
+ "ts": 1796158666.306904
+}

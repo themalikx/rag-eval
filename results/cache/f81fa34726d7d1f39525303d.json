@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you remind me how the design of that paper where they compare independent multi‑agent setups to a centralized one differs in terms of coordination and parallelism? Specifically, what's the deal with the independent configuration versus the one that uses a hierarchical orchestrator?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.357,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-63cff2bb-4530-403f-ad48-6086cd86d002",
+  "object": "chat.completion",
+  "created": 1796158657,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper discusses two main configurations: Independent and Centralized. The Independent configuration isolates the effect of parallelism without any communication between agents, allowing for pure ensemble effects. In contrast, the Centralized configuration introduces hierarchical verification through an orchestrator, which controls how sub-agent outputs are aggregated, whether the orchestrator can override sub-agent decisions, and whether memory persists across coordination rounds. This setup creates a bottleneck control mechanism that differs significantly from the Independent setup in terms of coordination and parallelism."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1648,
+   "completion_tokens": 98,
+   "total_tokens": 1746
+  },
+  "contexts": [
+   {
+    "text": "?} (all-to-all topology) ? Hybrid: ? = ?centralized ? ?peer (orchestrator plus limited peer-to-peer)   The orchestrator ? (when present) determines: (i) how sub-agent outputs are aggregated (e.g., majority voting, weighted synthesis), (ii) whether the orchestrator can override sub-agent decisions, (iii) whether memory persists across coordination rounds, and (iv) termination conditions based on consensus or quality thresholds. MAS architectures vary by how information and control propagate among agents, creating distinct   trade-offs between computation, coordination, and parallelization. Table 2 formalizes these trade-offs using asymptotic notations over LLM calls, sequential depth, communication overhead, and memory complexity. We selected these five architectures to form a structural ablation of coordination mechanisms:   ? Independent isolates the effect of parallelism (ensemble) without communication. ? Decentralized introduces peer-to-peer information fusion without hierarchy. ? Centralized introduces hierarchical verification and bottleneck control. ? Hybrid examines the combination of hierarchy and lateral flexibility.   This design allows us to systematically attribute performance gains to specific coordination mechanics rather than generic ?multi-agent? effects. Specific configurations include:   ? Independent MAS: ? = {?1, . . . , ??}, C = {(??, ?agg)}, ? = synthesis_only.",
+    "score": 0.6102107453175285,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 7
+   },
+   {
+    "text": "-agent teams), while SAS received proportionally more reasoning rounds to compensate for lack of parallel deliberation.   Agent Architectures and Complexity. We tested five coordination topologies: Single-Agent System (SAS) and four Multi-Agent System (MAS) variants: Independent, Centralized, Decentralized, and Hybrid. Rather than attempting exhaustive coverage of all possible architectures, we selected these four MAS configurations to form a structured ablation over two key coordination dimensions: (i) orchestrator presence (hierarchical control vs. flat structure), and (ii) peer communication (direct sub-agent interaction vs. isolated execution). Independent isolates pure ensemble effects without any inter-agent communication; Centralized introduces hierarchical verification through an orchestrator bottleneck; Decentralized enables peer-to-peer information fusion without hierarchy; and Hybrid combines both mechanisms (see Table 2 for formal complexity characterization). This design enables controlled attribution of performance differences to specific coordination mechanisms rather than generic ?multi-agent? effects. Coordination complexity is parameterized by communication overhead: the total number of inter-agent message exchanges required per task, yielding empirical values ranging from 0% (SAS) to 515% (Hybrid), with Independent at 58%, Decentralized at 263%, and Centralized at 285% relative to the single-agent baseline (see Table 5).   Metrics and Validation.",
+    "score": 0.5831970431522366,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 12
+   },
+   {
+    "text": "Performance comparison of centralized (Orchestrator-Subagents) and decentralized (Peer Debate with Voting) multi-agent architectures on BrowseComp-Plus benchmark across three LLM families. High-capability models include GPT-5, Claude Sonnet 4.5, and Gemini-2.5 Pro; low-capability models include GPT-5 nano, Claude Sonnet 3.7, and Gemini-2.0 Flash. (1) Anthropic models uniquely benefit from heterogeneous mixing in centralized architecture, where low-capability orchestrator with high-capability subagents (0.42) outperforms homogeneous high-capability (0.32) by 31%, while OpenAI and Gemini show performance degradation under heterogeneous centralized configurations. (2) Decentralized mixed- capability approaches achieve near-optimal or superior performance compared to homogeneous high- capability baselines (OpenAI: 0.53 vs 0.50; Anthropic: 0.47 vs 0.37; Gemini: 0.42 vs 0.43), suggesting effective emergent collaboration despite capability asymmetry. (3) In centralized architectures, configurations with high-capability sub-agents outperform those with high-capability orchestrators across all model families, suggesting sub-agent capability matters more than orchestrator capability.   any inter-agent verification mechanism where errors made by individual agents propagate directly to the aggregated output without opportunity for correction. The correction mechanism is revealed through token-overlap analysis.",
+    "score": 0.5703558757950399,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 22
+   },
+   {
+    "text": "+ ? · ? Parallelization Factor 1 ? ? ? ?   Memory Complexity ?(?) ?(? · ?) ?(? · ? · ?) ?(? · ? · ?) ?( (? + ?) · ? · ?) Coordination Sequential Parallel + Synthesis Sequential Debate Hierarchical Hierarchical + Peer Consensus - Synthesis Debate Orchestrator Orchestrator   * ? = max iterations per agent, ? = number of agents, ? = orchestrator rounds, ? = debate rounds, ? = peer communication rounds, ? = average peer requests per round. Communication overhead counts inter-agent message exchanges. Independent offers maximal parallelization with minimal coordination. Decentralized uses sequential debate rounds. Hybrid combines orchestrator control with directed peer communication.   dependencies) moderates the effectiveness of different architectures. RQ3. Can we derive quantitative scaling principles that predict best agent architecture for a given task from measurable properties? We fit a regression model using empirical coordination metrics to test whether continuous properties outperform categorical architecture labels in explaining performance variance.   4.1. Setup   Benchmarks.",
+    "score": 0.5643169214424248,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 10
+   },
+   {
+    "text": "Coordination mechanisms critically determine whether collaboration amplifies or degrades performance: Hong et al. [28] introduce meta-programming workflows mitigating hallucination cascades; Chen et al. [56] demonstrate emergent behaviors through structured interactions; Wu et al. [57] provide general multi-agent frameworks. Recent work reveals architecture-task alignment matters more than team size: Zhang et al. [43] achieve superior performance at 6-45% cost through query-dependent configurations; Dang et al. [40] show puppeteer orchestration improvements stem from compact cyclic structures; Du et al. [27] demonstrate peer-to-peer debate effectiveness depends on task decomposability, with Smit et al. [58] further showing that multi-agent debate does not reliably outperform single-agent strategies such as self-consistency, suggesting benefits are highly task- and hyperparameter-sensitive. These findings collectively indicate coordination benefits arise from matching communication topology to task structure not from scaling the number of agents, establishing the foundation for principled architectural design rather than heuristic ?more agents is better? approaches.   3. Agent Systems and Tasks   3.1. System Definition   Building on multi-agent system formalism [14, 19], an agent system S = (?, ?, ?,?) consists of a set of agents ? = {?1, . . . , ??} (where ? ? 1), a shared environment ?, a communication topology ?, and an orchestration policy ?. When |?",
+    "score": 0.5568484238740552,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 6
+   }
+  ],
+  "sources": [
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf",
+   "063 - Towards a Science of Scaling Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.357,
+   "error": null
+  }
+ ],
+ "ts": 1796158657.247038
+}

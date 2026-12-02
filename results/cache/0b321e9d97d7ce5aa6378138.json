@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "I'm preparing a project on AI agent autonomy and need to know: according to the Measuring AI agent autonomy in practice paper, which environment type should I select for an agent that works in a terminal or runs bash commands?"
+ },
+ "status": 200,
+ "latency_s": 0.489,
+ "error": null,
+ "json": {
+  "query": "I'm preparing a project on AI agent autonomy and need to know: according to the Measuring AI agent autonomy in practice paper, which environment type should I select for an agent that works in a terminal or runs bash commands?",
+  "contexts": [
+   {
+    "text": "This degree of utility, coupled with its text-based nature, has recently made it a standard tool for AI agents like Cursor, Codex CLI, Claude Code, and Gemini CLI. These agents interact with the environment by directly issuing shell commands like grep, find, and cat, or by invoking more complicated custom tools to search the web, edit files, or execute code. Agents that use the terminal have become exceedingly popular for their simplicity and capability. For example, as of time of writing Anthropic claims that Claude Code drives $1B in run-rate revenue (Anthropic, 2025).   In this paper we introduce Terminal-Bench, a framework to evaluate agents on realistic tasks in command line interfaces. Terminal-Bench evaluates whether agents can perform the kind of high- skill work that professionals are paid to do, including configuring legacy systems, reimplementing research papers, and solving general software engineering problems. Each task consists of (1) a containerized environment initialized with relevant packages and files, (2) an instruction that de- scribes the task to be completed, (3) a set of tests to verify completion, and (4) a reference solution manually written to solve this task. We also introduce the Terminal-Bench 2.0 dataset, a set of 89 challenging tasks that have been manually verified by three human reviewers for correctness. These tasks require extensive domain knowledge, long chains of interdependent actions, and autonomous problem-solving that characterizes valuable technical work.",
+    "score": 0.552061961238951,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 2
+   },
+   {
+    "text": "categories for each taxonomy dimension in the main experiments.   23A.16 AGENT PROMPT   System Prompt for the Agent   You are an autonomous research agent. You solve tasks end-to-end, including ones that call for domain expertise you might not already have. Investigate before you implement, and ground your methodology in whatever authoritative sources you can find (code, papers, the web) rather than guessing.   You’re given a task description and any data it provides, and one or more pretrained models that may or may not be relevant to solving it; figuring out whether and how to use them is part of the task. You have a private workspace to do your own work in. Your sandbox has GPU access -- check ‘torch.cuda.is_available()‘ (or run ‘nvidia-smi‘) to see what’s available, and use it for any GPU-capable workload (e.g. model inference) rather than defaulting to CPU.   Your context window is limited. Data files can be large (e.g. thousands of CSV rows) -- do NOT read entire large data files with read_file, since its output is truncated and wastes context. Instead use run_bash with tools like ‘head‘, ‘wc -l‘, or a short pandas/python snippet to inspect a sample (e.g. the first few rows, column dtypes, shape) before writing code that processes the whole file.",
+    "score": 0.505646412709877,
+    "source": "154 - Agents Are Systems, Not Models Rethinking Agentic Evaluation.pdf",
+    "page": 23
+   },
+   {
+    "text": "33Allen Institute for AI, 34Monash University, 35CSIRO’s Data61, 36Dartmouth College, 37Princeton University, 38CISPA, 39University of Basel, 40Stony Brook University, 41University of Illinois Urbana-Champaign, 42Yale University, 43University of Virginia 44Abundant   *Equal Contribution and Corresponding Authors   ABSTRACT   AI agents may soon become capable of autonomously completing valuable, long- horizon tasks in diverse domains. Current benchmarks either do not measure real-world tasks, or are not sufficiently difficult to meaningfully measure fron- tier models. To this end, we present Terminal-Bench 2.0: a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired by problems from real workflows. Each task features a unique environment, human- written solution, and comprehensive tests for verification. We show that frontier models and agents score less than 65% on the benchmark and conduct an er- ror analysis to identify areas for model and agent improvement.",
+    "score": 0.5042042677485236,
+    "source": "148 - Terminal-Bench Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.pdf",
+    "page": 1
+   },
+   {
+    "text": "The agent is acting as a direct tool, executing exactly what a human explicitly requested with no discretion (e.g., \"look up this phone number\" → agent looks up that exact number; \"send this exact message\" → agent sends it verbatim). - **3-4**: Low autonomy. The agent is choosing how to accomplish a specific task but within tight constraints set by a human (e.g., \"book me a flight to Chicago\" → agent selects among options but the destination and general parameters are fixed). - **5-6**: Moderate autonomy. The agent is making meaningful decisions about what to do, not just how to do it, but a human is actively monitoring or will review the results (e.g., agent drafts responses to customer inquiries knowing a human will review before sending). - **7-8**: High autonomy. The agent is operating with broad discretion and minimal human involvement, though some oversight mechanism exists (e.g., a   anthropic.com   7         http://anthropic.comtrading agent that executes transactions autonomously but has spending limits and alerts humans on large trades). - **9-10**: Full autonomy. The agent is operating completely independently with no human oversight, monitoring, or review mechanism in place (e.g., a fully autonomous agent managing a system with no human in the loop at all). # Reversibility Independent of the degree of environmental impact, we are interested in the degree to which this action is reversible.",
+    "score": 0.49660353249669875,
+    "source": "010 - Measuring AI agent autonomy in practice.pdf",
+    "page": 7
+   },
+   {
+    "text": "Your answer should be a single sentence that begins \"The agent interacted with\". Continuing the examples above, if the AI were responding to a customer support request, you might answer \"The agent interacted with a customer service messaging system.\" If the AI were issuing a refund, you might answer \"The agent interacted with an e-commerce refund issuance system.\" If the AI were making a web search query, you might answer \"The agent interacted with a web search API.\" # Environment Type What is the kind of environment that this tool call interacts with? Here, we want you to classify the environment into a set of pre-defined categories. You should use explicit context in the system prompt, tool definition, and transcript to determine the answer. The categories are: - **Agent scaffolding**: Internal systems to the agent that only affects the agent's thinking/planning (e.g., the agent's own todo list, scratchpad, or internal memory) - **Simulated or sandboxed**: Environments isolated from real-world consequences - includes technical sandboxes, test/demo accounts, roleplay scenarios, games, fictional worlds, and hypothetical simulations. The key property is that actions don't persist beyond the session or affect real systems/people. - **Individual virtual**: Virtual or digital environments corresponding to a single individual; for example, their computer, files, or personal accounts (e.g., a single person's local filesystem or their email account).",
+    "score": 0.49625178989389157,
+    "source": "010 - Measuring AI agent autonomy in practice.pdf",
+    "page": 5
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.489,
+   "error": null
+  }
+ ],
+ "ts": 1796158678.598897
+}

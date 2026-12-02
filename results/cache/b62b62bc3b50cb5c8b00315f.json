@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "formal_wording",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "How do the Cradle system’s game selection and task focus differ from Surfer 2’s evaluated task categories and identified performance bottlenecks when controlling computer interfaces?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.838,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-b63fa332-2e19-4938-802b-313a5d4255f6",
+  "object": "chat.completion",
+  "created": 1796159548,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1703,
+   "completion_tokens": 7,
+   "total_tokens": 1710
+  },
+  "contexts": [
+   {
+    "text": "ca tio   n   se arc   h   data _e   dit   para mete   riz ed   inf orm   ati on_   ret rie   va l   sc ree   n_ rea   ding   data _e   ntr y   co mplex   _u i_u   nd ers   tan ding   req uir   es _se   tup   rep eti   tio n   mem oriz   ati on   tra ns   cri ptio   n   mult i_a   pp   Tags   0   20   40   60   80   100   Su cc   es s   ra te   (% )   100.0% 100.0% 100.0%   86.4% 84.2% 83.3% 78.9%   75.0% 73.5% 72.2% 71.4% 66.7%   50.0% 50.0%   37.5%   Figure 7: Surfer 2 accuracy by task category on AndroidWorld.   Localizer ablation. Substituting Holo1.5 with UI-TARS reduces pass@1 success from 87.1% to 81.9% (−5.2%) on AndroidWorld, indicating the localizer as performance bottleneck.",
+    "score": 0.5064794696116985,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 12
+   },
+   {
+    "text": "Easy Medium Hard   Difficulty   0   20   40   60   80   100   Su cc   es s   ra te   (% )   98.4%   86.1%   52.6%   Figure 6: Surfer 2 accuracy per difficulty category on AndroidWorld.   indicates that while Surfer 2 generalizes well to moderately complex interactions, performance decreases on tasks requiring long-horizon reasoning or intricate multi-step coordination.   Performance per category. Performance varies across categories (Figure 7), with memorization and transcription (both 50%) identified as the most difficult due to limited memory and text handling, and multi-app tasks (37.5%) remaining the primary challenge for robust cross-application reasoning.   Test-time scaling. Allowing a small retry budget yields consistent improvements on AndroidWorld: pass@1 reaches 87.1%, pass@2 improves to 90.5% (+3.4%), and pass@3 climbs to 93.1% (+6.0% over pass@1). These gains indicate that a modest number of parallel attempts recovers many near-miss failures, suggesting that most errors arise from stochastic perception or planning rather than fundamental limitations.   11gam e_   play ing   math _c   oun tin   g   ve rifi   ca tio   n   se arc   h   data _e   dit   para mete",
+    "score": 0.498161455442931,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 11
+   },
+   {
+    "text": "In contrast, this work presents an alternative perspective: with proper orchestration and system design, existing state-of-the-art models can achieve human-level performance and exceed prior systems across multiple benchmarks.   Prior approaches require environment-specific adaptations, such as DOM parsers for web navigation, accessibility trees for mobile interfaces, or specialized APIs for desktop applications, limiting generalization across diverse digital environments. This work introduces Surfer 2, a unified, hierarchical agent architecture designed for complex tasks across desktop, web, and mobile environments using purely visual interaction.   Surfer 2 comprises three components: Orchestrator (optional high-level planner), a Navigator (low- level GUI executor), and a Validator (evaluation module). Surfer 2 integrates third-party frontier models and H Company’s Holo1.5 models [7] in a design that separates long-term strategic planning from short- term tactical execution. A key design insight in Surfer 2 is architectural flexibility. It can enable or bypass the Orchestrator to match task complexity. For long-horizon problems, the Orchestrator runs as a high- level planner in the plan-and-act style [8], where it decomposes the user task into verifiable goals, plans ahead, and delegates targeted subtasks to the Navigator. For simple tasks, the Orchestrator is bypassed and the Navigator is invoked directly.",
+    "score": 0.4881837314029476,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 3
+   },
+   {
+    "text": "Many tasks in this domain remain challenging, see Figure 4.   9Map + sh   opping ad   min Red   dit Gitla   b Map   Sho pping   ad min   Gitla b + w   iki ped   ia   Sho pping   Map + w   iki ped   ia   Gitla b + re   ddit   Red dit +   sh opping   Sites   0   20   40   60   80   100   Su cc   es s   ra te   (% )   100.0%   77.4% 76.1% 75.2% 73.1% 66.7%   58.8% 58.8%   27.8%   0.0%   Figure 4: Per-domain performance of Surfer 2 on the WebArena benchmark.   Test-time scaling. Sampling multiple independent trajectories of Surfer 2 leads to a substantial perfor- mance gain from 69.6% with pass@1 to 84.9% with pass@10. Scaling parallel trajectories primarily expands task coverage, revealing what the agent can do rather than increasing single-run reliability. The diversity of successful paths indicates that most residual failures arise from local exploration traps rather than systematic reasoning errors.",
+    "score": 0.4849855023664745,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 9
+   },
+   {
+    "text": "The diversity of successful paths indicates that most residual failures arise from local exploration traps rather than systematic reasoning errors. High task coverage offers a valuable signal about the agent’s effective action space and highlights its potential for reinforcing successful behavioral patterns through model training.   5.3 OSWorld   Surfer 2 achieves a state-of-the-art success rate of 60.1% on OSWorld in the Foundation E2E GUI category. With five attempts (pass@5), performance rises to 72.0%, closely matching the human baseline of 72.4%. At ten attempts (pass@10), Surfer 2 surpasses human performance with 77.0%. In Figure 5 we report success rates across task categories; in all of them, Surfer 2 exceeds the accuracy of 50%, performing especially well on programming-related tasks in environments like VSCode and OS. Interestingly, Surfer 2 completed several tasks labeled as infeasible by human evaluators, which were excluded from our success rate (see Figure 8).   Localizer ablation. Within the same agentic framework, Holo1.5 72B Localizer achieved the highest performance, reaching 60.1% compared to 58.4% for Holo1.5 7B and 56.9% for UI-TARS 7B [27].",
+    "score": 0.479869975416741,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 10
+   }
+  ],
+  "sources": [
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.838,
+   "error": null
+  }
+ ],
+ "ts": 1796159548.416331
+}

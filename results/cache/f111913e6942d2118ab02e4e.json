@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "Hey, quick question about the ideation diversity study (the AIRAMCTS paper). If we lower ideation diversity, by how many absolute points does the medal rate drop for the AIRAMCTS agent?"
+ },
+ "status": 200,
+ "latency_s": 0.603,
+ "error": null,
+ "json": {
+  "query": "Hey, quick question about the ideation diversity study (the AIRAMCTS paper). If we lower ideation diversity, by how many absolute points does the medal rate drop for the AIRAMCTS agent?",
+  "contexts": [
+   {
+    "text": "Baseline agents AIRAGreedy and AIRAMCTS use no more than 2 different architectures in their 5 initial drafts in only 40% of tasks. However, the AIRAGreedy- Low Diversity and AIRAMCTS- Low Diversity agents that are prompted to come up with similar ideas, use no more than 2 distinct architectures or approaches in 70% of tasks. These different behaviors highlight the actual impact of diversity mechanisms on ideation.   4.2.2 Results   When it comes to performance measured as medal rate, Figure 6 demonstrates that reducing ideation diversity - by prompting the agent differently in order to generate similar ideas - leads to a decline of performance on MLE-bench lite. This applies for both agentic scaffolds AIRAGreedy and AIRAMCTS, with a 6.9 and 8.4 absolute points decrease, respectively.",
+    "score": 0.6584956999336097,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 8
+   },
+   {
+    "text": "By modifying the system prompt to isolate the effect of ideation diversity, the results indicate that diversity is an important factor limiting performance.   0   10   20   30   40   50   M ed   al R   at e   (% )   45.5   38.6   47.0   38.6   AIRAGreedy R1 AIRAGreedy R1 - Low diversity   AIRAMCTS R1 AIRAMCTS R1 - Low diversity   Figure 6 Comparison of MLE-bench lite medal rate of AIRAGreedy and AIRAMCTS with and without interventions to reduce solution diversity (as indicated by ’- Low diversity’). Error bars represent 95% confidence intervals computed using stratified bootstrapping, using the rliable library (Agarwal et al., 2021).   4.3 Evaluating with AlternativeMetrics   While relevant, the differences in performance observed so far are constrained to the medal rate metric, used by default. The medal rate metric, by itself, may not offer a comprehensive picture of agent performance on MLE-bench. In the current section, we introduce alternative metrics to provide a more complete assessment of performance on MLE-bench.   4.3.1 AlternativeMetrics   Each of the alternative metrics we consider offers a distinct perspective: while some, like medal rate, emphasize marginal improvements, others account for all performance gains.",
+    "score": 0.5958114818074394,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 8
+   },
+   {
+    "text": "can perform a more comprehensive analysis of the controlled experiment. Figure 9 shows the performance gap between baseline agents (AIRAGreedy, and AIRAMCTS) and agents with ablated diversity. The performance loss is observed across all different metrics, validating our hypothesis that agents perform worse when ideas are less diverse.   A notable observation is the drop in valid submission rates, which fall from 98% to 92% for AIRAGreedy and to 90% for AIRAMCTS. This indicates that, for certain tasks, Low Diversity agents are sometimes unable to produce even a single valid submission during their search. Our analysis reveals that this decline is primarily driven by two competitions: ’text-normalization-challenge-english-language’ and ’text-normalization-challenge- russian-language’. Upon examining agent trajectories, we find that Low Diversity agents repeatedly attempt to implement the same model, T5 (Raffel et al., 2020), but consistently fail, resulting in timeouts. In contrast, baseline agents implement a wider range of solutions and are more often able to make correct submissions. Notably, baseline agents also occasionally attempt to implement T5 and encounter similar failures, but their greater ideation diversity allows them to succeed elsewhere.",
+    "score": 0.5906871623823768,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 9
+   },
+   {
+    "text": "83   60   39   98   91   65   47   90   82   60   39   AIRAGreedy R1 AIRAGreedy R1 - Low diversity AIRAMCTS R1 AIRAMCTS R1 - Low diversity   800   850   900   950   1000   1050   Va lu   e (E   lo )   1004 998   1017   982   Figure 9 Results of the Controlled Experiments with Additional Metrics   4.3.3 Controlled Experiment Results with Additional Metrics   Using this additional set of metrics, we can perform a more comprehensive analysis of the controlled experiment. Figure 9 shows the performance gap between baseline agents (AIRAGreedy, and AIRAMCTS) and agents with ablated diversity. The performance loss is observed across all different metrics, validating our hypothesis that agents perform worse when ideas are less diverse.   A notable observation is the drop in valid submission rates, which fall from 98% to 92% for AIRAGreedy and to 90% for AIRAMCTS. This indicates that, for certain tasks, Low Diversity agents are sometimes unable to produce even a single valid submission during their search. Our analysis reveals that this decline is primarily driven by two competitions: ’text-normalization-challenge-english-language’ and ’text-normalization-challenge- russian-language’.",
+    "score": 0.5580144082740328,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 9
+   },
+   {
+    "text": "Upon examining agent trajectories, we find that Low Diversity agents repeatedly attempt to implement the same model, T5 (Raffel et al., 2020), but consistently fail, resulting in timeouts. In contrast, baseline agents implement a wider range of solutions and are more often able to make correct submissions. Notably, baseline agents also occasionally attempt to implement T5 and encounter similar failures, but their greater ideation diversity allows them to succeed elsewhere. These two competitions also account for a significant portion (estimated at around half) of the observed decline in medal rates.   9Our findings suggest that one reason for the drop in performance is that Low Diversity agents tend to focus on similar ideas that they sometimes cannot successfully implement. In other words, ideation diversity is crucial for performance, as it increases the likelihood that an AI research agent will attempt solutions it is actually capable of executing.   5 Discussion   What does it take to be a good AI research agent? We can imagine a hypothetical future scenario where excellent AI research agents ideate brilliant experiments and have outstanding coding skills to implement them. Until we get to this ideal situation, in practice, even state-of-the-art AI research agents will exhibit limited ideation and implementation capabilities, particularly when evaluated in challenging, real-world settings. In this imperfect, yet realistic, scenario, given the same level of capabilities, we prefer agents with greater ideation diversity. First, because it de-risks implementation pitfalls.",
+    "score": 0.5423548046110912,
+    "source": "087 - What Does It Take to Be a Good AI Research Agent Studying the Role of Ideation Diversity.pdf",
+    "page": 9
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.603,
+   "error": null
+  }
+ ],
+ "ts": 1796158679.768848
+}

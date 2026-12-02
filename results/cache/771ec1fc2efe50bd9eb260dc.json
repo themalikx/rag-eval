@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you remind me how that paper with the super realistic web sandbox (the one where agents have to browse, fill forms, and recover from errors) handles evaluation compared to that benchmark that splits skills into no‑skill, curated‑skill, and self‑generated‑skill runs? I'm trying to recall how each one keeps the tasks realistic and not just toy examples, and what they do to tease apart the impact of individual capabilities."
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.817,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-56fa9094-ca3f-408a-b2a9-094ee37d1e87",
+  "object": "chat.completion",
+  "created": 1796158695,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper you're referring to is likely comparing WebArena, a realistic web environment for building autonomous agents, with SkillsBench, a benchmark that evaluates how well agent skills work across diverse tasks. \n\nWebArena focuses on providing a realistic and complex environment that simulates real-world web interactions, including browsing, filling forms, and recovering from errors. It emphasizes the importance of a standard, realistic, and reproducible environment to measure agents' ability to act in the real world. The environment is designed to emulate the diversity and complexity of real-world tasks, which helps in assessing the agents' capabilities more accurately.\n\nOn the other hand, SkillsBench treats skills as a first-class evaluation artifact and provides a paired-evaluation framework for agent augmentation. It evaluates how much curated skills help in improving task resolution rates across different model-harness configurations. SkillsBench focuses on teasing apart the impact of individual capabilities by providing a quantitative answer to how much skills help and by using a paired-evaluation protocol to control for confounding variables.\n\nIn summary, WebArena emphasizes the realism and complexity of the environment to measure agents' real-world capabilities, while SkillsBench focuses on evaluating the impact of specific skills on task performance using a controlled paired-evaluation framework. Both aim to keep tasks realistic and not just toy examples, but they approach it from different angles: one through the environment and the other through the evaluation of specific skills."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1625,
+   "completion_tokens": 284,
+   "total_tokens": 1909
+  },
+  "contexts": [
+   {
+    "text": "Moreover, in order to measure progress towards broadly capable agents, the task suite should require exercising a range of advanced, general skills such as reasoning, planning, tool use, search, coding, and data analysis.   2. A standard, realistic, and reproducible environment and tools must accompany the suite for controlled comparison of AI capabilities. The environment should be realistic to measure agents’ ability to act in the real world. At the same time, the environment and tools must be standard and reproducible to facilitate controlled comparison across different agents. Most existing benchmark suites lack standard tools, leading agent developers to use disparate environments and tools that obscure whether performance differences are due to superior AI capabilities or other enhancements. It is particularly important that benchmark suites provide standard search tools with reproducible test-time access to the same document corpus, yet large-scale, optimized search indexes are costly to create and public search tools are not reproducible; we are unaware of any such public, reproducible, large-scale search tools.   3. Reporting must account for confounding variables—especially computational cost and tool usage. It’s essential to account for cost, since even simplistic strategies, such as repeating a task many times and taking majority votes, can boost accuracy by burning cash Kapoor et al. (2024; 2025).",
+    "score": 0.5143401945172353,
+    "source": "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+    "page": 16
+   },
+   {
+    "text": "Current environments for evaluate agents tend to over-simplify real-world situations. As a result, the functionality of many environments is a limited version of their real-world counterparts, leading to a lack of task diversity (Shi et al., 2017; Anderson et al., 2018; Gordon et al., 2018; Misra et al., 2016; Shridhar et al., 2020; 2021; Yao et al., 2022a). In addition, these simplifications often lower the complexity of tasks as compared to their execution in the real world (Puig et al., 2018; Shridhar et al., 2020; Yao et al., 2022a). Finally, some environments are presented as a static resource (Shi et al., 2017; Deng et al., 2023) where agents are confined to accessing only those states that were previously cached during data collection, thus limiting the breadth and diversity of exploration. For evaluation, many environments focus on comparing the textual surface form of the predicted   ∗Lead contributors.",
+    "score": 0.5120130315816754,
+    "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+    "page": 1
+   },
+   {
+    "text": "They do not answer the deployment question: will adding this Skill help my agent on this task, and by how much? Figure 1 illustrates the layered architecture and previews our main result: curated Skills improve resolution rates across 18 model–harness configurations by +16.6 pp on average.   We introduce SKILLSBENCH, the first benchmark that treats Skills as a first-class evaluation artifact. Our contribution is two-tier:   • Narrow contribution: a quantitative answer to “how much do Skills help?” On the 87-task benchmark, evaluated under matched no-Skills and curated-Skills conditions across 18 model– harness configurations, curated Skills lift task-macro pass rate from 33.9% to 50.5% (+16.6 pp; 25.5% normalized gain), with substantial configuration-level heterogeneity (+4.1 to +25.7 pp).   • Broad contribution: a paired-evaluation framework for agent augmentation, generalizable beyond Skills. The same paired (with vs. without) protocol, contributor-driven sourcing, leakage- controlled task-to-artifact decoupling, and BenchFlow [BenchFlow team, 2026] containerized harness can evaluate other artifacts (retrieval pipelines, memory stores, scaffolding) without confounding model and augmentation effects.",
+    "score": 0.5118457964568291,
+    "source": "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+    "page": 2
+   },
+   {
+    "text": "For example, a coding-agent benchmark may test whether the trajectory passes all unit tests (Jimenez et al., 2024; Miserendino et al., 2025; Zan et al., 2025; Zhang et al., 2025). This establishes functional correctness, but it does not capture user needs or preferences. A novice may want explanations, small edits, and frequent confirmation. An expert may instead prefer terse responses, broader refactoring, and greater autonomy. Some users provide detailed specifications and inspect every change. Others begin with underspecified goals and expect the agent to ask clarifying questions. Such differences shape interaction trajectories, trust in the result, and willingness to continue after a failure. Offline capability benchmarks emphasize task completion (Zhou et al., 2024a; Yao et al., 2025; Xie et al., 2024b). They provide less evidence about how performance and experience vary across users (Chang et al., 2025). Aggregate scores can also hide problems encountered by particular user groups. The same limitation applies to any digital product whose outcome depends on how users interact with it, not only to AI systems.   Simulated-user evaluation can help bridge the gap between offline benchmarks and online evaluation.",
+    "score": 0.5099435586039854,
+    "source": "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+    "page": 2
+   },
+   {
+    "text": "User Role Simulation Users of the same website often have disparate experiences due to their distinct roles, permissions, and interaction histories. We emulate this scenario by generating unique user profiles on each platform. The details can be found in Appendix A.3.   3 BENCHMARK SUITE OF WEB-BASED TASKS   We provide a benchmark with 812 test examples on grounding high-level natural language instructions to interactions in WebArena. Each example has a metric to evaluate the functional correctness of the task execution. In this section, we first formally define the task of controlling an autonomous agent through natural language. Then we introduce the annotation process of our benchmark.   3.1 INTENT COLLECTION   We focus on curating realistic intents to carry out complex and creative tasks within WebArena. To start with, our annotators were guided to spend a few minutes exploring the websites to familiarize themselves with the websites’ content and functionalities. As most of our websites are virtually identical to their open-web counterparts, despite having sampled data, most annotators can quickly comprehend the websites.   Next, we instructed the annotators to formulate intents based on the following criteria:   (1) The intent should be abstract and high-level, implying that the task cannot be fulfilled with merely one or two actions. As an example, instead of “click the science subreddit”, we encouraged annotators to come up with something more complex like “post a greeting message on science subreddit”, which involves performing multiple actions.",
+    "score": 0.5079440432527692,
+    "source": "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+    "page": 5
+   }
+  ],
+  "sources": [
+   "143 - AstaBench Rigorous Benchmarking of AI Agents with a Scientific Research Suite.pdf",
+   "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf",
+   "142 - SkillsBench Benchmarking How Well Agent Skills Work Across Diverse Tasks.pdf",
+   "080 - MatrAIx Simulating the World with 8.3 Billion Persona Agents.pdf",
+   "156 - WebArena A Realistic Web Environment for Building Autonomous Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.817,
+   "error": null
+  }
+ ],
+ "ts": 1796158695.134676
+}

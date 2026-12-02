@@ -1,0 +1,40 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:wrong_types",
+ "request": {
+  "messages": "What is ReAct?"
+ },
+ "status": 502,
+ "latency_s": 0.269,
+ "error": null,
+ "json": null,
+ "text": "Internal Server Error",
+ "attempts": [
+  {
+   "status": 502,
+   "latency_s": 0.193,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.162,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.193,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.176,
+   "error": null
+  },
+  {
+   "status": 502,
+   "latency_s": 0.269,
+   "error": null
+  }
+ ],
+ "ts": 1796158958.562905
+}

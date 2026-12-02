@@ -1,0 +1,29 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "robust:no_auth",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is ReAct?"
+   }
+  ]
+ },
+ "status": 401,
+ "latency_s": 0.174,
+ "error": null,
+ "json": {
+  "error": {
+   "message": "invalid API key"
+  }
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 401,
+   "latency_s": 0.174,
+   "error": null
+  }
+ ],
+ "ts": 1796158724.472196
+}

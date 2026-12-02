@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "In that paper where they train an orchestrator to manage multiple LLM agents and you can see a penalty for how much compute they use, how do they blend the final correctness score with the computational cost in the reward that the orchestrator gets during a reasoning episode?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.478,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-eb39f925-b1cc-4cbd-b27d-e8587847c24a",
+  "object": "chat.completion",
+  "created": 1796158681,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The paper describes a reward function that blends the final correctness score with the computational cost during a reasoning episode. The overall reward is defined recursively over time steps, incorporating both solution quality and total computational cost. At the terminal state, the cumulative reward is calculated as the correctness score minus a penalty for computational cost. The penalty is controlled by a factor λ, which balances the trade-off between accuracy and efficiency. The computational cost is defined as a step-wise cost based on FLOPs or token-level metrics, normalized by a maximum step budget. This blended reward function guides the orchestrator's optimization, encouraging economical reasoning by penalizing excessive computational expenditure."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1679,
+   "completion_tokens": 133,
+   "total_tokens": 1812
+  },
+  "contexts": [
+   {
+    "text": "Reward Design To effectively guide the orchestrator’s optimization, we design a reward function that jointly accounts for both solution quality and computational efficiency. Upon completion of each task trajectory, a terminal reward r is assigned: for tasks with ground-truth answers, r ∈ {0, 1} indicates correctness; for open-ended tasks, r ∈ [0, 1] quantifies answer quality. The overall reward is defined recursively over time steps [59]. At the terminal state (t = T ), the cumulative reward incorporates both solution quality and total computational cost:   Rt =   { r − λ · CT , if t = T   γ ·Rt+1 − λ · Ct, if t < T , Ct = F · log   ( 1 +   t   φ   ) (6)   where λ controls the trade-off between accuracy and efficiency, γ ∈ (0, 1] is the discount factor. To encourage economical reasoning, we penalize excessive computational expenditure. Specifically, for each reasoning step t, we define a step-wise cost Ct based on FLOPs or token-level metrics [50], denoted by F , and a step factor normalized by the maximum step budget φ, i.e., t/φ.",
+    "score": 0.6060555137102355,
+    "source": "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+    "page": 4
+   },
+   {
+    "text": "These prompts do not rely on external tools but activate structured thinking patterns within the model, enabling complex problem-solving and decision-making through purely generative means.   C Computational Resources   Resource Specification GPU NVIDIA A800, 8 GPUs used Peak GPU Memory Usage 28.8–78.4 GB per GPU Training Time 2–6 hours Variation Source Benchmark differences and task complexity   Table 3: Computational resources used for orchestrator training.   The table (Table 3) details the average computational resources used for orchestrator training. It is important to note that accurately measuring training costs is non-trivial. Our orchestrator is trained online, with parameter updates interleaved with multi-agent inference, making it difficult to isolate GPU hours solely for training. Moreover, several baselines (e.g., AFlow) rely on LLM- based inference-time search to construct workflows, whereas our method uses online gradient-based optimization. Since these involve fundamentally different resource modalities, direct comparisons of computational cost are not appropriate.   D Limitations   Our work introduces a centralized mechanism, the Puppeteer, to organize and optimize multi-agent systems (MAS), progressively improving reasoning performance, and efficiency. However, several limitations remain. The Puppeteer’s optimization currently depends on coarse-grained rewards based only on final outputs and token usage, lacking informative intermediate feedback. Incorporating fine-   22grained supervision, such as step-level correctness, could enhance optimization efficiency.",
+    "score": 0.553487839028793,
+    "source": "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+    "page": 22
+   },
+   {
+    "text": "By doing so, the orchestration policy learns from previous executions, adaptively refining agent selection and pruning strategies to achieve more robust and cost-efficient multi-agent reasoning.   Concretely, the optimization objective is to maximize the expected return over complete reasoning trajectories, where the return reflects both overall effectiveness and inference efficiency:   J(θ) = Eπθ   [ R(τ)   ] , ∇θJ(θ) ≈   1   N   N∑ n=1   ( T∑   t=1   ∇θ log πθ(at|St)   ) ·R(τ) (5)   with R(τ) denoting the total reward accrued for trajectory τ = {S0, a0, o0, S1, . . . , ST , aT , oT }, and ot the output generated by agent at at state St, N is the sample size, and T is the total number of steps in one trajectory. The orchestrator’s parameters θ are updated iteratively via gradient ascent: θ ← θ + α∇θJ(θ), with learning rate α. Through such RL-driven optimization, the orchestrator leverages accumulated cross-task experience to refine agent selection, dynamically suppressing unhelpful or costly agents and converging toward more compact, high-performing collaboration structures.",
+    "score": 0.5290202014249149,
+    "source": "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+    "page": 4
+   },
+   {
+    "text": "These issues could lead to unstable reasoning and degraded performance, and when uncertain, LLMs may pro- duce overly long or repetitive reasoning traces, increasing token usage without necessarily improving correctness.   To address these limitations, researchers have proposed Pro- cess Reward Models (PRMs) and Outcome Reward Models (ORMs)(Lightman et al., 2024; Wang et al., 2024b), which aim to guide LLM reasoning toward correctness by scoring intermediate reasoning steps or final solutions. Specifically, PRMs assign a score at each reasoning step, rewarding local correctness, while an ORMs provide a single scalar reflect- ing overall solution quality. While these models can improve reasoning performance, they function largely as black-box evaluators that assign numerical scores without explaining why a reasoning trajectory is valid or flawed, offering lim- ited interpretability and no explicit verification of mathemat- ical correctness (She et al., 2025). Moreover, their training requires substantial human curation (Huang et al., 2025), and automated supervision methods introduce noise by in- ferring step correctness labels from final answers (Zhang et al., 2025b), leading to misalignment with true stepwise correctness. Ultimately, because both PRMs and ORMs rely on LLMs as evaluative backbone, their reward signals in- herit the stochasticity, biases, and instability of LLM-based judgment (Shao et al., 2024).",
+    "score": 0.5227350521728168,
+    "source": "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+    "page": 1
+   },
+   {
+    "text": "Stochastic model outputs require expensive multi-sampling for reliability, with Orchestrator costs reaching $1–5 per complex task when using frontier reasoning models. Even state-of-the-art localiz- ers fail on 5–8% of UI elements due to dynamic content and ambiguous descriptions. Long-horizon tasks exceeding 50 steps face context window limits and compounding errors, while LLM-based evaluation itself carries 5–10% error rates that complicate benchmarking.   Our results demonstrate that proper agent orchestration with fixed, general-purpose models can achieve state-of-the-art accuracy, with modular designs generalizing across web, desktop, and mobile environments.   While the principles of agent orchestration are approaching maturity, the remaining bottlenecks – cost, variance, and speed – limit practical, real-world deployment. The path forward lies in resolving these chal- lenges. To address this, we are focusing on developing a new family of smaller, specialized models, to achieve comparable, if not superior, performance at a fraction of the current cost, reaching Pareto optimality [9].   12References   [1] Google DeepMind. Project Astra: A Universal Multimodal AI Assistant. https://blog.google/ technology/google-deepmind/gemini-universal-ai-assistant/. Announced at Google I/O2025. Demonstrates multimodal perception, visual reasoning, and autonomous interaction integrated into Gemini and Android environments. May 2025.",
+    "score": 0.5195421448635914,
+    "source": "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf",
+    "page": 12
+   }
+  ],
+  "sources": [
+   "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+   "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+   "074 - Multi-Agent Collaboration via Evolving Orchestration.pdf",
+   "057 - HERMES Towards Efficient and Verifiable Mathematical Reasoning in LLMs.pdf",
+   "130 - Surfer 2 The Next Generation of Cross-Platform Computer Use Agents.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.478,
+   "error": null
+  }
+ ],
+ "ts": 1796158681.6654332
+}

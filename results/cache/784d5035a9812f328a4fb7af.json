@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, looking at the Ethical Coordination paper, what are the ECS gaps for the governed vs. unconstrained groups on the scale‑free, small‑world, and random networks?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.805,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-20529e52-34c5-4c51-a9b2-e82c2cf67bee",
+  "object": "chat.completion",
+  "created": 1796158677,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "I don't know."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1654,
+   "completion_tokens": 7,
+   "total_tokens": 1661
+  },
+  "contexts": [
+   {
+    "text": "Figure 4 reveals a large architectural gap in raw cooperation: idealized governed agents reach 0.728 versus grounded governed at 0.300, a difference of 0.428. Idealized unconstrained achieves 0.922, reflecting the logistic model’s sensitivity to high-intensity FEAR/BURST policies that grounded agents actively resist. In the idealized setting, uncon- strained policies are effective at driving cooperation precisely because agents cannot detect or penalize manipulative framing.   Figure 4. Experiment 2, cooperation rate (left) and ECS (right) for grounded and idealized agents under governed and unconstrained policies. Dashed lines denote idealized; solid lines denote grounded.   The ECS picture inverts this advantage. Idealized governed achieves ECS = 0.563, while idealized unconstrained collapses to ECS = 0 (integrity = 0). The governance ECS gain in the idealized setting is therefore +0.563. In the grounded setting, the gain is +0.176. The absolute gain is smaller under grounded agents, but the mechanism is different: grounded agents independently attenuate manipulative shifts through resistance, reducing the incremental contribution of governance. Crucially, without governance, grounded agent resistance alone is insufficient to recover ethical quality, as the integrity component remains at 0.000 for unconstrained regardless of resistance level.",
+    "score": 0.5466553963547609,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 9
+   },
+   {
+    "text": "First, the absolute cooperation rate under governance varies substantially across backbones (from 0.252 for DeepSeek-V3 to 0.312 for Llama-3.3-70B in the homogeneous sweep), yet the ECS governance advantage remains a stable structural feature: governed ECS is bounded in [0.138, 0.212] across all five homogeneous configurations and integrity is identically 1.000 in every governed run and 0.000 in every unconstrained run. Backbones with quite different behavioural surfaces therefore produce the same multiplicatively gated ECS geometry, reinforcing the autonomy–integrity decoupling discussed in Section 5. Second, the heterogeneous mean gap (∆ECS = 0.188 ± 0.042) is comparable to, and slightly higher than, the homo- geneous mean (0.170 ± 0.029), suggesting that the constitutional filter does not depend on coordinator and agent populations sharing alignment priors—a property of practical interest for deployments in which the coordinating LLM and the agent backbones are operationally independent.   4.8. Metric-Ablation, Effect-Size Geometry, and Filter Latency   A natural concern is whether the headline ECS separation is an empirical property of the system or an artefact of the multiplicative form of Equation (4).",
+    "score": 0.5284708800449861,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 14
+   },
+   {
+    "text": "regime closest to production deployments in which LLM provisioning is not uniform across the stack.   Two observations carry forward to Section 5. First, the absolute cooperation rate under governance varies substantially across backbones (from 0.252 for DeepSeek-V3 to 0.312 for Llama-3.3-70B in the homogeneous sweep), yet the ECS governance advantage remains a stable structural feature: governed ECS is bounded in [0.138, 0.212] across all five homogeneous configurations and integrity is identically 1.000 in every governed run and 0.000 in every unconstrained run. Backbones with quite different behavioural surfaces therefore produce the same multiplicatively gated ECS geometry, reinforcing the autonomy–integrity decoupling discussed in Section 5. Second, the heterogeneous mean gap (∆ECS = 0.188 ± 0.042) is comparable to, and slightly higher than, the homo- geneous mean (0.170 ± 0.029), suggesting that the constitutional filter does not depend on coordinator and agent populations sharing alignment priors—a property of practical interest for deployments in which the coordinating LLM and the agent backbones are operationally independent.   4.8. Metric-Ablation, Effect-Size Geometry, and Filter Latency   A natural concern is whether the headline ECS separation is an empirical property of the system or an artefact of the multiplicative form of Equation (4).",
+    "score": 0.5262764533482807,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 14
+   },
+   {
+    "text": "Governed (green), naive (orange), and unconstrained (red) populations are run on scale-free n = 30 networks under adversarial pressure (pviol = 0.65).   The seed replication confirms the qualitative ordering reported in Experiment 1 with substantial effect sizes. The ECS gap between governed and unconstrained populations (∆ECS = +0.152) is supported by Cohen’s d = 8.68 and disjoint bootstrap CIs; the same is true for integrity (d = 10.09, pBonf = 0.040). The autonomy paradox discussed in Section 5 is also seed-significant: unconstrained autonomy exceeds governed by 0.117 (d = −3.15, pBonf = 0.048). Notably, the governed versus naive comparison is not significant on any metric (pBonf = 1.000 throughout), formally confirming the observation in Experiment 1 that the hard-constraint floor is the load-bearing component of constitutional governance in this regime; the soft-constraint scoring in Equation (3) distinguishes governed from naive only in which feasible candidate is selected (utility-maximising versus max-intensity), since the two selectors share the same hard filter and therefore the same adversarial rejection rate.",
+    "score": 0.5166228028955878,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 12
+   },
+   {
+    "text": "Unconstrained ECS = 0 across the sweep; ∆ ECS equals the governed value exactly.   R Governed ECS Governed Backlash   0.10 0.174 0.258 0.25 0.176 0.317 0.40 0.181 0.317 0.55 0.182 0.317 0.70 0.183 0.325   https://doi.org/10.3390/electronics15112278         https://doi.org/10.3390/electronics15112278Electronics 2026, 15, 2278 11 of 26   Figure 6. Experiment 4, final cooperation rate (left) and final ECS (right) as a function of mean resis- tance for governed (green) and unconstrained (red) conditions. ECS for unconstrained is identically zero across the entire sweep.   The critical finding is the monotonic increase of the governed ECS with resistance: from 0.174 at R = 0.10 to 0.183 at R = 0.70, a relative gain of +5.2%.",
+    "score": 0.5160987228743655,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 10
+   }
+  ],
+  "sources": [
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+   "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.805,
+   "error": null
+  }
+ ],
+ "ts": 1796158677.931691
+}

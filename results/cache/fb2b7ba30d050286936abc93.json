@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Into which top-level categories does the MAST taxonomy in 'Why Do Multi-Agent LLM Systems Fail?' group failure modes, and how many failure modes does it identify?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 0.813,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-5447de21-17ab-4640-a59d-e0bd322dd3c2",
+  "object": "chat.completion",
+  "created": 1796158718,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "The MAST taxonomy in 'Why Do Multi-Agent LLM Systems Fail?' groups failure modes into three top-level categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification. It identifies 14 unique failure modes."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1355,
+   "completion_tokens": 58,
+   "total_tokens": 1413
+  },
+  "contexts": [
+   {
+    "text": "To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88). This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification. To enable scalable annotation, we develop an LLM-as-a-Judge pipeline with high agreement with human annotations. We leverage MAST and MAST-Data to analyze failure patterns across models (GPT4, Claude 3, Qwen2.5, CodeLlama) and tasks (coding, math, general agent), demonstrating opportunities for improvement through better MAS design. Our analysis provides insights revealing that identified failures require more sophisticated solutions, highlighting a clear roadmap for future research. We publicly release our comprehensive dataset (MAST-Data), the MAST, and our LLM annotator to facilitate widespread research and development in MAS.1 2   “Happy families are all alike; each unhappy family is unhappy in its own way.” (Tolstoy [1]) “Successful systems all work alike; each failing system has its own problems.”",
+    "score": 0.6705265510028253,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 1
+   },
+   {
+    "text": "Here, we present its structure, the failure categories it defines, and key insights derived from its development and application.   MAST, illustrated in Figure 1, identifies 14 fine-grained failure modes, which we map to MAS execution stages (Pre-Execution, Execution, and Post-Execution) where their root causes commonly emerge. These modes are organized into 3 overarching categories reflecting the fundamental nature of the observed failures. While we recognize that prior works have noted some individual failure types and we do not claim MAST is exhaustive, it offers precise definitions for a structured approach to understanding why MAS fail. Detailed definitions for each failure mode (FM) are available in Appendix A, with specific examples in Appendix N.   We acknowledge that some MAS failures can stem from fundamental limitations of current LLMs, such as hallucination or instruction following. However, in developing MAST, we focus on identifying failure patterns where improvements in system design, agent coordination, and verification can offer room to improve the reliability of MAS, often independently of or complementary to advancements in the base models themselves. We now discuss each failure category (FC) in MAST and its implications.   FC1. System Design Issues. Failures originate from system design decisions, and poor or ambiguous prompt specifications. �. Insight 1. MAS failure is not merely a function of challenges in the underlying model; a well-designed MAS can result in performance gain when using the same underlying model.",
+    "score": 0.6661695904505459,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 7
+   },
+   {
+    "text": "50   60   N um   be r    of  F   ai lu   re s   22   13   1   36   24   1 3 1   1617   6 3 1   36   26   15   7   52 57   16 13   Claude GPT4o   1. System Design Issues2. Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   N um   be r    of  F   ai lu   re s 63   38   58   47   83 77Claude GPT4o   Failure Mode Distribution Comparison: Effect of Underlying LLM   Figure 8: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze LLM choice effect.",
+    "score": 0.6651868099400158,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 23
+   },
+   {
+    "text": "Claude GPT4o   1. System Design Issues2. Interagent Misalignment 3. Verification Issues Failure Category   0   20   40   60   80   N um   be r    of  F   ai lu   re s 63   38   58   47   83 77Claude GPT4o   Failure Mode Distribution Comparison: Effect of Underlying LLM   Figure 8: Comparison on MAST failure modes and categories on ProgramDev-v2 dataset explained in Section D to analyze LLM choice effect.",
+    "score": 0.6626737437325861,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 23
+   },
+   {
+    "text": "Why Do Multi-Agent LLM Systems Fail?   Mert Cemri1∗ Melissa Z. Pan1∗ Shuyi Yang2∗ Lakshya A Agrawal1 Bhavya Chopra1 Rishabh Tiwari1 Kurt Keutzer1 Aditya Parameswaran1 Dan Klein1   Kannan Ramchandran1 Matei Zaharia1 Joseph E. Gonzalez1 Ion Stoica1   1UC Berkeley 2Intesa Sanpaolo *Equal Contribution   Abstract   Despite enthusiasm for Multi-Agent LLM Systems (MAS), their performance gains on popular benchmarks are often minimal. This gap highlights a critical need for a principled understanding of why MAS fail. Addressing this question requires systematic identification and analysis of failure patterns. We introduce MAST-Data, a comprehensive dataset of 1600+ annotated traces collected across 7 popular MAS frameworks. MAST-Data is the first multi-agent system dataset to outline the failure dynamics in MAS for guiding the development of better future systems. To enable systematic classification of failures for MAST-Data, we build the first Multi-Agent System Failure Taxonomy (MAST). We develop MAST through rigorous analysis of 150 traces, guided closely by expert human annotators and validated by high inter-annotator agreement (κ = 0.88).",
+    "score": 0.6611467645347266,
+    "source": "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+    "page": 1
+   }
+  ],
+  "sources": [
+   "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+   "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+   "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+   "062 - Why Do Multi-Agent LLM Systems Fail.pdf",
+   "062 - Why Do Multi-Agent LLM Systems Fail.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.813,
+   "error": null
+  }
+ ],
+ "ts": 1796158718.688143
+}

@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "I'm preparing a project on AI coordination strategies—according to the Agentic AI survey, how does the flexibility of coordination differ between the classical algorithmic approach and the generative LLM‑driven approach?"
+ },
+ "status": 200,
+ "latency_s": 0.511,
+ "error": null,
+ "json": {
+  "query": "I'm preparing a project on AI coordination strategies—according to the Agentic AI survey, how does the flexibility of coordination differ between the classical algorithmic approach and the generative LLM‑driven approach?",
+  "contexts": [
+   {
+    "text": "Third, we provide a hybrid agent decision architecture that decouples game-theoretic base behaviour from LLM narrative response, enabling reproducible evalua- tion of LLM-mediated coordination at the system level. Fourth, we provide cross-backbone evidence (Section 4.7) that the framework is model-agnostic across five contemporary LLMs in both homogeneous and heterogeneous configurations, a property of practical importance for systems integrators who cannot assume uniform LLM provisioning across coordinator and agent layers.   The remainder of the paper is organized as follows. Section 2 reviews related work on LLM-based multi-agent coordination, evolutionary cooperation on networks, and con- stitutional alignment. Section 3 describes the experimental framework, covering the hy- brid agent decision model, personality archetypes, governance pipeline, and ECS metric. Section 4 presents the four experiments and results. Section 5 interprets the autonomy para- dox, the resistance–governance complementarity, and design implications for intelligent generative systems. Section 6 concludes.   2. Related Work LLM-powered agents have moved from proof-of-concept simulations to architectures   with practical coordination functions [1,2]. Park et al. [4] showed that such agents sustain coherent social behaviour over long horizons and develop emergent norms that mirror human communities.",
+    "score": 0.5519752329266342,
+    "source": "172 - Ethical Coordination of LLM Multi-Agent Systems.pdf",
+    "page": 3
+   },
+   {
+    "text": "Complementing these architectural innovations, advances in lifelong learning frameworks address a critical limitation of current LLM-based agents—their largely stateless nature [90]. By enabling continuous adaptation and durable knowledge retention, this trend effectively in- jects persistent memory, a concept foundational to symbolic AI, into neural architectures. This supports more context-aware, long-term, and resilient operation in dynamic environments.   Collectively, these emerging trends signal the field’s progression from debating paradigm superiority to architecting sophisticated hybrids. Far from generic insights, they constitute tar- geted responses to enduring limitations in current Agentic AI systems: brittle reasoning, cen- tralized governance bottlenecks, and memory deficiencies. The resulting synthesis offers the most promising path toward developing Agentic AI systems that are simultaneously adaptable and reliable, creative and verifiable—capable of operating effectively in the complex, dynamic environments that characterize real-world applications.   4.5 Coordination Protocols: From Algorithmic Contracts to Emer- gent Conversation   A critical yet often underexplored aspect of Multi-Agent Systems (MAS) is the fundamental distinction in their coordination mechanisms. A deeper examination reveals that these strategies are a primary differentiator between the two paradigms, reflecting their core architectural prin- ciples: explicit algorithms in the symbolic paradigm versus emergent, stochastically-guided behavior in the neural paradigm.",
+    "score": 0.5287300428408582,
+    "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+    "page": 20
+   },
+   {
+    "text": "Second, evaluations focus exclusively on final accuracy metrics without examining process dynamics such as coordination overhead, error propagation, and information flow that determine whether collaboration succeeds or fails. We know from human team performance [30, 31] that team effectiveness depends on composition, coordination mechanisms, and member differentiation. Yet we lack comparable empirical understanding of how these principles translate to artificial agents, leaving practitioners without quantitative guidance for architecture selection. To address these challenges, we present a controlled evaluation establishing the principles for agent   coordination. Our experimental design isolates architectural effects by controlling for implementation confounds which maintains identical task prompts, tools, and computational budgets across all configurations, while systematically varying only coordination structure and model capability. We evaluate five canonical architectures: Single Agent System (SAS) and four Multi-Agent variants (Independent, Centralized, Decentralized, Hybrid) instantiated across three major LLM families (OpenAI, Google, Anthropic) sampling models at varying capability tiers as quantified by an aggregate Intelligence Index (see Appendix A), on six agentic benchmarks: (1) web browsing (BrowseComp- Plus [32]), (2) financial analysis (Finance-Agent [33]), (3) game planning (PlanCraft [21]), (4) realistic workplace tasks (Workbench [34]), (5) software engineering (SWE-bench Verified [20]), and (6) terminal tasks (Terminal-Bench [25]). Across ?",
+    "score": 0.5240638808059741,
+    "source": "063 - Towards a Science of Scaling Agent Systems.pdf",
+    "page": 3
+   },
+   {
+    "text": "This approach is highly effective for complex, unstructured problems like medical diagnosis or signal interpretation. Furthermore, Market-Based Approaches facilitate coordi- nation through a virtual economy where agents buy and sell services or resources, providing a decentralized method for resource allocation in networked systems.   In direct opposition, coordination within the Neural Paradigm is not typically governed by hard-coded protocols. Instead, it emerges as a property of structured conversation and prompt-driven orchestration [93, 94, 95]. Here, a central orchestrator (often an LLM itself) or the agents themselves leverage their generative capabilities to dynamically assign roles, manage dialogue, and synthesize results. This can manifest in several distinct patterns. Conversation- Based Coordination [96, 97, 98], exemplified by frameworks like AutoGen, achieves collabo- ration through structured conversational loops where agents with defined roles interact within a group chat, with the LLM’s context window managing the interaction state. A more explicit vari- ant is the Role-Based Workflow [99] (e.g., CrewAI), where a higher-level orchestrator assigns tasks based on pre-defined roles and goals, though the routing decisions are still driven by LLM-   20based reasoning rather than deterministic algorithms.",
+    "score": 0.5199974845054244,
+    "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+    "page": 20
+   },
+   {
+    "text": "A more explicit vari- ant is the Role-Based Workflow [99] (e.g., CrewAI), where a higher-level orchestrator assigns tasks based on pre-defined roles and goals, though the routing decisions are still driven by LLM-   20based reasoning rather than deterministic algorithms. Lastly, Dynamic Context Management [100, 81] (e.g., LangGraph) implements coordination through state machines that control infor- mation flow between nodes; the graph structure defines possible paths, but the specific execution is determined stochastically by the LLM’s output at each step.   The fundamental dichotomy between these coordination strategies is summarized in Table 5, which highlights the core operational differences.",
+    "score": 0.5193548109491722,
+    "source": "015 - Agentic AI A Comprehensive Survey of Architectures, Applications, and Future Directions.pdf",
+    "page": 20
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.511,
+   "error": null
+  }
+ ],
+ "ts": 1796158672.872006
+}

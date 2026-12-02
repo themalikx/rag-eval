@@ -1,0 +1,24 @@
+{
+ "route": "/v1/does-not-exist",
+ "tag": "robust:unknown_route",
+ "request": {
+  "query": "What is ReAct?"
+ },
+ "status": 404,
+ "latency_s": 0.148,
+ "error": null,
+ "json": {
+  "error": {
+   "message": "use POST /v1/chat/completions or POST /v1/context"
+  }
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 404,
+   "latency_s": 0.148,
+   "error": null
+  }
+ ],
+ "ts": 1796159203.1774988
+}

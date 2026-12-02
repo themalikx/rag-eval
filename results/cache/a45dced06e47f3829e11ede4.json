@@ -1,0 +1,54 @@
+{
+ "route": "/v1/context",
+ "tag": "eval",
+ "request": {
+  "query": "I'm preparing a project on decision‑making in organizations—how does the view in the AI‑symbiosis paper that senior managers rely on intuition and holistic thinking that AI can't replicate contrast with the recommendation in the interaction model paper to limit automation in risky situations to keep humans in control?"
+ },
+ "status": 200,
+ "latency_s": 0.484,
+ "error": null,
+ "json": {
+  "query": "I'm preparing a project on decision‑making in organizations—how does the view in the AI‑symbiosis paper that senior managers rely on intuition and holistic thinking that AI can't replicate contrast with the recommendation in the interaction model paper to limit automation in risky situations to keep humans in control?",
+  "contexts": [
+   {
+    "text": "But then they reach senior management, where the problems get more complex and ambiguous, and we discover that their judgment or intuition is not what it should be. And when that happens, it’s a problem; it’s a big problem.   Abstract thinking and an intuitive approach can han- dle unconventional and creative decision-making sit- uations (Gardner & Martinko, 1996). This inherent, inexplicable perception that comes from within is almost impossible to simulate with AI (Parikh, Lank, & Neubauer, 1994). Machines are mostly incapable of capturing the inner logic and subconscious patterns of human intuition. Therefore, AI is less likely to mimic human problem solving in these areas. Humans tend to keep their comparative advantage in situa- tions that require holistic and visionary thinking. This may be found in more senior levels of organizations, since strategic planning activities may involve higher levels of ambiguity and uncertainty (Sadler-Smith & Shefy, 2004).   3. Addressing complexities in decision making: The AI advantage   Complex situations are characterized by an abun- dance of elements or variables. They demand the processing of masses of information at a speed be- yond the cognitive capabilities of even the smartest human decision makers. In recent years, AI with superior quantitative, computational, and analytical capabilities has surpassed humans in complex tasks.",
+    "score": 0.5647252389751329,
+    "source": "026 - Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making.pdf",
+    "page": 5
+   },
+   {
+    "text": "Moreover, anal- ysis in many cases may result in multiple alternate routes with almost equal factual supports; humans can help in choosing the one that appears to be more intuitively sensible. Consequently, the part- nership between human decision makers and AI and can play out in two ways:   1. Humans and AI technologies can collaborate to deal with different aspects of decision making. AI is likely to be well positioned to tackle com- plexity issues (using analytical approaches).Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making 583   Humans can focus more on uncertainty and equivocality, using more creative and intuitive approaches.   2. Even the most complex decisions–—of which AI has a comparative edge–—are likely to require elements of uncertainty and equivocality, which compels human involvement. Therefore, hu- mans and AI will play a combined role in almost all complex decision making (see Figure 1).   5. Implications for managers and organizations   In AI-enabled business investments, the way many managers justify return on investment (ROI) in cog- nitive technologies centers on significant and imme- diate headcount reduction (Davenport & Faccioli, 2017). My premise in this article is that most benefits of AI are likely to materialize only in long-term partnership with unique human capabilities.",
+    "score": 0.5254659962386928,
+    "source": "026 - Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making.pdf",
+    "page": 6
+   },
+   {
+    "text": "Given the substantial improvement in AI ca- pabilities in recent years, this article goes beyond this simple vision and advances the notion of human-machine collaboration by focusing on the comparative advantages held by humans and ma- chines in relation to the three characteristics that affect almost all organizational decision making. Although AI capabilities help humans overcome complexity through a superior analytical approach, the role of human decision makers and their intui- tion in dealing with the uncertainty and equivocali- ty of decision making remains unquestionable. Machines depend upon humans when subconscious decision heuristics are necessary to evaluate and facilitate the outcomes of decisions.   AI solutions have already overtaken humans in accomplishing some quantitative targets with com- putable criteria (Parry et al., 2016), thus alleviating the complexity of decision making. Humans will likely outperform AI in evaluating subjective, quali- tative matters (e.g., norms, intangible political interests, and other complicated social, contextual factors). Past experience, insight, and holistic vision are, and will remain, human capitals; these are internalized as subconscious, automatic, and intui- tive thinking processes that still offer humans unique positions in handling ambiguous and equivo- cal situations. Due to their intuitive capabilities, humans continue to perform better at big-picture thinking. Davenport (2016) attested that broader strategic questions require a holistic approach, which cannot be captured by data alone.",
+    "score": 0.5243784061145792,
+    "source": "026 - Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making.pdf",
+    "page": 8
+   },
+   {
+    "text": "Parry, Cohen, and Bhattacharya (2016, p. 583) doubt that organizational members “will ‘follow’ the AI system in the same manner that they could be expected to follow the compelling story of a capa- ble human leader.” Hence, humans continue to   enjoy a comparative advantage in understanding the convoluted social and political dynamics under- lying equivocal decision-making situations, and to outperform machines in such social mechanisms as persuasion and negotiation.   4.1. A balanced approach   It is important to note that the decision-making pro- cess often involves all three characteristics discussed–—uncertainty, complexity, and equivocality (Koufteros, Vonderembse, & Jayaram, 2005)–—and these characteristics should not be understood as mutually exclusive. Most organizational decision mak- ing is best handled by using a blend of both analytical and intuitive approaches (Hung, 2003). Martin (2009, p. 6) put this succinctly: “Aspects of both analytical and intuitive thinking are necessary but not sufficient for optimal business performance. The most success- ful businesses in the years to come will balance ana- lytical mastery and intuitive originality.”",
+    "score": 0.5136327212987035,
+    "source": "026 - Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making.pdf",
+    "page": 6
+   },
+   {
+    "text": "Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making   Mohammad Hossein Jarrahi   School of Information & Library Sciences, University of North Carolina, Chapel Hill, 200 Manning Hall, Chapel Hill, NC 27599, U.S.A.   Business Horizons (2018) 61, 577—586   Available online at www.sciencedirect.com   ScienceDirect www.elsevier.com/locate/bushor   KEYWORDS Artificial intelligence; Organizational decision making; Human-machine symbiosis; Human augmentation; Analytical and intuitive decision making   Abstract Artificial intelligence (AI) has penetrated many organizational processes, resulting in a growing fear that smart machines will soon replace many humans in decision making. To provide a more proactive and pragmatic perspective, this article highlights the complementarity of humans and AI and examines how each can bring their own strength in organizational decision-making processes typically character- ized by uncertainty, complexity, and equivocality. With a greater computational information processing capacity and an analytical approach, AI can extend humans’ cognition when addressing complexity, whereas humans can still offer a more holistic, intuitive approach in dealing with uncertainty and equivocality in organiza- tional decision making. This premise mirrors the idea of intelligence augmentation, which states that AI systems should be designed with the intention of augmenting, not replacing, human contributions. # 2018 Kelley School of Business, Indiana University. Published by Elsevier Inc.",
+    "score": 0.5124690230102563,
+    "source": "026 - Artificial intelligence and the future of work: Human-AI symbiosis in organizational decision making.pdf",
+    "page": 1
+   }
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 0.484,
+   "error": null
+  }
+ ],
+ "ts": 1796158681.0032089
+}

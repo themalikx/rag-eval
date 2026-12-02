@@ -1,0 +1,84 @@
+{
+ "route": "/v1/chat/completions",
+ "tag": "eval",
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hey, can you explain the difference between that multimodal AI game where agents talk to players and nudge them into unsustainable choices before showing the fallout, versus the open‑world role‑play setup where a language‑agent writes and runs code‑based actions straight in the game using a personal API library? Specifically, how does each AI sway player decisions and what mechanisms does each use to do that?"
+   }
+  ]
+ },
+ "status": 200,
+ "latency_s": 1.7,
+ "error": null,
+ "json": {
+  "id": "chatcmpl-af636be7-6315-4b67-a3d5-0fc795e28154",
+  "object": "chat.completion",
+  "created": 1796158687,
+  "model": "literatureexplorer",
+  "choices": [
+   {
+    "index": 0,
+    "finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "In the multimodal AI game, agents engage players through dialogue, subtly influencing their decisions towards unsustainable choices without the players realizing it. This is achieved by NPCs, who often hold authoritative roles, emphasizing short-term benefits while downplaying long-term consequences. For example, NPCs might discuss the immediate benefits of a government policy while not highlighting its environmental impact. This approach aims to make players subconsciously adopt these viewpoints, leading to choices that seem reasonable in the moment but are actually detrimental.\n\nOn the other hand, the open-world role-play setup uses a language-agent that writes and runs code-based actions directly in the game using a personal API library. This setup allows for more dynamic and immediate interactions, where players' verbal actions can transform into meaningful changes in the game world. For instance, players' decisions can lead to immediate environmental changes, providing a more direct and tangible feedback loop on the consequences of their actions.\n\nBoth systems aim to influence player decisions but do so through different mechanisms. The multimodal AI game uses dialogue and narrative to subtly guide players, while the open-world role-play setup uses direct code-based actions to create immediate and tangible consequences of player choices."
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1718,
+   "completion_tokens": 237,
+   "total_tokens": 1955
+  },
+  "contexts": [
+   {
+    "text": "While people should be aware of environmental issues, real change depends on decision-makers.\"   These responses indicate that EcoEcho successfully prompted participants to consider complex issues from multiple perspectives, improving their critical thinking skills [5]. This approach led to more comprehensive understanding, surpassing traditional envi- ronmental education methods. However, we acknowledge potential limitations in AI-driven dialogue systems, particularly regarding information bias. Future research should explore maintaining NPC personalization while ensuring information balance and objectivity to enhance the game’s educational value.   6.4 From Dialogue to Game Actions: Applying Multi-modal Agents to Simulate Real-World Behaviors   The CLIP model by OpenAI [8] demonstrated advanced multimodal text and image processing capabilities, establishing a foundation for cross-modal AI tasks. Generative AI’s application in creating game elements (text, audio, and images) has garnered significant attention, with researchers exploring methods for automatic high- quality content generation. For instance, AI Dungeon [35] uses GPT-2 to generate customized game narratives. Our game design employs multimodal generation methods to enhance player inter- action realism and immersion.   However, generative AI in games remains largely confined to Procedural Content Generation (PCG) [64], focusing on functional game content [69]. \"1001 Nights\" [70] showcased the potential of generative AI as a core game mechanism, transforming players’ verbal actions into meaningful changes in the game world.",
+    "score": 0.5522865825155634,
+    "source": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+    "page": 17
+   },
+   {
+    "text": "As the game progresses, players will engage in dialogues with multiple NPCs, immersing themselves deeper into the main storyline (Figure 2, (3) Interact with NPC). At this point, AI subtly influences players through dialogue, nudging them toward making unsustainable decisions without them realiz- ing it. Since NPCs often hold authoritative roles such as government officials or media figures, players are more inclined to trust their viewpoints and subconsciously adopt their opinions.   The AI, through these dialogues, emphasizes short-term benefits while downplaying the long-term consequences of unsustainable actions. This leads players to make choices that may seem reason- able in the moment but are actually detrimental. Below are some example dialogues between players and NPCs:   NPC Lisa: “Is Kane your father? His death has always been a mystery... As his descendant, what are your thoughts on the government’s T energy extrac- tion policy?” Player response: “I believe the government’s mo- tives for T energy extraction are not pure, and they haven’t been transparent enoughwith the people.”   NPC Bob:“Kane’s death... Could there be more to it? The government has been deceiving us. But the public supports this new energy, unless... unless we can reveal the truth. Do you think we can rally everyone?” Player response: “Maybe we could organize a large- scale protest strike with Lisa from the Media Cen- ter.”",
+    "score": 0.5402810623314723,
+    "source": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+    "page": 12
+   },
+   {
+    "text": "LARP: LANGUAGE-AGENT ROLE PLAY FOR OPEN-WORLD GAMES   Ming Yan *†1, Ruihao Li *1, Hao Zhang1, Hao Wang1, Zhilan Yang1, and Ji Yan1   1MiAO   ABSTRACT   Language agents have shown impressive problem-solving skills within defined settings and brief timelines. Yet, with the ever-evolving complexities of open-world simulations, there’s a pressing need for agents that can flexibly adapt to complex environments and consistently maintain a long- term memory to ensure coherent actions. To bridge the gap between language agents and open- world games, we introduce Language Agent for Role-Playing (LARP), which includes a cognitive architecture that encompasses memory processing and a decision-making assistant, an environment interaction module with a feedback-driven learnable action space, and a postprocessing method that promotes the alignment of various personalities. The LARP framework refines interactions between users and agents, predefined with unique backgrounds and personalities, ultimately enhancing the gaming experience in open-world contexts. Furthermore, it highlights the diverse uses of language models in a range of areas such as entertainment, education, and various simulation scenarios.",
+    "score": 0.5291840271562505,
+    "source": "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+    "page": 1
+   },
+   {
+    "text": "Player input is first analyzed by an intent detection module, then passed to AI agent, supporting more natural, unstructured dialogue while ensuring narrative coherence through intent detection and response adjustment. If players input content unrelated to the main task, AI agents can guide the conversation back to the core task through leading questions or emotional responses. For example, under the guidance of the main task \"return to the past to protect traditional energy\" and AI agents with specific backgrounds and personalities, the first NPC, Lisa, introduces herself and asks,\"Hello there! I’m Lisa, an investigative journalist. I’m always on the lookout for exciting news stories. Do you have any interesting information to share?\"Players may input meaningless content, to which the AI agent can express emotions (such as shock or confusion), respond, and attempt to probe further, maintaining immersion without over- structuring the dialogue.   This design not only resolves the conflict between free dialogue and narrative structure but also provides a more flexible, personal- ized gaming experience, potentially enhancing player engagement and understanding of sustainability issues. Future research could explore applying this method to educate on other complex social issues.   6.5 Ethical Considerations 6.5.1 Risk of Manipulation. Our results demonstrate an increase in sustainability awareness through the use of AI-driven prompts to influence players’ decisions and behaviors in a simulated en- vironment.",
+    "score": 0.5143793498404761,
+    "source": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+    "page": 18
+   },
+   {
+    "text": "After the opening, the player obtains a key item that is essential for progressing through the subsequent   1https://convai.com 2https://suno.com/ 3https://elevenlabs.io/Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awareness CHI ’25, April 26–May 01, 2025, Yokohama, Japan   Figure 7: System architecture of EcoEcho, an AI-enhanced educational game platform. The system integrates frontend develop- ment (React), backend services (Express), and multiple AI components: Llama 70B for NPC dialogue generation, along with supplementary AI tools for audio-visual content creation, connected through API interfaces with human-in-the-loop feedback mechanisms.   gameplay. Players are then directed to the Map, where they en- counter the first NPC and initiate the first dialogue. By collecting resources and interacting with NPCs, players advance the storyline, uncovering crucial information or tasks. Ultimately, the choices made by the players will lead to different game endings.   4 STUDY DESIGN 4.1 Participants Demographic We recruited 23 participants with varying educational backgrounds, genders, and occupational statuses for the study through snowball sampling and the authors’ social media (shown in table 1).",
+    "score": 0.5130789564431942,
+    "source": "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+    "page": 8
+   }
+  ],
+  "sources": [
+   "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+   "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+   "116 - LARP Language-Agent Role Play for Open-World Games.pdf",
+   "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf",
+   "115 - Can AI Prompt Humans Multimodal Agents Prompt Players’ Game Actions and Show Consequences to Raise Sustainability Awaren.pdf"
+  ]
+ },
+ "text": null,
+ "attempts": [
+  {
+   "status": 200,
+   "latency_s": 1.7,
+   "error": null
+  }
+ ],
+ "ts": 1796158687.318984
+}
